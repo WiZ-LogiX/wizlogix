@@ -1,0 +1,137 @@
+# WIZLOGIX — Agency Website
+
+**Strategic Thinking. Systematic Execution.**
+
+Dark-first, pure-monochrome agency site built around the Wizlogix wolf emblem. Next.js 16 + TypeScript + Tailwind v4.
+
+---
+
+## Quick start
+
+```bash
+npm run dev     # dev server → http://localhost:3000
+npm run build   # production build
+npm run start   # serve production build
+npm run lint    # eslint
+```
+
+> **Note:** this machine already uses port 3000 for another service, so `npm run dev` will pick port 3001 automatically.
+
+---
+
+## Where to edit what
+
+Everything you'll want to change lives in `src/content/` and `src/dictionaries/` — no component code needed.
+
+| What | File |
+|---|---|
+| **Email + WhatsApp, hours, stats, socials** | `src/content/site.ts` |
+| **Case study list (titles, clients, metrics)** | `src/content/case-studies.ts` |
+| **Case study long-form stories** | `src/content/case-studies/<slug>.mdx` |
+| **All site copy (headings, buttons, form)** | `src/dictionaries/en.ts` |
+
+### 1. Turn on contact delivery
+
+In `src/content/site.ts`:
+
+```ts
+contact: {
+  email: "hello@wizlogix.tech",       // your inbox
+  whatsappNumber: "201012345678",     // full international format, no "+", no spaces
+  hours: "Sun–Thu, 9:00–17:00 (GMT+2)",
+},
+```
+
+Until both are set, the site gracefully shows "coming soon" and the form still logs briefs.
+
+Then wire real delivery in `src/app/api/contact/route.ts` — the file contains a copy-paste Resend snippet (and a webhook alternative). Submissions are logged to the server console meanwhile.
+
+### 2. Replace the placeholder case studies
+
+The three studies (`ai-support-automation`, `growth-pipeline-system`, `web-app-launch`) are **illustrative samples**. To replace:
+
+1. Edit the entry in `src/content/case-studies.ts` (title, client, sector, metrics…).
+2. Overwrite the matching `src/content/case-studies/<slug>.mdx` with your story.
+3. To **add** a new study: add an entry + `.mdx` file, then add one import + branch in `src/content/case-study-bodies.tsx`.
+
+Keep the `slug` identical across all three places.
+
+### 3. Fill in the stats band
+
+`src/content/site.ts` → `stats` — currently `—` placeholders (e.g. `{ value: "40+", label: "Systems shipped" }`).
+
+---
+
+## Deploy
+
+**Vercel** (recommended, zero-config for Next.js):
+
+```bash
+npx vercel          # first deploy
+npx vercel --prod   # production
+```
+
+Then add the `wizlogix.tech` domain in the Vercel dashboard → Domains. DNS records to add at your registrar:
+
+- `A` → `76.76.21.21` (apex)
+- `CNAME` `www` → `cname.vercel-dns.com`
+
+The sitemap (`/sitemap.xml`), robots (`/robots.txt`), OG image and Organization JSON-LD are already wired to `wizlogix.tech`.
+
+---
+
+## Arabic / RTL (planned)
+
+The architecture is translation-ready: all copy flows through `src/dictionaries/en.ts` and direction through `src/lib/i18n.ts`. To ship `ar`:
+
+1. Copy `src/dictionaries/en.ts` → `ar.ts` and translate.
+2. Add `"ar"` to `locales` and the `dictionaries` map in `src/lib/i18n.ts` (direction map is already prepared).
+3. Introduce locale routing (e.g. `next-intl` middleware or `[locale]` segments).
+
+---
+
+## Design system summary
+
+| Token | Value |
+|---|---|
+| Canvas | `#0A0A0B` |
+| Surface | `#101114` / `#16181D` |
+| Graphite (borders) | `#23262C` / `#2E3138` |
+| Ink | white `#F4F5F7` → silver `#C6CAD1` → `#9AA0A9` → muted `#6F757E` |
+| Display font | Space Grotesk |
+| Body font | Inter |
+| Mono font (labels/eyebrows) | JetBrains Mono |
+
+No accent color by design — emphasis comes from white-on-black, silver gradients, and the geometric facet/node motifs (`globals.css` houses the tokens and utilities).
+
+### Brand assets
+
+- `public/brand/wolf-logo-transparent.png` — the wolf emblem (transparent version of your logo)
+- `public/brand/wolf-wordmark-transparent.png` — wolf + WIZLOGIX wordmark (header/footer)
+- `public/favicon.png`, `public/og.png` — generated favicon + social share card
+
+---
+
+## Project structure
+
+```
+src/
+├── app/
+│   ├── page.tsx                 # Home
+│   ├── work/                    # Work index + [slug] case studies
+│   ├── services/  about/  contact/
+│   ├── api/contact/route.ts     # form intake (wire email here)
+│   ├── sitemap.ts  robots.ts    # SEO
+│   └── globals.css              # design tokens + utilities
+├── components/
+│   ├── layout/                  # Header, Footer
+│   ├── sections/                # Hero, WolfMark (signature animation), Services…
+│   ├── contact/ContactForm.tsx  # 4-step qualifying form
+│   └── ui/                      # Button, Reveal, CaseStudyCard…
+├── content/
+│   ├── site.ts                  # contact, stats, nav, socials
+│   ├── case-studies.ts          # case study registry
+│   └── case-studies/*.mdx       # long-form stories
+├── dictionaries/en.ts           # all UI copy
+└── lib/i18n.ts                  # locale plumbing (ar-ready)
+```

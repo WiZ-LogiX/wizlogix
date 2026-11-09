@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ============================================================
+   WIZLOGIX — DESIGN SYSTEM
+   Pure monochrome. Near-black canvas, graphite structure,
+   silver detail, white signal. No accent color by design.
+   ============================================================ */
+
+@theme {
+  /* --- Surfaces (dark-first) --- */
+  --color-void: #0a0a0b; /* page canvas — matches logo bg family */
+  --color-surface: #101114; /* elevated panels */
+  --color-surface-2: #16181d; /* cards on cards */
+  --color-graphite: #23262c; /* hairlines, dividers */
+  --color-graphite-2: #2e3138; /* stronger borders */
+
+  /* --- Ink (wolf's facets, light half) --- */
+  --color-white: #f4f5f7; /* primary text */
+  --color-silver: #c6cad1; /* secondary text */
+  --color-silver-2: #9aa0a9; /* tertiary */
+  --color-muted: #6f757e; /* quaternary / labels */
+
+  /* --- Type --- */
+  --font-display: var(--font-space-grotesk), "Arial", sans-serif;
+  --font-sans: var(--font-inter), "Arial", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
+
+  /* --- Motion --- */
+  --animate-pulse-node: pulse-node 3.2s ease-in-out infinite;
+  --animate-drift-slow: drift 26s linear infinite;
+  --animate-scan: scan 7s linear infinite;
+  --animate-orbit-slow: orbit 70s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-silver);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-white);
+  color: var(--color-void);
+}
+
+/* SVG transforms that orbit/pulse around their own center */
+@utility svg-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-graphite-2);
+  border-radius: 0;
+  border: 2px solid var(--color-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-silver-2);
+}
+
+/* Focus — white ring, never color */
+:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   COMPONENT PRIMITIVES
+   ============================================================ */
+
+/* Angular clip-path echoing the wolf's low-poly facets */
+@utility facet-cut {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+@utility facet-cut-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+/* Hairline grid backdrop */
+@utility grid-lines {
+  background-image: linear-gradient(var(--color-graphite) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-graphite) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Dot-node backdrop */
+@utility dot-grid {
+  background-image: radial-gradient(var(--color-graphite-2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Silver gradient text for display accents */
+@utility text-silver-gradient {
+  background: linear-gradient(
+    180deg,
+    var(--color-white) 0%,
+    var(--color-silver) 55%,
+    var(--color-silver-2) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Edge-fade mask for marquees / wide elements */
+@utility fade-x {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

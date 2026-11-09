@@ -1,0 +1,162 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { site } from "@/content/site";
+import { getDictionary } from "@/lib/i18n";
+import { ButtonLink } from "@/components/ui/Button";
+
+const dict = getDictionary();
+
+export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <>
+      {/* scroll progress */}
+      <motion.div
+        aria-hidden
+        className="fixed inset-x-0 top-0 z-60 h-px origin-left bg-white"
+        style={{ scaleX: progress }}
+      />
+
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? "border-b border-graphite bg-void/85 backdrop-blur-xl"
+            : "border-b border-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
+          {/* wordmark */}
+          <Link
+            href="/"
+            className="relative z-10 block transition-opacity duration-300 hover:opacity-80"
+            aria-label={`${site.name} — home`}
+          >
+            <Image
+              src="/brand/wolf-wordmark-transparent.png"
+              alt={site.name}
+              width={600}
+              height={600}
+              priority
+              className="h-11 w-auto"
+            />
+          </Link>
+
+          {/* desktop nav */}
+          <nav className="hidden items-center gap-9 md:flex">
+            {site.nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-silver-2 transition-colors duration-300 hover:text-white"
+              >
+                {item.label}
+                <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-white transition-all duration-300 group-hover:w-full" />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden md:block">
+            <ButtonLink href="/contact" size="sm">
+              {dict.nav.cta}
+            </ButtonLink>
+          </div>
+
+          {/* mobile trigger */}
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="relative z-10 flex h-10 w-10 items-center justify-center border border-graphite-2 text-silver transition-colors hover:border-white hover:text-white md:hidden"
+            aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
+            aria-expanded={open}
+          >
+            <div className="flex flex-col gap-[5px]">
+              <span
+                className={`block h-px w-5 bg-current transition-transform duration-300 ${open ? "translate-y-[3px] rotate-45" : ""}`}
+              />
+              <span
+                className={`block h-px w-5 bg-current transition-transform duration-300 ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+              />
+            </div>
+          </button>
+        </div>
+      </header>
+
+      {/* mobile overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 flex flex-col bg-void/97 backdrop-blur-xl md:hidden"
+          >
+            <div className="flex flex-1 flex-col justify-center px-8">
+              {site.nav.map((item, i) => (
+                <motion.div
+                  key={item.href}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.06 * i + 0.05, duration: 0.5 }}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-graphite py-6 font-display text-4xl font-bold tracking-tight text-white"
+                  >
+                    <span className="mr-4 font-mono text-xs text-silver-2">
+                      0{i + 1}
+                    </span>
+                    {item.label}
+                  </Link>
+                </motion.div>
+              ))}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.5 }}
+                className="pt-10"
+              >
+                <ButtonLink href="/contact" size="lg" className="w-full" >
+                  {dict.nav.cta}
+                </ButtonLink>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
