@@ -243,7 +243,7 @@ export function WolfMark() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="w-[86%]"
+            className="w-[74%]"
           >
             <Image
               src="/brand/wolf-logo-transparent.png"
