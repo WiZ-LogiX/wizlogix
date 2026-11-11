@@ -110,6 +110,14 @@ No accent color by design — emphasis comes from white-on-black, silver gradien
 - `public/brand/wolf-wordmark-transparent.png` — wolf + WIZLOGIX wordmark (header/footer)
 - `public/favicon.png`, `public/og.png` — generated favicon + social share card
 
+The original logo files (with the constellation network baked in) live at `public/brand/wolf-logo.png` and `wolf-wordmark.png`. If you ever supply an updated logo, run:
+
+```bash
+python3 scripts/clean-wolf.py   # re-derives the transparent, ring-free assets
+```
+
+(then regenerate `favicon.png` / `og.png` with the snippets in the commit history or `scripts/`)
+
 ---
 
 ## Project structure

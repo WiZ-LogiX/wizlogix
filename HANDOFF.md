@@ -79,6 +79,7 @@ Build the agency website for **Wizlogix** — a dark-first, pure-monochrome site
 
 ## 5. Latest Changes
 
+- **Stripped the constellation baked into the logo assets** (latest work): the wolf PNG arrived with a hexagon node-network rendered into the art itself, which conflicted with the hero's animated SVG constellation. Rebuilt `wolf-logo-transparent.png` (wolf head only, 366×469) and `wolf-wordmark-transparent.png` (wolf head + WIZLOGIX letters) via `scripts/clean-wolf.py`, which removes outer + enclosed background pockets, then removes the ring by isolating the wolf's thick core (erosion), rebuilding the silhouette (dilation), and dropping ring fragments over the fur. Also removed an enclosed-background fill (#1A1A1A) that the *original* transparency extraction had left opaque — invisible on dark bg but it connected everything and blocked separation. Regenerated `favicon.png`/`og.png`; wolf display size in the hero reduced 86% → 74% for ring breathing room.
 - Fixed form step-1 validation: `register("services")` side-effect call doesn't register the field in RHF → added explicit `servicesError` state guard (validated by re-running `form-test.js`).
 - Fixed hydration mismatch in `WolfMark` (SSR/client float precision) by rounding constellation coordinates.
 - Fixed lint errors: static-component rule → rewrote `case-study-bodies.tsx` as `<CaseStudyBody slug>` with static branches; `not-found.tsx` `// ERROR 404` text → `{"// ERROR 404"}`; removed unused imports; `<img>` → `next/image` in About/Contact/Process; `watch()` → `useWatch()`.
