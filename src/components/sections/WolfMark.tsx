@@ -246,7 +246,7 @@ export function WolfMark() {
             className="w-[74%]"
           >
             <Image
-              src="/brand/wolf-logo-transparent.png"
+              src="/brand/wolf-logo-head.png"
               alt="Wizlogix — geometric wolf emblem"
               width={1920}
               height={1080}
