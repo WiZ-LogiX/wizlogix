@@ -58,19 +58,19 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-          {/* wordmark */}
+          {/* brand mark */}
           <Link
             href="/"
             className="relative z-10 block transition-opacity duration-300 hover:opacity-80"
             aria-label={`${site.name} — home`}
           >
             <Image
-              src="/brand/wolf-wordmark-transparent.png"
+              src="/brand/x-logo.png"
               alt={site.name}
-              width={600}
-              height={600}
+              width={128}
+              height={128}
               priority
-              className="h-11 w-auto"
+              className="h-11 w-11 rounded-md object-contain"
             />
           </Link>
 

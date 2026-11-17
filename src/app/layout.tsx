@@ -47,7 +47,8 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/og.png"],
   },
-  icons: { icon: "/favicon.png", apple: "/favicon.png" },
+  /* Tight X-mark favicon (crop of /brand/x-logo.png) — cache-busted. */
+  icons: { icon: "/brand/x-favicon.png?v=1", apple: "/brand/x-favicon.png?v=1" },
 };
 
 export const viewport: Viewport = {
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       dir="ltr"
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <head>

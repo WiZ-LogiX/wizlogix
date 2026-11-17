@@ -19,15 +19,17 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
           {/* brand */}
-          <div>
+          <div className="flex flex-col items-center text-center">
             <Link href="/" aria-label={`${site.name} — home`}>
-              <Image
-                src="/brand/wolf-wordmark-transparent.png"
-                alt={site.name}
-                width={600}
-                height={600}
-                className="h-14 w-auto"
-              />
+              <span className="relative block h-28 w-40">
+                <Image
+                  src="/brand/wolf-wordmark-transparent.png"
+                  alt={site.name}
+                  fill
+                  sizes="160px"
+                  className="object-contain"
+                />
+              </span>
             </Link>
             <p className="mt-6 max-w-xs font-display text-lg font-semibold tracking-tight text-white">
               {dict.footer.tagline}

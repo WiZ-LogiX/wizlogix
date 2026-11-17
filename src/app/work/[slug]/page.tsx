@@ -11,6 +11,9 @@ import { getDictionary } from "@/lib/i18n";
 
 const dict = getDictionary();
 
+/** This segment reads URL data (`params`) — it cannot render an instant UI. */
+export const instant = false;
+
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }

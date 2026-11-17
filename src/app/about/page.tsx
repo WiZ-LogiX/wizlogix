@@ -25,9 +25,32 @@ export default function AboutPage() {
             </h1>
           </Reveal>
 
-          {/* philosophy — text + wolf */}
-          <div className="mt-16 grid items-center gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+          {/* philosophy — wordmark left, copy right */}
+          <div className="mt-16 grid items-center gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <Reveal>
+              <div className="relative mx-auto w-full max-w-sm sm:max-w-md">
+                {/* even bronze halo, centred — no hard shape behind the mark */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-x-12 -inset-y-10"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(197,155,109,0.20) 0%, rgba(197,155,109,0.07) 46%, transparent 70%)",
+                  }}
+                />
+                <Image
+                  src="/brand/wolf-wordmark-transparent.png"
+                  alt="Wiz Logix"
+                  width={600}
+                  height={600}
+                  priority
+                  sizes="(max-width: 640px) 80vw, 36vw"
+                  className="relative h-auto w-full drop-shadow-[0_0_45px_rgba(197,155,109,0.28)]"
+                />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.12}>
               <SectionLabel>{dict.about.philosophyLabel}</SectionLabel>
               <p className="mt-6 font-display text-xl leading-relaxed text-white md:text-2xl">
                 {dict.about.philosophy1}
@@ -35,26 +58,6 @@ export default function AboutPage() {
               <p className="mt-6 text-base leading-relaxed text-silver md:text-lg">
                 {dict.about.philosophy2}
               </p>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <div className="relative mx-auto max-w-md">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 rounded-full"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 45%, rgba(198,202,209,0.06), transparent 60%)",
-                  }}
-                />
-                <Image
-                  src="/brand/wolf-logo-transparent.png"
-                  alt=""
-                  width={464}
-                  height={503}
-                  className="relative w-full h-auto grayscale"
-                />
-              </div>
             </Reveal>
           </div>
 
