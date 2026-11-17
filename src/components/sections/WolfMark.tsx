@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -8,35 +9,74 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { useEffect } from "react";
 
-/* --- Constellation geometry (viewBox 0 0 400 400, center 200) --- */
+/* --- Wing-node geometry (viewBox 0 0 400 400, centre 200) --- */
 /* Coordinates are rounded so SSR/client strings match exactly. */
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const C = 200;
-const R_HEX = 184;
-const R_SAT = 148;
 
-const point = (angleDeg: number, r: number) => {
-  const a = (angleDeg * Math.PI) / 180;
-  return [r3(C + r * Math.cos(a)), r3(C + r * Math.sin(a))] as const;
+/** Bronze-gold accent pair — nodes are #C59B6D, hover state brightens. */
+const NODE = "#C59B6D";
+const NODE_HOT = "#D4B483";
+
+/** Three nodes per wing, sitting over the left and right wing tips. */
+const LEFT_NODES = [
+  { x: 72, y: 130, label: "AI SYSTEMS" },
+  { x: 40, y: 180, label: "GROWTH & ADS" },
+  { x: 76, y: 230, label: "DATA AUTOMATION" },
+];
+
+const RIGHT_NODES = [
+  { x: 328, y: 130, label: "PLANUM ERP" },
+  { x: 360, y: 180, label: "BI ANALYTICS" },
+  { x: 324, y: 230, label: "WORKFLOW OPS" },
+];
+
+type WingNode = {
+  x: number;
+  y: number;
+  label: string;
+  wing: "left" | "right";
 };
 
-const HEX = [-90, -30, 30, 90, 150, 210].map((a) => point(a, R_HEX));
-const SATS = [0, 60, 120, 180, 240, 300].map((a) => point(a, R_SAT));
+const NODES: WingNode[] = [
+  ...LEFT_NODES.map((n) => ({
+    ...n,
+    x: r3(n.x),
+    y: r3(n.y),
+    wing: "left" as const,
+  })),
+  ...RIGHT_NODES.map((n) => ({
+    ...n,
+    x: r3(n.x),
+    y: r3(n.y),
+    wing: "right" as const,
+  })),
+];
 
-const edgePath = (from: readonly number[], to: readonly number[]) =>
-  `M ${from[0]} ${from[1]} L ${to[0]} ${to[1]}`;
+/** Thin connecting lines that trace each wing. */
+const LINKS: [number, number][] = [
+  [0, 1],
+  [1, 2],
+  [3, 4],
+  [4, 5],
+];
+
+/** Monospace label chip sizing (approx. advance width per character). */
+const LABEL_CHAR_W = 5.8;
+const LABEL_H = 15;
+const LABEL_OFFSET = 13;
 
 /**
  * The signature hero moment:
- *  - the Wizlogix wolf (rebuilt as transparent SVG-ready art)
- *  - a hand-drawn outer node constellation that draws itself in
- *  - staggered node pulses, slow orbit ring, scanning line
- *  - pointer parallax tilt (disabled for reduced-motion users)
+ *  - the full winged wolf from the brand PNG, with subtle pointer tilt
+ *  - six interactive bronze nodes over the left and right wing tips,
+ *    joined by thin connecting lines that trace each wing
+ *  - hover or tap brightens a wing and reveals its monospace label
  */
 export function WolfMark() {
   const reduced = useReducedMotion();
+  const [active, setActive] = useState<number | null>(null);
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -45,8 +85,6 @@ export function WolfMark() {
 
   const rotateY = useTransform(x, (v) => v * 6);
   const rotateX = useTransform(y, (v) => v * -4);
-  const ringX = useTransform(x, (v) => v * -16);
-  const ringY = useTransform(y, (v) => v * -16);
   const wolfX = useTransform(x, (v) => v * 22);
   const wolfY = useTransform(y, (v) => v * 18);
 
@@ -90,6 +128,10 @@ export function WolfMark() {
     },
   };
 
+  /** Which wing (if any) is currently lit. */
+  const activeWing: WingNode["wing"] | null =
+    active === null ? null : NODES[active].wing;
+
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[34rem] [perspective:1200px]">
       {/* ambient glow + dot field */}
@@ -98,7 +140,7 @@ export function WolfMark() {
         className="pointer-events-none absolute inset-0 rounded-full opacity-70"
         style={{
           background:
-            "radial-gradient(circle at 50% 46%, rgba(198,202,209,0.07) 0%, transparent 58%)",
+            "radial-gradient(circle at 50% 46%, rgba(197,155,109,0.08) 0%, transparent 58%)",
         }}
       />
       <div
@@ -121,94 +163,146 @@ export function WolfMark() {
         {...enter}
         variants={variants}
       >
-        {/* --- outer hand-drawn constellation --- */}
-        <motion.svg
+        {/* --- the full winged wolf --- */}
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center"
+          initial={reduced ? undefined : { opacity: 0, scale: 0.94 }}
+          animate={reduced ? undefined : { opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          style={reduced ? undefined : { x: wolfX, y: wolfY }}
+        >
+          <motion.div
+            animate={reduced ? undefined : { y: [0, -9, 0] }}
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="w-[88%]"
+          >
+            <Image
+              src="/brand/wolf-logo-transparent.png"
+              alt="Wiz Logix — winged wolf emblem"
+              width={464}
+              height={503}
+              priority
+              className="h-auto w-full drop-shadow-[0_0_60px_rgba(197,155,109,0.14)]"
+            />
+          </motion.div>
+        </motion.div>
+
+        {/* --- interactive wing nodes --- */}
+        <svg
           viewBox="0 0 400 400"
           fill="none"
-          className="absolute inset-0 h-full w-full"
-          style={reduced ? undefined : { x: ringX, y: ringY }}
-          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          role="group"
+          aria-label="Wiz Logix capabilities"
         >
           {/* slow orbit ring */}
           <circle
             cx={C}
             cy={C}
-            r={R_SAT - 14}
+            r={134}
             stroke="var(--color-graphite)"
             strokeWidth="1"
             strokeDasharray="2 12"
             className="svg-center animate-orbit-slow"
           />
 
-          {/* hexagon edges — draw themselves in */}
-          {HEX.map((p, i) => (
-            <motion.path
-              key={`edge-${i}`}
-              d={edgePath(p, HEX[(i + 1) % 6])}
-              stroke={i % 2 === 0 ? "var(--color-graphite-2)" : "var(--color-silver-2)"}
-              strokeWidth="1.25"
-              variants={edgeVariants}
-            />
-          ))}
-
-          {/* radial spokes to satellites */}
-          {SATS.map((p, i) => {
-            const dx = p[0] - C;
-            const dy = p[1] - C;
-            const len = Math.hypot(dx, dy);
-            const ux = dx / len;
-            const uy = dy / len;
+          {/* thin connecting lines — one pair per wing */}
+          {LINKS.map(([from, to]) => {
+            const a = NODES[from];
+            const b = NODES[to];
+            const hot = activeWing === a.wing && activeWing === b.wing;
             return (
-              <motion.line
-                key={`spoke-${i}`}
-                x1={p[0] - ux * 26}
-                y1={p[1] - uy * 26}
-                x2={p[0] - ux * 6}
-                y2={p[1] - uy * 6}
-                stroke="var(--color-graphite-2)"
-                strokeWidth="1"
-                strokeDasharray="3 5"
+              <motion.path
+                key={`link-${from}-${to}`}
+                d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`}
+                style={{
+                  stroke: hot ? NODE_HOT : NODE,
+                  strokeOpacity: hot ? 0.95 : 0.32,
+                  strokeWidth: hot ? 1.4 : 1,
+                }}
                 variants={edgeVariants}
+                className="transition-[stroke,stroke-opacity,stroke-width] duration-300"
               />
             );
           })}
 
-          {/* hexagon vertices — spring in, then pulse */}
-          {HEX.map((p, i) => (
-            <motion.g key={`node-${i}`} variants={nodeVariants}>
-              <circle
-                cx={p[0]}
-                cy={p[1]}
-                r="9"
-                fill="var(--color-silver)"
-                opacity="0.12"
-                className="svg-center animate-pulse-node"
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              />
-              <circle
-                cx={p[0]}
-                cy={p[1]}
-                r="3.5"
-                fill="var(--color-white)"
-                className="svg-center animate-pulse-node"
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              />
-            </motion.g>
-          ))}
+          {/* the six nodes */}
+          {NODES.map((node, i) => {
+            const hot = active === i;
+            return (
+              <motion.g
+                key={`node-${i}`}
+                variants={nodeVariants}
+                className="pointer-events-auto cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-label={node.label}
+                aria-pressed={hot}
+                onPointerEnter={() => setActive(i)}
+                onPointerLeave={() =>
+                  setActive((cur) => (cur === i ? null : cur))
+                }
+                onClick={() => setActive((cur) => (cur === i ? null : i))}
+                onFocus={() => setActive(i)}
+                onBlur={() => setActive((cur) => (cur === i ? null : cur))}
+              >
+                {/* halo */}
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r="12"
+                  style={{
+                    fill: hot ? NODE_HOT : NODE,
+                    fillOpacity: hot ? 0.14 : 0.08,
+                    stroke: hot ? NODE_HOT : NODE,
+                    strokeOpacity: hot ? 0.8 : 0.35,
+                    strokeWidth: 1,
+                  }}
+                  className="transition-[fill,fill-opacity,stroke,stroke-opacity] duration-300"
+                />
+                {/* core */}
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={hot ? 4.5 : 3.5}
+                  style={{ fill: hot ? NODE_HOT : NODE }}
+                  className="transition-all duration-300"
+                />
 
-          {/* satellites */}
-          {SATS.map((p, i) => (
-            <motion.g key={`sat-${i}`} variants={nodeVariants}>
-              <circle
-                cx={p[0]}
-                cy={p[1]}
-                r="2.5"
-                fill="var(--color-silver-2)"
-                className="svg-center animate-pulse-node"
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              />
-            </motion.g>
-          ))}
+                {/* label chip — shown on hover / tap / focus */}
+                {hot && (
+                  <g>
+                    <rect
+                      x={r3(node.x - (node.label.length * LABEL_CHAR_W + 12) / 2)}
+                      y={r3(node.y + LABEL_OFFSET)}
+                      width={r3(node.label.length * LABEL_CHAR_W + 12)}
+                      height={LABEL_H}
+                      fill="var(--color-void)"
+                      fillOpacity="0.82"
+                      stroke={NODE_HOT}
+                      strokeOpacity="0.35"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={node.x}
+                      y={r3(node.y + LABEL_OFFSET + 10.5)}
+                      fill={NODE_HOT}
+                      fontSize="8.5"
+                      letterSpacing="0.5"
+                      textAnchor="middle"
+                      className="font-mono uppercase"
+                    >
+                      {node.label}
+                    </text>
+                  </g>
+                )}
+              </motion.g>
+            );
+          })}
 
           {/* corner brackets */}
           {[
@@ -226,35 +320,7 @@ export function WolfMark() {
               variants={edgeVariants}
             />
           ))}
-        </motion.svg>
-
-        {/* --- the wolf --- */}
-        <motion.div
-          className="absolute inset-0 flex items-center justify-center"
-          initial={reduced ? undefined : { opacity: 0, scale: 0.94 }}
-          animate={reduced ? undefined : { opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          style={reduced ? undefined : { x: wolfX, y: wolfY }}
-        >
-          <motion.div
-            animate={reduced ? undefined : { y: [0, -9, 0] }}
-            transition={{
-              duration: 7,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="w-[74%]"
-          >
-            <Image
-              src="/brand/wolf-logo-head.png"
-              alt="Wizlogix — geometric wolf emblem"
-              width={1920}
-              height={1080}
-              priority
-              className="h-auto w-full drop-shadow-[0_0_60px_rgba(198,202,209,0.12)]"
-            />
-          </motion.div>
-        </motion.div>
+        </svg>
 
         {/* scanline */}
         {!reduced && (
@@ -262,7 +328,7 @@ export function WolfMark() {
             aria-hidden
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]"
           >
-            <div className="animate-scan h-24 w-full bg-gradient-to-b from-transparent via-silver/[0.05] to-transparent" />
+            <div className="animate-scan h-24 w-full bg-gradient-to-b from-transparent via-bronze/[0.06] to-transparent" />
           </div>
         )}
       </motion.div>

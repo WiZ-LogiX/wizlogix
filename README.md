@@ -2,7 +2,7 @@
 
 **Strategic Thinking. Systematic Execution.**
 
-Dark-first, pure-monochrome agency site built around the Wizlogix wolf emblem. Next.js 16 + TypeScript + Tailwind v4.
+Dark-first agency site built around the Wiz Logix winged-wolf emblem, with warm bronze-gold accents on primary CTAs, active form steps and hover borders. Next.js 16 + TypeScript + Tailwind v4.
 
 ---
 
@@ -30,35 +30,36 @@ Everything you'll want to change lives in `src/content/` and `src/dictionaries/`
 | **Case study long-form stories** | `src/content/case-studies/<slug>.mdx` |
 | **All site copy (headings, buttons, form)** | `src/dictionaries/en.ts` |
 
-### 1. Turn on contact delivery
+### 1. Contact details
 
-In `src/content/site.ts`:
+Live values live in `src/content/site.ts`:
 
 ```ts
 contact: {
-  email: "hello@wizlogix.tech",       // your inbox
-  whatsappNumber: "201012345678",     // full international format, no "+", no spaces
-  hours: "Sun–Thu, 9:00–17:00 (GMT+2)",
+  email: "me@wizlogix.tech",          // your inbox
+  whatsappNumber: "201119854494",     // full international format, no "+", no spaces
+  hours: "Sun–Thu, 10:00 AM – 8:00 PM EET",
+  linkHub: "https://linktr.ee/wiz.lgx",
 },
 ```
 
-Until both are set, the site gracefully shows "coming soon" and the form still logs briefs.
+If email or WhatsApp are ever cleared, the site gracefully shows "coming soon" and the form still logs briefs.
 
 Then wire real delivery in `src/app/api/contact/route.ts` — the file contains a copy-paste Resend snippet (and a webhook alternative). Submissions are logged to the server console meanwhile.
 
-### 2. Replace the placeholder case studies
+### 2. Replace the case studies
 
-The three studies (`ai-support-automation`, `growth-pipeline-system`, `web-app-launch`) are **illustrative samples**. To replace:
+The three live studies (`planum-erp`, `ai-lead-growth-engine`, `ops-bi-command-center`) live in:
 
-1. Edit the entry in `src/content/case-studies.ts` (title, client, sector, metrics…).
-2. Overwrite the matching `src/content/case-studies/<slug>.mdx` with your story.
-3. To **add** a new study: add an entry + `.mdx` file, then add one import + branch in `src/content/case-study-bodies.tsx`.
+1. `src/content/case-studies.ts` — title, client, sector, metrics…
+2. `src/content/case-studies/<slug>.mdx` — the long-form story.
+3. `src/content/case-study-bodies.tsx` — one import + branch per slug.
 
 Keep the `slug` identical across all three places.
 
-### 3. Fill in the stats band
+### 3. The stats band
 
-`src/content/site.ts` → `stats` — currently `—` placeholders (e.g. `{ value: "40+", label: "Systems shipped" }`).
+`src/content/site.ts` → `stats` — currently `{ value: "5 Days", label: "Average Deployment" }` and three siblings.
 
 ---
 

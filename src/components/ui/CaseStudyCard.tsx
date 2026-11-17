@@ -15,7 +15,7 @@ export function CaseStudyCard({
   return (
     <Link
       href={`/work/${study.slug}`}
-      className="facet-cut group relative flex h-full flex-col border border-graphite bg-surface p-7 transition-all duration-500 hover:border-graphite-2 hover:bg-surface-2 md:p-9"
+      className="facet-cut group relative flex h-full flex-col border border-graphite bg-surface p-7 transition-all duration-500 hover:border-bronze/45 hover:bg-surface-2 md:p-9"
     >
       {/* index + meta */}
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
@@ -52,21 +52,21 @@ export function CaseStudyCard({
 
       {/* cta row */}
       <div className="mt-7 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-2 transition-colors duration-300 group-hover:text-white">
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-2 transition-colors duration-300 group-hover:text-bronze-light">
           {dict.featuredWork.viewCase}
         </span>
-        <span className="text-silver-2 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white">
+        <span className="text-silver-2 transition-all duration-300 group-hover:translate-x-1 group-hover:text-bronze-light">
           <Arrow />
         </span>
       </div>
 
-      {/* hover accent — silver corner glow */}
+      {/* hover accent — bronze corner glow */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-px -right-px h-10 w-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(circle at top right, rgba(244,245,247,0.14), transparent 70%)",
+            "radial-gradient(circle at top right, rgba(212,180,131,0.18), transparent 70%)",
         }}
       />
     </Link>

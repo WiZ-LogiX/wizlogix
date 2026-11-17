@@ -10,7 +10,7 @@ const dict = getDictionary();
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Wizlogix is named for intelligence — the wolf hunts in systems. Strategic thinking, systematic execution, and operating principles that keep systems running long after launch.",
+    "Wiz Logix is named for intelligence — the wolf hunts in systems. Strategic thinking, systematic execution, and operating principles that keep systems running long after launch.",
 };
 
 export default function AboutPage() {

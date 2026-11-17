@@ -9,11 +9,11 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-white text-void hover:bg-silver shadow-[0_0_0_1px_rgba(244,245,247,0.08)] hover:shadow-[0_0_28px_-8px_rgba(244,245,247,0.35)]",
+    "bg-bronze text-void hover:bg-bronze-light shadow-[0_0_0_1px_rgba(197,155,109,0.18)] hover:shadow-[0_0_28px_-8px_rgba(197,155,109,0.5)]",
   ghost:
-    "border border-graphite-2 text-silver hover:border-white hover:text-white hover:bg-white/[0.03]",
+    "border border-graphite-2 text-silver hover:border-bronze hover:text-bronze-light hover:bg-bronze/[0.04]",
   quiet:
-    "text-silver-2 hover:text-white after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full",
+    "text-silver-2 hover:text-bronze-light after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-bronze after:transition-all after:duration-300 hover:after:w-full",
 };
 
 const sizes: Record<Size, string> = {

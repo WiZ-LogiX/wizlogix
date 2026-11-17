@@ -80,10 +80,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-silver-2 transition-colors duration-300 hover:text-white"
+                className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-silver-2 transition-colors duration-300 hover:text-bronze-light"
               >
                 {item.label}
-                <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-white transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-bronze transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>
@@ -97,7 +97,7 @@ export function Header() {
           {/* mobile trigger */}
           <button
             onClick={() => setOpen((v) => !v)}
-            className="relative z-10 flex h-10 w-10 items-center justify-center border border-graphite-2 text-silver transition-colors hover:border-white hover:text-white md:hidden"
+            className="relative z-10 flex h-10 w-10 items-center justify-center border border-graphite-2 text-silver transition-colors hover:border-bronze hover:text-bronze-light md:hidden"
             aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
             aria-expanded={open}
           >

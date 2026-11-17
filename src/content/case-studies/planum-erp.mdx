@@ -1,0 +1,15 @@
+## The situation
+
+Planum was running a manufacturing and distribution operation on a patchwork of spreadsheets, WhatsApp threads and a legacy quoting process. Every quotation was rebuilt by hand: costs re-keyed, margins guessed, Arabic and English versions typed separately, and delivery promises made before anyone could see live stock.
+
+The bottleneck was not the sales team — it was the paperwork around them. Dynamic costing meant every price was a spreadsheet argument, and inventory was known only after a stock count.
+
+## The approach
+
+We designed one platform and built it end to end. The front end is React 19 with TypeScript; the edge layer runs on Cloudflare Workers, so the app stays fast for a distributed team. PostgreSQL with Drizzle holds the schema and every transactional record — items, costing rules, production orders and stock movements in one place.
+
+Dynamic costing became a rule engine instead of a spreadsheet: inputs flow through the product configuration and return a defensible price with the margin visible. Quotations render as polished Arabic and English PDFs in about 60 seconds — bilingual, branded, and generated server-side in one pass. Production workflows move a job from order to dispatch with each transition recorded, and the inventory view updates live from every movement rather than a nightly reconciliation.
+
+## The outcome
+
+Quotation turnaround fell from hours to 60 seconds, in both languages and in the client's own format. Costing is no longer a manual exercise — pricing rules live in the system and apply consistently on every quote. Production and inventory now share one source of truth, so the team sees what is in stock, what is in production, and what is committed before a customer is promised anything. Planum now runs as one operational intelligence platform instead of six disconnected tools.

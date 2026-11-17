@@ -1,18 +1,23 @@
 @import "tailwindcss";
 
 /* ============================================================
-   WIZLOGIX — DESIGN SYSTEM
-   Pure monochrome. Near-black canvas, graphite structure,
-   silver detail, white signal. No accent color by design.
+   WIZ LOGIX — DESIGN SYSTEM
+   Dark obsidian canvas, graphite structure, silver detail,
+   white signal — with a warm bronze-gold accent used
+   selectively: primary CTAs, active form steps, hover borders.
    ============================================================ */
 
 @theme {
   /* --- Surfaces (dark-first) --- */
-  --color-void: #0a0a0b; /* page canvas — matches logo bg family */
+  --color-void: #0b0c0e; /* dark obsidian canvas — matches the brand art */
   --color-surface: #101114; /* elevated panels */
   --color-surface-2: #16181d; /* cards on cards */
   --color-graphite: #23262c; /* hairlines, dividers */
   --color-graphite-2: #2e3138; /* stronger borders */
+
+  /* --- Accent (warm bronze-gold — used sparingly) --- */
+  --color-bronze: #c59b6d; /* primary accent — CTAs, active states, nodes */
+  --color-bronze-light: #d4b483; /* brightened accent — hovers, highlights */
 
   /* --- Ink (wolf's facets, light half) --- */
   --color-white: #f4f5f7; /* primary text */

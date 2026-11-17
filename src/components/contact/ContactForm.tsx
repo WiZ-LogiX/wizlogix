@@ -51,7 +51,7 @@ const STEPS = [
 ];
 
 const inputClass =
-  "w-full border border-graphite bg-transparent px-4 py-3.5 text-sm text-white placeholder:text-muted transition-colors duration-300 focus:border-white focus:outline-none";
+  "w-full border border-graphite bg-transparent px-4 py-3.5 text-sm text-white placeholder:text-muted transition-colors duration-300 focus:border-bronze focus:outline-none";
 const labelClass =
   "mb-2.5 block font-mono text-[10px] uppercase tracking-[0.22em] text-silver-2";
 
@@ -182,14 +182,14 @@ export function ContactForm() {
           <span>
             {dict.contact.stepOf} {step + 1} {dict.contact.of} {STEPS.length}
           </span>
-          <span className="text-silver-2">{current.key}</span>
+          <span className="text-bronze">{current.key}</span>
         </div>
         <div className="mt-4 flex gap-1.5">
           {STEPS.map((s, i) => (
             <span
               key={s.key}
               className={`h-px flex-1 transition-colors duration-500 ${
-                i <= step ? "bg-white" : "bg-graphite-2"
+                i <= step ? "bg-bronze" : "bg-graphite-2"
               }`}
             />
           ))}
@@ -215,15 +215,15 @@ export function ContactForm() {
                   onClick={() => toggleService(s)}
                   className={`facet-cut-sm border px-5 py-4 text-left font-mono text-[11px] uppercase tracking-[0.16em] transition-all duration-300 ${
                     active
-                      ? "border-white bg-white/[0.06] text-white"
-                      : "border-graphite-2 text-silver-2 hover:border-silver-2 hover:text-silver"
+                      ? "border-bronze bg-bronze/[0.08] text-bronze-light"
+                      : "border-graphite-2 text-silver-2 hover:border-bronze hover:text-silver"
                   }`}
                 >
                   <span className="flex items-center justify-between gap-3">
                     {s}
                     <span
                       className={`inline-block h-2 w-2 shrink-0 rotate-45 transition-colors ${
-                        active ? "bg-white" : "bg-graphite-2"
+                        active ? "bg-bronze" : "bg-graphite-2"
                       }`}
                     />
                   </span>
@@ -299,8 +299,8 @@ export function ContactForm() {
                     onClick={() => setValue("budget", b)}
                     className={`facet-cut-sm border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300 ${
                       budget === b
-                        ? "border-white bg-white/[0.06] text-white"
-                        : "border-graphite-2 text-silver-2 hover:border-silver-2"
+                        ? "border-bronze bg-bronze/[0.08] text-bronze-light"
+                        : "border-graphite-2 text-silver-2 hover:border-bronze"
                     }`}
                   >
                     {b}
@@ -318,8 +318,8 @@ export function ContactForm() {
                     onClick={() => setValue("timeline", t)}
                     className={`facet-cut-sm border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300 ${
                       timeline === t
-                        ? "border-white bg-white/[0.06] text-white"
-                        : "border-graphite-2 text-silver-2 hover:border-silver-2"
+                        ? "border-bronze bg-bronze/[0.08] text-bronze-light"
+                        : "border-graphite-2 text-silver-2 hover:border-bronze"
                     }`}
                   >
                     {t}

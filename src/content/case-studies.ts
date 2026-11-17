@@ -2,12 +2,12 @@
  * ============================================================
  * CASE STUDIES REGISTRY
  * ============================================================
- * ⚠️  PLACEHOLDER PROJECTS — these are illustrative samples.
- * ✏️  Replace with your real engagements when ready:
+ * ✏️  EDIT THIS FILE to update titles, clients, metrics and summaries.
  *      1. Edit the entries below (title, client, metrics, summary)
  *      2. Replace the matching file in `case-studies/<slug>.mdx`
- *      with your long-form story (Challenge → Approach → Outcome)
- * No code changes needed. Keep `slug` in sync between the two.
+ *         with the long-form story (Challenge → Approach → Outcome)
+ *      3. Add the matching import + branch in `case-study-bodies.tsx`
+ * No component code changes needed. Keep `slug` in sync across all three.
  * ============================================================
  */
 
@@ -26,50 +26,50 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "ai-support-automation",
-    title: "Tier-1 support, fully automated",
-    client: "Northbound (DTC retail)",
-    sector: "E-commerce",
-    year: "2025",
-    services: ["Automation & AI", "Web & App Development"],
+    slug: "planum-erp",
+    title: "Planum — Unified Operational Intelligence & ERP Platform",
+    client: "Planum",
+    sector: "Industrial & Distribution",
+    year: "2026",
+    services: ["AI Systems & Custom Software", "Data & Workflow Automation"],
     summary:
-      "A support team drowning in repetitive tickets. We built an AI agent that resolves tier-1 end-to-end and escalates with full context — wired into their existing helpdesk and order system.",
+      "A React 19 + TypeScript ERP running on Cloudflare Workers with a PostgreSQL/Drizzle core — dynamic costing, Arabic and English PDF quotations in 60 seconds, production workflows and live inventory in one system.",
     metrics: [
-      { value: "70%", label: "Tier-1 tickets auto-resolved" },
-      { value: "4.2h → 3m", label: "First response time" },
-      { value: "31h", label: "Saved per week" },
+      { value: "60 Sec", label: "Quotation turnaround" },
+      { value: "100%", label: "Costing automated" },
+      { value: "24/7", label: "Live inventory visibility" },
     ],
     featured: true,
   },
   {
-    slug: "growth-pipeline-system",
-    title: "A pipeline that runs itself",
-    client: "Meridian Ops (B2B SaaS)",
-    sector: "SaaS",
-    year: "2025",
-    services: ["Business Development", "Automation & AI"],
+    slug: "ai-lead-growth-engine",
+    title: "Full-Funnel Meta Ads & 15-Second AI Lead Qualifier",
+    client: "Wiz Logix Growth Engine",
+    sector: "Paid Media & Lead Generation",
+    year: "2026",
+    services: ["Marketing & Growth Engineering", "Data & Workflow Automation"],
     summary:
-      "Leads were leaking between spreadsheets, inboxes and a CRM nobody trusted. We rebuilt the pipeline as one automated system — capture, scoring, routing and follow-ups with zero manual chasing.",
+      "A Meta Ads funnel, conversion landing page and n8n + Gemini AI WhatsApp qualifier — every lead answered and scored in about 15 seconds, with a live ROAS dashboard behind it.",
     metrics: [
-      { value: "3.1x", label: "Qualified pipeline in 90 days" },
-      { value: "-42%", label: "Sales admin time" },
-      { value: "6 wks", label: "Diagnosis to live" },
+      { value: "15 Sec", label: "Lead qualification" },
+      { value: "< 20 Sec", label: "First response time" },
+      { value: "Live", label: "ROAS dashboard" },
     ],
     featured: true,
   },
   {
-    slug: "web-app-launch",
-    title: "From zero to launched in 9 weeks",
-    client: "Fieldnote (mobile startup)",
-    sector: "Startup",
-    year: "2024",
-    services: ["Web & App Development"],
+    slug: "ops-bi-command-center",
+    title: "Enterprise Operations & Workforce BI Command Center",
+    client: "Enterprise Operations Group",
+    sector: "Workforce Management",
+    year: "2025",
+    services: ["Data & Workflow Automation", "AI Systems & Custom Software"],
     summary:
-      "A two-sided marketplace for field technicians, from blank repo to public launch. Design system, web app, payments and admin tooling — built to hand over on day one.",
+      "An automated analytics engine tracking 15,600+ interval records across 325+ staff — surfacing adherence, shrinkage and margin KPIs continuously instead of in monthly spreadsheets.",
     metrics: [
-      { value: "9 wks", label: "Kickoff to launch" },
-      { value: "40+", label: "Screens shipped" },
-      { value: "2,400", label: "Jobs in first month" },
+      { value: "15,600+", label: "Interval records tracked" },
+      { value: "325+", label: "Staff measured" },
+      { value: "3 KPIs", label: "Adherence, shrinkage, margin" },
     ],
     featured: true,
   },

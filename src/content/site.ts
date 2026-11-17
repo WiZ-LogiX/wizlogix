@@ -1,47 +1,45 @@
 /**
  * ============================================================
- * WIZLOGIX — SITE CONFIG
+ * WIZ LOGIX — SITE CONFIG
  * ============================================================
  * ✏️  EDIT THIS FILE to update contact details, stats and nav.
  *     No code changes needed anywhere else.
- *
- * ⚠️  PLACEHOLDERS — replace the values marked TODO before launch.
  * ============================================================
  */
 
 export const site = {
-  name: "Wizlogix",
+  name: "Wiz Logix",
   domain: "wizlogix.tech",
   url: "https://wizlogix.tech",
   tagline: "Strategic Thinking. Systematic Execution.",
   description:
-    "Wizlogix builds intelligent automation and growth systems for ambitious businesses — AI solutions, business development, and web & app engineering under one roof.",
+    "Wiz Logix builds intelligent automation and growth systems for ambitious businesses — AI systems & custom software, marketing & growth engineering, and data & workflow automation under one roof.",
 
   /* ------------------------------------------------------------
-     ✏️  CONTACT — TODO: fill these in when ready.
-     Until then, the contact form will show a "setup pending" note.
-     ------------------------------------------------------------ */
+      CONTACT — the single source of truth for every direct line.
+      ------------------------------------------------------------ */
   contact: {
-    /** TODO: set real email, e.g. "hello@wizlogix.tech" */
-    email: "",
-    /** WhatsApp number in full international format, no "+" or spaces, e.g. "201012345678" */
-    whatsappNumber: "",
+    /** Primary inbox */
+    email: "me@wizlogix.tech",
+    /** WhatsApp number in full international format, no "+" or spaces */
+    whatsappNumber: "201119854494",
     /** Short prefilled WhatsApp message (URL-encoded automatically) */
     whatsappMessage:
-      "Hi Wizlogix, I'd like to discuss a project. Here's what we need:",
-    /** TODO: business hours label shown on the contact page */
-    hours: "",
+      "Hi Wiz Logix, I'd like to discuss a project. Here's what we need:",
+    /** Business hours label shown on the contact page and footer */
+    hours: "Sun–Thu, 10:00 AM – 8:00 PM EET",
+    /** Link hub — every profile and booking link in one place */
+    linkHub: "https://linktr.ee/wiz.lgx",
   },
 
   /* ------------------------------------------------------------
-     ✏️  STATS — TODO: replace with your real numbers.
-     Displayed in the credibility band on the home page.
-     ------------------------------------------------------------ */
+      STATS — displayed in the credibility band on the home page.
+      ------------------------------------------------------------ */
   stats: [
-    { value: "—", label: "Systems shipped" },
-    { value: "—", label: "Clients served" },
-    { value: "—", label: "Avg. hours saved / month" },
-    { value: "—", label: "Countries" },
+    { value: "5 Days", label: "Average Deployment" },
+    { value: "< 20 Sec", label: "AI Lead Response" },
+    { value: "60 Sec", label: "Quote Turnaround" },
+    { value: "100%", label: "Private Cloud Control" },
   ],
 
   nav: [

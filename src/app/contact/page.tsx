@@ -11,7 +11,7 @@ const dict = getDictionary();
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with Wizlogix. A four-question brief — services, business, context, and the problem worth solving.",
+    "Start a project with Wiz Logix. A four-question brief — services, business, context, and the problem worth solving.",
 };
 
 export default function ContactPage() {
@@ -99,6 +99,24 @@ export default function ContactPage() {
                     </dt>
                     <dd className="mt-2 text-sm text-silver">
                       {site.contact.hours}
+                    </dd>
+                  </div>
+                )}
+
+                {site.contact.linkHub && (
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                      {dict.contact.linkHubLabel}
+                    </dt>
+                    <dd className="mt-2">
+                      <a
+                        href={site.contact.linkHub}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-silver transition-colors hover:text-bronze-light"
+                      >
+                        linktr.ee/wiz.lgx
+                      </a>
                     </dd>
                   </div>
                 )}

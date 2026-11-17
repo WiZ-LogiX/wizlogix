@@ -66,7 +66,7 @@ export function Footer() {
                 {contactReady ? (
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="text-silver transition-colors duration-300 hover:text-white"
+                    className="text-silver transition-colors duration-300 hover:text-bronze-light"
                   >
                     {site.contact.email}
                   </a>
@@ -82,7 +82,7 @@ export function Footer() {
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-silver transition-colors duration-300 hover:text-white"
+                    className="text-silver transition-colors duration-300 hover:text-bronze-light"
                   >
                     WhatsApp
                   </a>
@@ -90,6 +90,18 @@ export function Footer() {
                   <span className="text-muted">WhatsApp — coming soon</span>
                 )}
               </li>
+              {site.contact.linkHub && (
+                <li>
+                  <a
+                    href={site.contact.linkHub}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-silver transition-colors duration-300 hover:text-bronze-light"
+                  >
+                    {dict.footer.linkHubLabel}
+                  </a>
+                </li>
+              )}
               {site.contact.hours && (
                 <li className="text-muted">{site.contact.hours}</li>
               )}

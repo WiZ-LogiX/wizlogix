@@ -2,7 +2,7 @@ import type { MDXComponents } from "mdx/types";
 
 /**
  * MDX component map for case-study long-form content.
- * Styled to match the Wizlogix design system.
+ * Styled to match the Wiz Logix design system.
  */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {

@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * WIZLOGIX — ENGLISH DICTIONARY
+ * WIZ LOGIX — ENGLISH DICTIONARY
  * ============================================================
  * All UI copy lives here (i18n-ready).
  * To add Arabic later: copy this file to `ar.ts`, translate,
@@ -30,7 +30,7 @@ const en = {
     eyebrow: "// AI · AUTOMATION · BUSINESS DEVELOPMENT",
     line1: "Strategic Thinking.",
     line2: "Systematic Execution.",
-    sub: "Wizlogix engineers intelligent systems for ambitious businesses — automation, AI solutions, business development, and web & app engineering, under one roof.",
+    sub: "Wiz Logix engineers intelligent systems for ambitious businesses — AI systems, marketing & growth engineering, and data & workflow automation, under one roof.",
     ctaPrimary: "Start a project",
     ctaSecondary: "View our work",
     scroll: "Scroll to explore",
@@ -42,39 +42,39 @@ const en = {
   services: {
     label: "// 01 — SERVICES",
     title: "Intelligence, engineered into operations",
-    sub: "Two lead disciplines that compound each other — intelligence and growth — plus the engineering to build anything they dream up.",
+    sub: "Three pillars that compound each other — AI systems, growth engineering, and workflow automation — under one roof.",
     items: [
       {
         num: "01",
-        title: "Automation & AI Solutions",
-        desc: "We map how your business actually runs, then remove the drag — AI agents, workflow automation, integrations and internal tools that work while you sleep.",
+        title: "AI Systems & Custom Software",
+        desc: "We map how your business actually runs, then remove the drag — AI agents, custom software and internal tools that work while you sleep.",
         points: [
           "AI agents & assistants",
-          "Workflow automation",
+          "Custom software & ERP systems",
           "Systems integration",
           "Internal tools & dashboards",
         ],
       },
       {
         num: "02",
-        title: "Business Development",
-        desc: "Strategy that compounds: market positioning, pipeline systems and growth infrastructure — built to be measured, not guessed.",
+        title: "Marketing & Growth Engineering",
+        desc: "Strategy that compounds: positioning, paid acquisition and funnel engineering — built to be measured, not guessed.",
         points: [
+          "Meta Ads & paid acquisition",
+          "Conversion landing systems",
           "Growth strategy & positioning",
           "Pipeline & CRM systems",
-          "Partner & channel development",
-          "Sales enablement",
         ],
       },
       {
         num: "03",
-        title: "Web & App Development",
-        desc: "The engineering layer — websites, web apps and mobile products built fast, built right, and built to scale with you.",
+        title: "Data & Workflow Automation",
+        desc: "The automation layer — data pipelines, workflow orchestration and BI dashboards that keep operations running without manual chasing.",
         points: [
-          "Websites & landing systems",
-          "Web applications",
-          "Mobile apps",
-          "E-commerce",
+          "Workflow automation (n8n)",
+          "Data pipelines & ETL",
+          "BI dashboards & reporting",
+          "Document & quote automation",
         ],
       },
     ],
@@ -135,7 +135,7 @@ const en = {
     titleAccent: "your edge?",
     sub: "Tell us what's slowing you down. We'll tell you — straight — whether we can fix it, and what it takes.",
     primary: "Start a project",
-    secondary: "hello@wizlogix.tech",
+    secondary: "me@wizlogix.tech",
   },
 
   work: {
@@ -219,6 +219,7 @@ const en = {
     emailLabel: "Email",
     whatsappLabel: "WhatsApp",
     hoursLabel: "Hours",
+    linkHubLabel: "All links",
     pendingNote:
       "Contact details are being set up — submissions are still captured and the team is notified.",
     stepOf: "Step",
@@ -279,9 +280,9 @@ const en = {
       options: ["ASAP", "This month", "This quarter", "Exploring"],
     },
     serviceOptions: [
-      "Automation & AI",
-      "Business Development",
-      "Web & App Development",
+      "AI Systems & Custom Software",
+      "Marketing & Growth Engineering",
+      "Data & Workflow Automation",
       "Not sure yet",
     ],
   },
@@ -290,6 +291,7 @@ const en = {
     tagline: "Strategic Thinking. Systematic Execution.",
     navTitle: "Navigate",
     contactTitle: "Contact",
+    linkHubLabel: "All links",
     langNote: "English",
     langNoteSoon: "العربية — soon",
     rights: "All rights reserved.",

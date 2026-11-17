@@ -11,7 +11,7 @@ const dict = getDictionary();
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies from Wizlogix — AI automation, business development systems and web & app builds, with the challenge, the approach and the numbers.",
+    "Case studies from Wiz Logix — AI systems & custom software, marketing & growth engineering, and data & workflow automation, with the challenge, the approach and the numbers.",
 };
 
 export default function WorkPage() {
