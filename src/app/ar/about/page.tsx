@@ -4,14 +4,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { getDictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
-const dict = getDictionary();
+const locale = "ar" as const;
+const dict = getDictionary(locale);
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Wiz Logix is named for intelligence — the wolf hunts in systems. Strategic thinking, systematic execution, and operating principles that keep systems running long after launch.",
-};
+export const metadata: Metadata = pageMetadata({
+  locale,
+  pathname: "/about",
+  title: "عن Wiz Logix",
+  description: dict.meta.description,
+});
 
 export default function AboutPage() {
   return (
@@ -25,7 +28,7 @@ export default function AboutPage() {
             </h1>
           </Reveal>
 
-          {/* philosophy — wordmark left, copy right */}
+          {/* philosophy — wordmark on the start side, copy on the end side */}
           <div className="mt-16 grid items-center gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <Reveal>
               <div className="relative mx-auto w-full max-w-sm sm:max-w-md">
@@ -89,7 +92,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand locale={locale} dict={dict} />
     </>
   );
 }

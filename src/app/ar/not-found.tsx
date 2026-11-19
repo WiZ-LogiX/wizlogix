@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/Button";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, homePath, route } from "@/lib/i18n";
 
-const dict = getDictionary();
+const locale = "ar" as const;
+const dict = getDictionary(locale);
 
 export default function NotFound() {
   return (
@@ -18,7 +19,7 @@ export default function NotFound() {
         }}
       />
       <div className="relative mx-auto max-w-2xl px-5 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver-2">
+        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver-2" dir="ltr">
           {"// ERROR 404"}
         </p>
         <h1 className="mt-6 font-display text-5xl font-bold tracking-tight text-white md:text-7xl">
@@ -28,23 +29,23 @@ export default function NotFound() {
           {dict.notFound.desc}
         </p>
         <div className="mt-10 flex justify-center">
-          <ButtonLink href="/" size="lg">
-            <span className="transition-transform duration-300 group-hover:-translate-x-1">
+          <ButtonLink href={homePath(locale)} size="lg">
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
               <Arrow />
             </span>
             {dict.notFound.cta}
           </ButtonLink>
         </div>
-        <p className="mt-14 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-          <Link href="/work" className="hover:text-silver-2">
+        <p className="mt-14 font-mono text-[10px] uppercase tracking-[0.25em] text-muted" dir="ltr">
+          <Link href={route(locale, "/work")} className="hover:text-silver-2">
             /work
           </Link>
           {" · "}
-          <Link href="/services" className="hover:text-silver-2">
+          <Link href={route(locale, "/services")} className="hover:text-silver-2">
             /services
           </Link>
           {" · "}
-          <Link href="/about" className="hover:text-silver-2">
+          <Link href={route(locale, "/about")} className="hover:text-silver-2">
             /about
           </Link>
         </p>

@@ -4,15 +4,18 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, route } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
-const dict = getDictionary();
+const locale = "ar" as const;
+const dict = getDictionary(locale);
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "AI automation, business development systems, and web & app engineering — three disciplines, one system. No pricing games.",
-};
+export const metadata: Metadata = pageMetadata({
+  locale,
+  pathname: "/services",
+  title: "خدماتنا",
+  description: dict.meta.description,
+});
 
 export default function ServicesPage() {
   return (
@@ -45,7 +48,7 @@ export default function ServicesPage() {
               <Reveal key={item.num} delay={0.06 * i}>
                 <div className="group grid gap-8 border-b border-graphite py-12 transition-colors duration-500 hover:bg-surface md:grid-cols-[1fr_1.2fr] md:gap-16 md:px-4">
                   <div>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="font-mono text-[11px] text-muted" dir="ltr">
                       {item.num}
                     </span>
                     <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl">
@@ -104,16 +107,16 @@ export default function ServicesPage() {
                   {dict.servicesPage.ctaDesc}
                 </p>
               </div>
-              <ButtonLink href="/contact" size="lg">
+              <ButtonLink href={route(locale, "/contact")} size="lg">
                 {dict.servicesPage.ctaButton}
-                <Arrow />
+                <Arrow className="rtl:rotate-180" />
               </ButtonLink>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand locale={locale} dict={dict} />
     </>
   );
 }

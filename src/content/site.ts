@@ -10,7 +10,7 @@
 export const site = {
   name: "Wiz Logix",
   domain: "wizlogix.tech",
-  url: "https://wizlogix.tech",
+  url: "https://www.wizlogix.tech",
   tagline: "Strategic Thinking. Systematic Execution.",
   description:
     "Wiz Logix builds intelligent automation and growth systems for ambitious businesses — AI systems & custom software, marketing & growth engineering, and data & workflow automation under one roof.",

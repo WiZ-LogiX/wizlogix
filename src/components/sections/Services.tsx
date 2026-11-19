@@ -2,11 +2,15 @@ import { Arrow } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getDictionary } from "@/lib/i18n";
+import type { Dictionary } from "@/dictionaries/en";
+import { route, type Locale } from "@/lib/i18n";
 
-const dict = getDictionary();
+type ServicesProps = {
+  locale: Locale;
+  dict: Dictionary;
+};
 
-export function Services() {
+export function Services({ locale, dict }: ServicesProps) {
   return (
     <section className="relative border-t border-graphite py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -70,13 +74,20 @@ export function Services() {
         </div>
 
         {/* cta */}
-        <Reveal delay={0.2} className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal
+          delay={0.2}
+          className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between"
+        >
           <p className="max-w-md text-sm leading-relaxed text-muted">
             {dict.services.ctaNote}
           </p>
-          <ButtonLink href="/services" variant="ghost" size="lg">
+          <ButtonLink
+            href={route(locale, "/services")}
+            variant="ghost"
+            size="lg"
+          >
             {dict.services.cta}
-            <Arrow />
+            <Arrow className="rtl:rotate-180" />
           </ButtonLink>
         </Reveal>
       </div>

@@ -5,14 +5,19 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { contactReady, site, whatsappLink } from "@/content/site";
 import { getDictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
-const dict = getDictionary();
+const locale = "en" as const;
+const dict = getDictionary(locale);
+const c = dict.contact;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  locale,
+  pathname: "/contact",
   title: "Contact",
   description:
     "Start a project with Wiz Logix. A four-question brief — services, business, context, and the problem worth solving.",
-};
+});
 
 export default function ContactPage() {
   const wa = whatsappLink();
@@ -31,36 +36,37 @@ export default function ContactPage() {
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-3xl">
-          <SectionLabel>{dict.contact.label}</SectionLabel>
+          <SectionLabel>{c.label}</SectionLabel>
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl">
-            {dict.contact.title}
+            {c.title}
           </h1>
           <p className="mt-6 text-base leading-relaxed text-silver md:text-lg">
-            {dict.contact.sub}
+            {c.sub}
           </p>
         </Reveal>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           {/* form */}
           <Reveal>
-            <ContactForm />
+            <ContactForm dict={dict} locale={locale} />
           </Reveal>
 
           {/* sidebar */}
           <Reveal delay={0.12}>
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <SectionLabel>{dict.contact.sidebarTitle}</SectionLabel>
+              <SectionLabel>{c.sidebarTitle}</SectionLabel>
 
               <dl className="mt-6 space-y-6">
                 <div>
-                  <dt className={`font-mono text-[10px] uppercase tracking-[0.22em] text-muted`}>
-                    {dict.contact.emailLabel}
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                    {c.emailLabel}
                   </dt>
                   <dd className="mt-2">
                     {contactReady ? (
                       <a
                         href={`mailto:${site.contact.email}`}
-                        className="text-sm text-silver transition-colors hover:text-white"
+                        className="text-sm text-silver transition-colors duration-300 hover:text-bronze-light"
+                        dir="ltr"
                       >
                         {site.contact.email}
                       </a>
@@ -74,7 +80,7 @@ export default function ContactPage() {
 
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-                    {dict.contact.whatsappLabel}
+                    {c.whatsappLabel}
                   </dt>
                   <dd className="mt-2">
                     {wa ? (
@@ -82,38 +88,38 @@ export default function ContactPage() {
                         href={wa}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-silver transition-colors hover:text-white"
+                        className="text-sm text-silver transition-colors duration-300 hover:text-bronze-light"
                       >
-                        Message us
+                        {c.whatsappLabel}
                       </a>
                     ) : (
-                      <span className="text-sm text-muted">— coming soon</span>
+                      <span className="text-sm text-muted">
+                        {c.whatsappLabel} — coming soon
+                      </span>
                     )}
                   </dd>
                 </div>
 
-                {site.contact.hours && (
+                {c.hours && (
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-                      {dict.contact.hoursLabel}
+                      {c.hoursLabel}
                     </dt>
-                    <dd className="mt-2 text-sm text-silver">
-                      {site.contact.hours}
-                    </dd>
+                    <dd className="mt-2 text-sm text-silver">{c.hours}</dd>
                   </div>
                 )}
 
                 {site.contact.linkHub && (
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-                      {dict.contact.linkHubLabel}
+                      {c.linkHubLabel}
                     </dt>
                     <dd className="mt-2">
                       <a
                         href={site.contact.linkHub}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-silver transition-colors hover:text-bronze-light"
+                        className="text-sm text-silver transition-colors duration-300 hover:text-bronze-light"
                       >
                         linktr.ee/wiz.lgx
                       </a>
@@ -123,8 +129,8 @@ export default function ContactPage() {
               </dl>
 
               {!contactReady && (
-                <p className="mt-8 border-l border-graphite-2 ps-4 text-xs leading-relaxed text-muted">
-                  {dict.contact.pendingNote}
+                <p className="mt-8 border-s border-graphite-2 ps-4 text-xs leading-relaxed text-muted">
+                  {c.pendingNote}
                 </p>
               )}
 

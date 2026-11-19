@@ -4,12 +4,16 @@ import { CaseStudyCard } from "@/components/ui/CaseStudyCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { featuredCaseStudies } from "@/content/case-studies";
-import { getDictionary } from "@/lib/i18n";
+import type { Dictionary } from "@/dictionaries/en";
+import { route, type Locale } from "@/lib/i18n";
 
-const dict = getDictionary();
+type FeaturedWorkProps = {
+  locale: Locale;
+  dict: Dictionary;
+};
 
-export function FeaturedWork() {
-  const studies = featuredCaseStudies();
+export function FeaturedWork({ locale, dict }: FeaturedWorkProps) {
+  const studies = featuredCaseStudies(locale);
 
   return (
     <section className="relative border-t border-graphite py-24 md:py-32">
@@ -24,16 +28,25 @@ export function FeaturedWork() {
               {dict.featuredWork.sub}
             </p>
           </div>
-          <ButtonLink href="/work" variant="ghost" className="shrink-0">
+          <ButtonLink
+            href={route(locale, "/work")}
+            variant="ghost"
+            className="shrink-0"
+          >
             {dict.featuredWork.viewAll}
-            <Arrow />
+            <Arrow className="rtl:rotate-180" />
           </ButtonLink>
         </Reveal>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
           {studies.map((study, i) => (
             <Reveal key={study.slug} delay={0.1 * i}>
-              <CaseStudyCard study={study} index={i} />
+              <CaseStudyCard
+                study={study}
+                index={i}
+                locale={locale}
+                dict={dict}
+              />
             </Reveal>
           ))}
         </div>

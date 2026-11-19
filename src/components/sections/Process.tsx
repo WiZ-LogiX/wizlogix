@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getDictionary } from "@/lib/i18n";
+import type { Dictionary } from "@/dictionaries/en";
 
-const dict = getDictionary();
+type ProcessProps = {
+  dict: Dictionary;
+};
 
-export function Process() {
+export function Process({ dict }: ProcessProps) {
   const phases = [dict.process.phase1, dict.process.phase2];
 
   return (
@@ -49,7 +51,7 @@ export function Process() {
                 </span>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
-                    PHASE 0{pi + 1}
+                    {dict.process.phaseLabel} 0{pi + 1}
                   </p>
                   <h3 className="font-display text-xl font-bold tracking-tight text-white md:text-2xl">
                     {phase.name}
@@ -68,7 +70,7 @@ export function Process() {
                     key={step.name}
                     className="group flex gap-5 bg-void p-5 transition-colors duration-500 hover:bg-surface"
                   >
-                    <span className="font-mono text-[11px] text-silver-2">
+                    <span className="font-mono text-[11px] text-silver-2" dir="ltr">
                       {pi + 1}.{si + 1}
                     </span>
                     <div>

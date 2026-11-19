@@ -74,6 +74,28 @@
 }
 
 /* ============================================================
+   ARABIC (RTL) TYPOGRAPHY
+   IBM Plex Sans Arabic takes over as display + body when dir=rtl.
+   JetBrains Mono stays for technical labels/numerals (dir=ltr).
+   ============================================================ */
+
+[dir="rtl"] {
+  --font-display: var(--font-arabic), "Arial", sans-serif;
+  --font-sans: var(--font-arabic), "Arial", sans-serif;
+}
+
+/* Arabic is cursive: letter-spacing breaks glyph joins, so the tracking
+   utilities are neutralised on RTL pages (unlayered → wins over utilities). */
+[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: normal !important;
+}
+
+/* Arabic reads better with slightly looser leading */
+[dir="rtl"] body {
+  line-height: 1.7;
+}
+
+/* ============================================================
    BASE
    ============================================================ */
 

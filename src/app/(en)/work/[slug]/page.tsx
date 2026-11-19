@@ -3,19 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/Button";
+import { MetricValue } from "@/components/ui/MetricValue";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { caseStudies, getCaseStudy } from "@/content/case-studies";
+import { caseStudiesFor, getCaseStudy } from "@/content/case-studies";
 import { CaseStudyBody } from "@/content/case-study-bodies";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, route } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
-const dict = getDictionary();
+const locale = "en" as const;
+const dict = getDictionary(locale);
 
 /** This segment reads URL data (`params`) — it cannot render an instant UI. */
 export const instant = false;
 
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  return caseStudiesFor(locale).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -24,17 +27,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
+  const study = getCaseStudy(slug, locale);
   if (!study) return { title: "Not found" };
-  return {
+  return pageMetadata({
+    locale,
+    pathname: `/work/${slug}`,
     title: study.title,
     description: study.summary,
-    openGraph: {
-      title: `${study.title} — ${study.client}`,
-      description: study.summary,
-      type: "article",
-    },
-  };
+    ogType: "article",
+  });
 }
 
 export default async function CaseStudyPage({
@@ -43,11 +44,12 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
+  const study = getCaseStudy(slug, locale);
   if (!study) notFound();
 
-  const index = caseStudies.findIndex((c) => c.slug === slug);
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const studies = caseStudiesFor(locale);
+  const index = studies.findIndex((c) => c.slug === slug);
+  const next = studies[(index + 1) % studies.length];
 
   return (
     <article className="relative pt-32 pb-24 md:pt-40">
@@ -55,14 +57,14 @@ export default async function CaseStudyPage({
         {/* back */}
         <Reveal>
           <Link
-            href="/work"
+            href={route(locale, "/work")}
             className="group inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-silver-2 transition-colors duration-300 hover:text-white"
           >
-            <span className="transition-transform duration-300 group-hover:-translate-x-1">
+            <span className="transition-transform duration-300 group-hover:-translate-x-1 rtl:group-hover:translate-x-1">
               <svg
                 aria-hidden
                 viewBox="0 0 16 16"
-                className="h-3.5 w-3.5"
+                className="h-3.5 w-3.5 rtl:rotate-180"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
@@ -79,7 +81,7 @@ export default async function CaseStudyPage({
           <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.22em] text-silver-2">
             <span className="text-white">{study.sector}</span>
             <span className="h-1 w-1 rotate-45 bg-silver-2" />
-            <span>{study.year}</span>
+            <span dir="ltr">{study.year}</span>
           </div>
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl">
             {study.title}
@@ -93,10 +95,11 @@ export default async function CaseStudyPage({
         <Reveal delay={0.1} className="mt-12">
           <div className="grid gap-px border border-graphite bg-graphite sm:grid-cols-3">
             {study.metrics.map((m) => (
-              <div key={m.label} className="bg-surface px-6 py-8">
-                <p className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
-                  {m.value}
-                </p>
+              <div key={m.label} className="bg-surface px-6 py-8 text-center">
+                <MetricValue
+                  value={m.value}
+                  className="block font-display text-3xl font-bold tracking-tight text-white md:text-4xl"
+                />
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
                   {m.label}
                 </p>
@@ -113,7 +116,7 @@ export default async function CaseStudyPage({
                 {study.summary}
               </p>
               <div className="mt-10 border-t border-graphite pt-10">
-                <CaseStudyBody slug={slug} />
+                <CaseStudyBody slug={slug} locale={locale} />
               </div>
             </div>
           </Reveal>
@@ -125,7 +128,7 @@ export default async function CaseStudyPage({
               {study.services.map((s) => (
                 <li
                   key={s}
-                  className="border-l border-graphite-2 ps-4 text-sm text-silver"
+                  className="border-s border-graphite-2 ps-4 text-sm text-silver"
                 >
                   {s}
                 </li>
@@ -149,7 +152,9 @@ export default async function CaseStudyPage({
                 <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
                   {dict.work.yearLabel}
                 </dt>
-                <dd className="mt-1 text-sm text-silver">{study.year}</dd>
+                <dd className="mt-1 text-sm text-silver" dir="ltr">
+                  {study.year}
+                </dd>
               </div>
             </dl>
 
@@ -157,7 +162,11 @@ export default async function CaseStudyPage({
               <p className="font-display text-sm font-semibold text-white">
                 {dict.work.ctaLabel}
               </p>
-              <ButtonLink href="/contact" size="sm" className="mt-4 w-full">
+              <ButtonLink
+                href={route(locale, "/contact")}
+                size="sm"
+                className="mt-4 w-full"
+              >
                 {dict.work.ctaButton}
               </ButtonLink>
             </div>
@@ -166,14 +175,14 @@ export default async function CaseStudyPage({
 
         {/* next case study */}
         <Reveal delay={0.1} className="mt-20 border-t border-graphite pt-10">
-          <Link href={`/work/${next.slug}`} className="group block">
+          <Link href={route(locale, `/work/${next.slug}`)} className="group block">
             <SectionLabel>{dict.work.nextLabel}</SectionLabel>
             <div className="mt-4 flex items-center justify-between gap-6">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white md:text-4xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-bronze-light md:text-4xl">
                 {next.title}
               </h2>
-              <span className="shrink-0 text-silver-2 transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-white">
-                <Arrow />
+              <span className="shrink-0 text-silver-2 transition-all duration-300 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 group-hover:text-bronze-light">
+                <Arrow className="rtl:rotate-180" />
               </span>
             </div>
             <p className="mt-3 line-clamp-2 max-w-2xl text-sm leading-relaxed text-silver">

@@ -9,6 +9,8 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import type { Dictionary } from "@/dictionaries/en";
+import type { Locale } from "@/lib/i18n";
 
 /* --- Wing-node geometry (viewBox 0 0 400 400, centre 200) --- */
 /* Coordinates are rounded so SSR/client strings match exactly. */
@@ -21,21 +23,22 @@ const NODE_HOT = "#D4B483";
 
 /** Three nodes per wing, sitting over the left and right wing tips. */
 const LEFT_NODES = [
-  { x: 72, y: 130, label: "AI SYSTEMS" },
-  { x: 40, y: 180, label: "GROWTH & ADS" },
-  { x: 76, y: 230, label: "DATA AUTOMATION" },
+  { x: 72, y: 130, label: 0 },
+  { x: 40, y: 180, label: 1 },
+  { x: 76, y: 230, label: 2 },
 ];
 
 const RIGHT_NODES = [
-  { x: 328, y: 130, label: "PLANUM ERP" },
-  { x: 360, y: 180, label: "BI ANALYTICS" },
-  { x: 324, y: 230, label: "WORKFLOW OPS" },
+  { x: 328, y: 130, label: 3 },
+  { x: 360, y: 180, label: 4 },
+  { x: 324, y: 230, label: 5 },
 ];
 
 type WingNode = {
   x: number;
   y: number;
-  label: string;
+  /** index into `dict.wolf.nodes` */
+  label: number;
   wing: "left" | "right";
 };
 
@@ -62,21 +65,33 @@ const LINKS: [number, number][] = [
   [4, 5],
 ];
 
-/** Monospace label chip sizing (approx. advance width per character). */
-const LABEL_CHAR_W = 5.8;
+/** Label chip metrics. Latin labels are mono (JetBrains); Arabic uses the
+ *  RTL typeface and drops letter-spacing, which would break its cursive joins. */
+const CHAR_W = { latin: 5.8, rtl: 5.2 } as const;
 const LABEL_H = 15;
 const LABEL_OFFSET = 13;
+const VIEWBOX = 400;
+
+type WolfMarkProps = {
+  locale: Locale;
+  dict: Dictionary;
+};
 
 /**
  * The signature hero moment:
  *  - the full winged wolf from the brand PNG, with subtle pointer tilt
  *  - six interactive bronze nodes over the left and right wing tips,
  *    joined by thin connecting lines that trace each wing
- *  - hover or tap brightens a wing and reveals its monospace label
+ *  - hover / tap / focus brightens a wing and reveals its label
+ *    (labels come from the dictionary, so Arabic renders correctly)
  */
-export function WolfMark() {
+export function WolfMark({ locale, dict }: WolfMarkProps) {
   const reduced = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
+
+  const rtl = locale === "ar";
+  const labels = dict.wolf.nodes;
+  const charW = rtl ? CHAR_W.rtl : CHAR_W.latin;
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -131,6 +146,12 @@ export function WolfMark() {
   /** Which wing (if any) is currently lit. */
   const activeWing: WingNode["wing"] | null =
     active === null ? null : NODES[active].wing;
+
+  /** Chip width + clamped position so labels never clip the viewBox. */
+  const chipFor = (text: string) => {
+    const width = r3(text.length * charW + 12);
+    return { width, min: 2, max: VIEWBOX - width - 2 };
+  };
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[34rem] [perspective:1200px]">
@@ -197,7 +218,7 @@ export function WolfMark() {
           fill="none"
           className="pointer-events-none absolute inset-0 h-full w-full"
           role="group"
-          aria-label="Wiz Logix capabilities"
+          aria-label={dict.wolf.groupLabel}
         >
           {/* slow orbit ring */}
           <circle
@@ -233,6 +254,11 @@ export function WolfMark() {
           {/* the six nodes */}
           {NODES.map((node, i) => {
             const hot = active === i;
+            const text = labels[node.label];
+            const chip = chipFor(text);
+            const chipX = r3(
+              Math.min(chip.max, Math.max(node.x - chip.width / 2, chip.min)),
+            );
             return (
               <motion.g
                 key={`node-${i}`}
@@ -240,7 +266,7 @@ export function WolfMark() {
                 className="pointer-events-auto cursor-pointer"
                 role="button"
                 tabIndex={0}
-                aria-label={node.label}
+                aria-label={text}
                 aria-pressed={hot}
                 onPointerEnter={() => setActive(i)}
                 onPointerLeave={() =>
@@ -277,9 +303,9 @@ export function WolfMark() {
                 {hot && (
                   <g>
                     <rect
-                      x={r3(node.x - (node.label.length * LABEL_CHAR_W + 12) / 2)}
+                      x={chipX}
                       y={r3(node.y + LABEL_OFFSET)}
-                      width={r3(node.label.length * LABEL_CHAR_W + 12)}
+                      width={chip.width}
                       height={LABEL_H}
                       fill="var(--color-void)"
                       fillOpacity="0.82"
@@ -288,15 +314,15 @@ export function WolfMark() {
                       strokeWidth="1"
                     />
                     <text
-                      x={node.x}
+                      x={r3(chipX + chip.width / 2)}
                       y={r3(node.y + LABEL_OFFSET + 10.5)}
                       fill={NODE_HOT}
                       fontSize="8.5"
-                      letterSpacing="0.5"
+                      letterSpacing={rtl ? 0 : 0.5}
                       textAnchor="middle"
-                      className="font-mono uppercase"
+                      className={rtl ? "font-sans" : "font-mono uppercase"}
                     >
-                      {node.label}
+                      {text}
                     </text>
                   </g>
                 )}

@@ -1,12 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contactReady, site, whatsappLink } from "@/content/site";
-import { getDictionary } from "@/lib/i18n";
+import { homePath, navItems, type Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/dictionaries/en";
 
-const dict = getDictionary();
+type FooterProps = {
+  locale: Locale;
+  dict: Dictionary;
+};
 
-export function Footer() {
+export function Footer({ locale, dict }: FooterProps) {
   const wa = whatsappLink();
+  const links = navItems(locale);
+  const hours = dict.contact.hours;
 
   return (
     <footer className="relative border-t border-graphite bg-void">
@@ -20,7 +26,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
           {/* brand */}
           <div className="flex flex-col items-center text-center">
-            <Link href="/" aria-label={`${site.name} — home`}>
+            <Link href={homePath(locale)} aria-label={`${site.name} — home`}>
               <span className="relative block h-28 w-40">
                 <Image
                   src="/brand/wolf-wordmark-transparent.png"
@@ -35,7 +41,7 @@ export function Footer() {
               {dict.footer.tagline}
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-              {site.description}
+              {dict.meta.description}
             </p>
           </div>
 
@@ -45,7 +51,7 @@ export function Footer() {
               {dict.footer.navTitle}
             </p>
             <ul className="space-y-3">
-              {site.nav.map((item) => (
+              {links.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -69,6 +75,7 @@ export function Footer() {
                   <a
                     href={`mailto:${site.contact.email}`}
                     className="text-silver transition-colors duration-300 hover:text-bronze-light"
+                    dir="ltr"
                   >
                     {site.contact.email}
                   </a>
@@ -86,10 +93,12 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="text-silver transition-colors duration-300 hover:text-bronze-light"
                   >
-                    WhatsApp
+                    {dict.contact.whatsappLabel}
                   </a>
                 ) : (
-                  <span className="text-muted">WhatsApp — coming soon</span>
+                  <span className="text-muted">
+                    {dict.contact.whatsappLabel} — قريباً
+                  </span>
                 )}
               </li>
               {site.contact.linkHub && (
@@ -104,9 +113,7 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {site.contact.hours && (
-                <li className="text-muted">{site.contact.hours}</li>
-              )}
+              {hours && <li className="text-muted">{hours}</li>}
             </ul>
 
             {/* socials (rendered only when configured) */}

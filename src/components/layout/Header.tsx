@@ -2,15 +2,27 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { site } from "@/content/site";
-import { getDictionary } from "@/lib/i18n";
+import {
+  alternateLocale,
+  homePath,
+  localizedPath,
+  navItems,
+  type Locale,
+} from "@/lib/i18n";
+import type { Dictionary } from "@/dictionaries/en";
 import { ButtonLink } from "@/components/ui/Button";
 
-const dict = getDictionary();
+type HeaderProps = {
+  locale: Locale;
+  dict: Dictionary;
+};
 
-export function Header() {
+export function Header({ locale, dict }: HeaderProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -20,6 +32,11 @@ export function Header() {
     damping: 30,
     restDelta: 0.001,
   });
+
+  const links = navItems(locale);
+  const contactHref = links.find((l) => l.key === "contact")!.href;
+  const switchTo = alternateLocale(locale);
+  const switchHref = localizedPath(switchTo, pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -58,11 +75,13 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-          {/* brand mark */}
+          {/* brand mark — the bronze X, kept dir="ltr" in both locales */}
           <Link
-            href="/"
+            href={homePath(locale)}
+            dir="ltr"
             className="relative z-10 block transition-opacity duration-300 hover:opacity-80"
             aria-label={`${site.name} — home`}
+            aria-current={pathname === homePath(locale) ? "page" : undefined}
           >
             <Image
               src="/brand/x-logo.png"
@@ -76,20 +95,29 @@ export function Header() {
 
           {/* desktop nav */}
           <nav className="hidden items-center gap-9 md:flex">
-            {site.nav.map((item) => (
+            {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-silver-2 transition-colors duration-300 hover:text-bronze-light"
               >
                 {item.label}
-                <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-bronze transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1.5 start-0 h-px w-0 bg-bronze transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:block">
-            <ButtonLink href="/contact" size="sm">
+          <div className="hidden items-center gap-4 md:flex">
+            {/* language switcher */}
+            <Link
+              href={switchHref}
+              hrefLang={switchTo}
+              aria-label={dict.nav.langSwitchAria}
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted transition-colors duration-300 hover:text-bronze-light"
+            >
+              {dict.nav.langSwitch}
+            </Link>
+            <ButtonLink href={contactHref} size="sm">
               {dict.nav.cta}
             </ButtonLink>
           </div>
@@ -124,7 +152,7 @@ export function Header() {
             className="fixed inset-0 z-40 flex flex-col bg-void/97 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-1 flex-col justify-center px-8">
-              {site.nav.map((item, i) => (
+              {links.map((item, i) => (
                 <motion.div
                   key={item.href}
                   initial={{ opacity: 0, y: 24 }}
@@ -136,7 +164,7 @@ export function Header() {
                     onClick={() => setOpen(false)}
                     className="block border-b border-graphite py-6 font-display text-4xl font-bold tracking-tight text-white"
                   >
-                    <span className="mr-4 font-mono text-xs text-silver-2">
+                    <span className="me-4 font-mono text-xs text-silver-2">
                       0{i + 1}
                     </span>
                     {item.label}
@@ -149,9 +177,24 @@ export function Header() {
                 transition={{ delay: 0.35, duration: 0.5 }}
                 className="pt-10"
               >
-                <ButtonLink href="/contact" size="lg" className="w-full" >
+                <ButtonLink href={contactHref} size="lg" className="w-full">
                   {dict.nav.cta}
                 </ButtonLink>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.42, duration: 0.5 }}
+                className="pt-8"
+              >
+                <Link
+                  href={switchHref}
+                  hrefLang={switchTo}
+                  onClick={() => setOpen(false)}
+                  className="font-mono text-[11px] uppercase tracking-[0.24em] text-silver-2 transition-colors hover:text-bronze-light"
+                >
+                  {dict.nav.langSwitch}
+                </Link>
               </motion.div>
             </div>
           </motion.div>

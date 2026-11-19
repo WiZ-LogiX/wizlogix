@@ -2,13 +2,39 @@
  * ============================================================
  * WIZ LOGIX — ENGLISH DICTIONARY
  * ============================================================
- * All UI copy lives here (i18n-ready).
- * To add Arabic later: copy this file to `ar.ts`, translate,
- * wire the locale in `src/lib/i18n.ts` — no component changes.
+ * All UI copy lives here (i18n-ready). `ar.ts` mirrors this exact
+ * shape — the `Dictionary` type below enforces key parity.
  * ============================================================
  */
 
+/** Machine field names the contact form can render, in any order. */
+export type ContactFieldKind =
+  | "services"
+  | "name"
+  | "company"
+  | "email"
+  | "phone"
+  | "message"
+  | "budget"
+  | "timeline";
+
+/** One contact-form step: its copy, the fields it shows, and what it validates. */
+export type ContactFormStep = {
+  key: string;
+  q: string;
+  hint: string;
+  fields: readonly ContactFieldKind[];
+  validate: readonly ContactFieldKind[];
+};
+
 const en = {
+  meta: {
+    /** Full <title> used by the layout + og:title. */
+    siteTitle: "Wiz Logix | Strategic Thinking. Systematic Execution.",
+    description:
+      "Wiz Logix builds intelligent automation and growth systems for ambitious businesses — AI solutions, business development, and web & app engineering under one roof.",
+  },
+
   common: {
     skipToContent: "Skip to content",
     backToTop: "Back to top",
@@ -24,6 +50,8 @@ const en = {
     cta: "Start a project",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    langSwitch: "عربي",
+    langSwitchAria: "Switch to Arabic",
   },
 
   hero: {
@@ -37,6 +65,18 @@ const en = {
     badge1: "Automation & AI",
     badge2: "Business Development",
     badge3: "Web & App Dev",
+  },
+
+  wolf: {
+    groupLabel: "Wiz Logix capabilities",
+    nodes: [
+      "AI SYSTEMS",
+      "GROWTH & ADS",
+      "DATA AUTOMATION",
+      "PLANUM ERP",
+      "BI ANALYTICS",
+      "WORKFLOW OPS",
+    ],
   },
 
   services: {
@@ -93,6 +133,7 @@ const en = {
 
   process: {
     label: "// 03 — METHOD",
+    phaseLabel: "PHASE",
     title: "Two phases. Zero guesswork.",
     sub: "Our name is the process. We think strategically, then execute systematically — in that order, every time.",
     phase1: {
@@ -127,6 +168,12 @@ const en = {
 
   stats: {
     label: "// BY THE NUMBERS",
+    items: [
+      { value: "5 Days", label: "Average Deployment" },
+      { value: "< 20 Sec", label: "AI Lead Response" },
+      { value: "60 Sec", label: "Quote Turnaround" },
+      { value: "100%", label: "Private Cloud Control" },
+    ],
   },
 
   cta: {
@@ -220,6 +267,7 @@ const en = {
     whatsappLabel: "WhatsApp",
     hoursLabel: "Hours",
     linkHubLabel: "All links",
+    hours: "Sun–Thu, 10:00 AM – 8:00 PM EET",
     pendingNote:
       "Contact details are being set up — submissions are still captured and the team is notified.",
     stepOf: "Step",
@@ -236,33 +284,44 @@ const en = {
     errRequired: "This field is required",
     errEmail: "Enter a valid email address",
     errSelect: "Pick at least one",
-    steps: {
-      services: {
+    formSteps: [
+      {
+        key: "services",
         q: "What do you need?",
         hint: "Select all that apply.",
+        fields: ["services"],
+        validate: [],
       },
-      business: {
+      {
+        key: "business",
         q: "Who am I talking to?",
         hint: "So we know who we're replying to.",
+        fields: ["name", "company", "email"],
+        validate: ["name", "email"],
       },
-      context: {
+      {
+        key: "context",
         q: "A bit of context",
         hint: "Budget and timing help us scope honestly.",
+        fields: ["budget", "timeline", "phone"],
+        validate: [],
       },
-      brief: {
+      {
+        key: "brief",
         q: "The brief",
         hint: "One paragraph. What's slow, broken, or missing?",
+        fields: ["message"],
+        validate: ["message"],
       },
-    },
+    ],
     fields: {
       name: "Your name",
       company: "Company",
       email: "Email",
       phone: "Phone / WhatsApp (optional)",
-      budget: "Budget range",
-      timeline: "Timeline",
       message: "Your brief",
-      messagePh: "e.g. Our support team spends 30+ hours a week on repetitive tickets. We want AI to handle tier-1 and escalate the rest…",
+      messagePh:
+        "e.g. Our support team spends 30+ hours a week on repetitive tickets. We want AI to handle tier-1 and escalate the rest…",
     },
     budgets: {
       label: "Select a range",
@@ -293,7 +352,7 @@ const en = {
     contactTitle: "Contact",
     linkHubLabel: "All links",
     langNote: "English",
-    langNoteSoon: "العربية — soon",
+    langNoteSoon: "العربية",
     rights: "All rights reserved.",
     colophon: "Designed & built in-house. Systems running.",
   },
@@ -306,4 +365,14 @@ const en = {
 } as const;
 
 export default en;
-export type Dictionary = typeof en;
+
+/** Deep-widens the literal dictionary type so `ar` can hold its own strings. */
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly Widen<U>[]
+    : T extends object
+      ? { -readonly [K in keyof T]: Widen<T[K]> }
+      : T;
+
+export type Dictionary = Widen<typeof en>;

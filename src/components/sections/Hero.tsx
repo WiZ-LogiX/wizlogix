@@ -1,11 +1,15 @@
 import { WolfMark } from "@/components/sections/WolfMark";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getDictionary } from "@/lib/i18n";
+import type { Dictionary } from "@/dictionaries/en";
+import { route, type Locale } from "@/lib/i18n";
 
-const dict = getDictionary();
+type HeroProps = {
+  locale: Locale;
+  dict: Dictionary;
+};
 
-export function Hero() {
+export function Hero({ locale, dict }: HeroProps) {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
       {/* backdrop: hairline grid + vignette */}
@@ -35,10 +39,10 @@ export function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <ButtonLink href="/contact" size="lg">
+            <ButtonLink href={route(locale, "/contact")} size="lg">
               {dict.hero.ctaPrimary}
             </ButtonLink>
-            <ButtonLink href="/work" variant="ghost" size="lg">
+            <ButtonLink href={route(locale, "/work")} variant="ghost" size="lg">
               {dict.hero.ctaSecondary}
             </ButtonLink>
           </div>
@@ -60,7 +64,7 @@ export function Hero() {
 
         {/* --- the wolf --- */}
         <div className="relative">
-          <WolfMark />
+          <WolfMark locale={locale} dict={dict} />
         </div>
       </div>
 
