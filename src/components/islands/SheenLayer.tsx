@@ -2,10 +2,15 @@
 
 import { useEffect } from "react";
 
-/** Cursor-following sheen for `.wz-sheen` cards. One pointer listener for the page. */
-export function SheenLayer() {
+/**
+ * Edge sheen: rAF pointer tracking that drives `--mx` / `--my` on every
+ * `.wz-sheen` surface, so CSS can paint a 220px radial highlight on the 1px
+ * border plus a quiet inner glow. One delegated listener for the whole page.
+ */
+export function useEdgeSheen() {
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
+
     let frame = 0;
     let last: { x: number; y: number; el: HTMLElement } | null = null;
 
@@ -31,6 +36,9 @@ export function SheenLayer() {
       cancelAnimationFrame(frame);
     };
   }, []);
+}
 
+export function SheenLayer() {
+  useEdgeSheen();
   return null;
 }

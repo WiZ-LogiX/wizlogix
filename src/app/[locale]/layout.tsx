@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import localFont from "next/font/local";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Space_Grotesk } from "next/font/google";
 import "../globals.css";
 
 import { dirFor, isLocale, locales } from "@/i18n/config";
@@ -10,56 +10,27 @@ import { Nav } from "@/components/sections/Nav";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SheenLayer } from "@/components/islands/SheenLayer";
 
-const display = localFont({
-  src: "../../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
-  weight: "300 700",
-  style: "normal",
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-space-grotesk",
-  preload: true,
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-const mono = localFont({
-  src: [
-    {
-      path: "../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
-  variable: "--font-plex-mono",
-  preload: false,
+  variable: "--font-ibm-plex-mono",
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
-const arabic = localFont({
-  src: [
-    {
-      path: "../../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-plex-arabic",
-  preload: false,
+  variable: "--font-ibm-plex-sans-arabic",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
@@ -101,6 +72,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       className={`${display.variable} ${mono.variable} ${arabic.variable}`}
     >
       <body>
+        <noscript>
+          <style>{`.wz-reveal-item{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[200] focus:rounded-card focus:bg-ink focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-obsidian"

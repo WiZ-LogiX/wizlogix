@@ -8,6 +8,12 @@ export function buildMetadata(locale: Locale, t: Messages) {
     title: t.meta.title,
     description: t.meta.description,
     applicationName: site.name,
+    icons: {
+      icon: [{ url: "/brand/White%20Version%20symbol.png", type: "image/png", sizes: "937x490" }],
+      apple: [
+        { url: "/brand/White%20Version%20symbol.png", type: "image/png", sizes: "937x490" },
+      ],
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: {

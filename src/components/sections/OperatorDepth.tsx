@@ -1,5 +1,6 @@
 import type { Messages } from "@/i18n/messages";
 import { SectionHead } from "@/components/wz/SectionHead";
+import { RevealGroup } from "@/components/islands/RevealGroup";
 
 type Props = { t: Messages };
 
@@ -21,11 +22,11 @@ export function OperatorDepth({ t }: Props) {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <dl className="border-t border-line">
+          <RevealGroup className="border-t border-line" as="dl">
             {t.ops.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="grid grid-cols-[auto_1fr] items-baseline gap-6 border-b border-hairline py-6 first:pt-5"
+                className="wz-reveal-item grid grid-cols-[auto_1fr] items-baseline gap-6 border-b border-hairline py-6 first:pt-5"
               >
                 <dd className="wz-num text-4xl leading-none text-ink md:text-5xl">
                   {stat.value}
@@ -35,7 +36,7 @@ export function OperatorDepth({ t }: Props) {
                 </dt>
               </div>
             ))}
-          </dl>
+          </RevealGroup>
           <p className="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-ink-3">
             {t.ops.note}
           </p>

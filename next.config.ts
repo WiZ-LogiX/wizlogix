@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["*.vercel.run"],
   cacheComponents: true,
+  devIndicators: false,
   partialPrefetching: true,
   env: {
     BUILD_YEAR: String(new Date().getFullYear()),

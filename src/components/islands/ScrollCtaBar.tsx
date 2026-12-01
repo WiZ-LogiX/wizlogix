@@ -21,7 +21,7 @@ export function ScrollCtaBar({ locale, t }: Props) {
     <div
       aria-hidden={!visible}
       className={`fixed inset-x-0 bottom-0 z-40 transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden ${
-        visible ? "translate-y-0" : "translate-y-full"
+        visible ? "translate-y-0" : "translate-y-full invisible"
       }`}
     >
       <MobileCtaBar locale={locale} t={t} />

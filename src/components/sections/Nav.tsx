@@ -59,7 +59,7 @@ export function Nav({ locale, t }: Props) {
     <header
       data-nav
       data-scrolled="false"
-      className="sticky top-0 z-50 border-b border-hairline bg-obsidian/80 backdrop-blur-md transition-colors duration-200 data-[scrolled=true]:bg-obsidian/95"
+      className="sticky top-0 z-50 border-b border-hairline bg-obsidian transition-transform duration-300 ease-out focus-within:translate-y-0 data-[hidden=true]:-translate-y-full"
     >
       <NavScroll />
       <div className="wz-container flex h-nav items-center justify-between gap-4">
@@ -68,7 +68,7 @@ export function Nav({ locale, t }: Props) {
           aria-label="WIZNUX"
           className="flex shrink-0 items-center gap-3"
         >
-          <WolfEmblem className="h-7 w-auto text-ink sm:h-8" />
+          <WolfEmblem className="h-7 w-auto sm:h-8" />
           <span className="font-display text-[15px] font-semibold tracking-[0.22em] -me-[0.22em] sm:text-base">
             WIZNUX
           </span>
@@ -76,13 +76,13 @@ export function Nav({ locale, t }: Props) {
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label={t.nav.menu}>
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.href}
               href={`${base}${link.href}`}
               className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-3 transition-colors duration-150 hover:text-ink"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
         </nav>
 

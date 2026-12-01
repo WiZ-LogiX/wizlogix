@@ -49,7 +49,7 @@ export function InvertedCtaBand({ locale, t }: Props) {
         <div className="lg:col-span-4 lg:col-start-9">
           <div className="border border-line p-2">
             <div className="border border-line px-6 py-10 sm:px-10 sm:py-12">
-              <WolfLockup className="text-obsidian" />
+              <WolfLockup className="mx-auto block h-auto w-full max-w-[240px]" />
             </div>
           </div>
         </div>

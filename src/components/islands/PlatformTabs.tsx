@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Platform } from "@/lib/platforms";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -70,8 +70,15 @@ export function PlatformTabs({
       <div
         role="tablist"
         aria-label={headers.spec}
-        className="flex overflow-x-auto border border-line bg-obsidian-alt"
+        className="wz-tab-rail flex overflow-x-auto border border-line bg-obsidian-alt"
+        style={
+          {
+            "--tab-count": platforms.length,
+            "--tab-index": active,
+          } as CSSProperties
+        }
       >
+        <span className="wz-tab-indicator" aria-hidden="true" />
         {platforms.map((platform, index) => {
           const selected = index === active;
           return (
@@ -87,13 +94,11 @@ export function PlatformTabs({
               tabIndex={selected ? 0 : -1}
               onClick={() => select(index)}
               onKeyDown={onKeyDown}
-              className={`flex min-h-12 flex-1 items-center gap-2 whitespace-nowrap border-e border-line px-4 text-start font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-150 last:border-e-0 ${
-                selected
-                  ? "bg-ink text-obsidian"
-                  : "text-ink-3 hover:bg-wash hover:text-ink"
+              className={`relative flex min-h-12 flex-1 items-center gap-2 whitespace-nowrap border-e border-line px-4 text-start font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 last:border-e-0 ${
+                selected ? "bg-wash text-ink" : "text-ink-3 hover:bg-wash hover:text-ink"
               }`}
             >
-              <span aria-hidden="true" className="opacity-60">
+              <span aria-hidden="true" className={selected ? "opacity-80" : "opacity-50"}>
                 {platform.index}
               </span>
               {platform.name}
@@ -104,11 +109,12 @@ export function PlatformTabs({
 
       {current ? (
         <div
+          key={current.id}
           role="tabpanel"
           id={`panel-${current.id}`}
           aria-labelledby={`tab-${current.id}`}
           tabIndex={0}
-          className="border border-t-0 border-line bg-obsidian-alt"
+          className="wz-panel-in wz-sheen border border-t-0 border-line bg-obsidian-alt"
         >
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-5 py-5 sm:px-6">
             <div className="flex items-baseline gap-4">
@@ -120,15 +126,11 @@ export function PlatformTabs({
             </div>
             <p
               className={`wz-chip ${
-                current.status === "live"
-                  ? "border-ink-3 text-ink"
-                  : "text-ink-3"
+                current.status === "live" ? "border-ink-3 text-ink" : "text-ink-3"
               }`}
             >
               <span
-                className={`inline-block h-1.5 w-1.5 rounded-full ${
-                  current.status === "live" ? "bg-ink" : "border border-ink-3"
-                }`}
+                className={current.status === "live" ? "wz-beacon" : "h-1.5 w-1.5 rounded-full border border-ink-3"}
                 aria-hidden="true"
               />
               {current.status === "live" ? statusLive : statusBuilding}
@@ -139,7 +141,8 @@ export function PlatformTabs({
             {current.specs.map((spec, index) => (
               <div
                 key={rowLabels[index] ?? index}
-                className="grid gap-2 border-b border-hairline-soft px-5 py-4 last:border-b-0 md:grid-cols-12 md:gap-6 md:px-6"
+                className="wz-cascade grid gap-2 border-b border-hairline-soft bg-obsidian-alt px-5 py-4 last:border-b-0 md:grid-cols-12 md:gap-6 md:px-6"
+                style={{ "--i": index } as CSSProperties}
               >
                 <dt className="wz-label md:col-span-3 md:pt-0.5">{rowLabels[index]}</dt>
                 <dd className="text-[15px] leading-relaxed text-ink-2 md:col-span-9">

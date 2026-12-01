@@ -1,9 +1,11 @@
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/[^\d]/g, "");
+
 export const site = {
   url: "https://wiznux.xyz",
   name: "WIZNUX",
   legalName: "WIZNUX Digital Services",
   email: "hello@wiznux.xyz",
-  whatsapp: "201119854494",
+  whatsapp: whatsappNumber || "201119854494",
 } as const;
 
 export function waHref(prefill: string): string {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { PlusGlyph } from "@/components/wz/Glyphs";
 
 export type AccordionItem = {
@@ -21,15 +21,52 @@ type Props = {
 export function Accordion({ items, variant, probeLabel }: Props) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
   const baseId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const rows = Array.from(root.querySelectorAll<HTMLElement>(".wz-reveal-item"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rows.forEach((row) => {
+        row.dataset.shown = "true";
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const row = entry.target as HTMLElement;
+          row.style.setProperty("--reveal-delay", `${Number(row.dataset.revealIndex ?? 0) * 50}ms`);
+          row.dataset.shown = "true";
+          observer.unobserve(row);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 },
+    );
+
+    rows.forEach((row, index) => {
+      row.dataset.revealIndex = String(index);
+      observer.observe(row);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className={variant === "pillar" ? "border-b border-hairline" : "border-t border-hairline"}>
+    <div
+      ref={rootRef}
+      className={variant === "pillar" ? "border-b border-hairline" : "border-t border-hairline"}
+    >
       {items.map((item) => {
         const open = openId === item.id;
         const buttonId = `${baseId}-${item.id}-button`;
         const panelId = `${baseId}-${item.id}-panel`;
         return (
-          <div key={item.id} className="border-t border-hairline first:border-t-0">
+          <div key={item.id} className="wz-reveal-item border-t border-hairline first:border-t-0">
             <h3>
               <button
                 type="button"

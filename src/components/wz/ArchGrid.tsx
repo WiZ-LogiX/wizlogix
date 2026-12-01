@@ -10,6 +10,7 @@ export function ArchGrid({ className }: { className?: string }) {
           <div className="h-full border-x border-hairline-soft" />
         </div>
       </div>
+      <div className="wz-beam top-[62%]" />
     </div>
   );
 }

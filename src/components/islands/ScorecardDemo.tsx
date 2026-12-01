@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import {
@@ -19,6 +19,42 @@ type Props = {
 
 const keys: ScoreKey[] = ["budget", "urgency", "intent", "completeness"];
 
+/** Counts 0–100 in 650ms on an ease-out-expo curve, synced with the bars. */
+function useCountUp(target: number, duration = 650) {
+  const [value, setValue] = useState(target);
+  const shown = useRef(target);
+  const frame = useRef(0);
+
+  useEffect(() => {
+    const from = shown.current;
+    if (from === target) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      frame.current = requestAnimationFrame(() => {
+        shown.current = target;
+        setValue(target);
+      });
+      return;
+    }
+
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      const next = Math.round(from + (target - from) * eased);
+      shown.current = next;
+      setValue(next);
+      if (t < 1) frame.current = requestAnimationFrame(tick);
+    };
+
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame.current);
+  }, [target, duration]);
+
+  return value;
+}
+
 export function ScorecardDemo({ t, locale }: Props) {
   const [stateId, setStateId] = useState<DemoState["id"]>("qualified");
   const [killOverride, setKillOverride] = useState<boolean | null>(null);
@@ -31,6 +67,7 @@ export function ScorecardDemo({ t, locale }: Props) {
   const killTripped = autoKill || killed;
   const score = killTripped ? Math.min(15, raw) : raw;
   const verdict = verdictOf(score, killTripped);
+  const displayScore = useCountUp(score);
 
   const verdictLabel = useMemo(() => {
     if (verdict === "cold") return t.chips.cold;
@@ -82,14 +119,13 @@ export function ScorecardDemo({ t, locale }: Props) {
           <p className="flex items-end gap-2">
             <output
               aria-label={`${t.total}: ${score} / 100`}
-              className="wz-num wz-reveal block text-[64px] leading-[0.85] text-ink"
-              key={score}
+              className="wz-num block text-[64px] leading-[0.85] text-ink [font-variant-numeric:tabular-nums]"
             >
-              {score}
+              {displayScore}
             </output>
             <span className="wz-label pb-1.5">/100</span>
           </p>
-          <p className="wz-chip border-ink-3 text-ink" aria-live="polite">
+          <p key={verdictLabel} className="wz-flip wz-chip border-ink-3 text-ink" aria-live="polite">
             {verdictLabel}
           </p>
         </div>
@@ -104,7 +140,7 @@ export function ScorecardDemo({ t, locale }: Props) {
                   <dt className="text-[13px] text-ink-2">{t.labels[key]}</dt>
                   <dd className="wz-num text-[11px] text-ink-3">
                     {value}
-                    <span className="text-line"> / {weight}</span>
+                    <span className="text-ink-3"> / {weight}</span>
                   </dd>
                 </div>
                 <div
@@ -112,7 +148,7 @@ export function ScorecardDemo({ t, locale }: Props) {
                   className="mt-2 h-px w-full overflow-hidden bg-line"
                 >
                   <div
-                    className="h-full w-full bg-ink transition-transform duration-300 ease-[var(--ease-out)]"
+                    className="h-full w-full bg-ink transition-transform duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                       transform: `scaleX(${value / weight})`,
                       transformOrigin: locale === "ar" ? "right" : "left",

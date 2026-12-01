@@ -1,5 +1,6 @@
 import type { Messages } from "@/i18n/messages";
 import { SectionHead } from "@/components/wz/SectionHead";
+import { RevealGroup } from "@/components/islands/RevealGroup";
 
 type Props = { t: Messages };
 
@@ -21,16 +22,16 @@ export function Thesis({ t }: Props) {
 
           <div className="mt-12">
             <p className="wz-label border-t border-line pt-4">{t.thesis.antiEyebrow}</p>
-            <ul className="mt-5 space-y-6">
+            <RevealGroup className="mt-5 space-y-6" as="ul">
               {t.thesis.anti.map((item) => (
-                <li key={item.title} className="border-s border-line ps-5">
+                <li key={item.title} className="wz-reveal-item border-s border-line ps-5">
                   <h3 className="text-[15px] font-medium text-ink">{item.title}</h3>
                   <p className="mt-1.5 max-w-[46ch] text-[13px] leading-relaxed text-ink-3">
                     {item.body}
                   </p>
                 </li>
               ))}
-            </ul>
+            </RevealGroup>
           </div>
         </div>
 

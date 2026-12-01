@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Messages } from "@/i18n/messages";
 import { fill } from "@/i18n/messages";
 
@@ -30,12 +30,12 @@ export function StateToggle({ t, ledger }: Props) {
       </div>
 
       <div className="p-2">
-        <div className="grid grid-cols-1 gap-1 min-[420px]:grid-cols-2" role="group" aria-label={t.live}>
+        <div className="wz-toggle" role="group" aria-label={t.live}>
           <button
             type="button"
             aria-pressed={mode === "without"}
             onClick={() => select("without")}
-            className={`min-h-11 rounded-[10px] px-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] transition-colors duration-150 ${
+            className={`min-h-11 rounded-[10px] px-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] transition-colors duration-200 ${
               mode === "without"
                 ? "bg-ink text-obsidian"
                 : "text-ink-3 hover:bg-wash hover:text-ink"
@@ -47,7 +47,7 @@ export function StateToggle({ t, ledger }: Props) {
             type="button"
             aria-pressed={mode === "with"}
             onClick={() => select("with")}
-            className={`min-h-11 rounded-[10px] px-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] transition-colors duration-150 ${
+            className={`min-h-11 rounded-[10px] px-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] transition-colors duration-200 ${
               mode === "with"
                 ? "bg-ink text-obsidian"
                 : "text-ink-3 hover:bg-wash hover:text-ink"
@@ -58,37 +58,36 @@ export function StateToggle({ t, ledger }: Props) {
         </div>
       </div>
 
-      <div className="hidden grid-cols-2 gap-x-2 border-y border-hairline-soft px-5 py-2.5 md:grid lg:grid-cols-[1.4fr_1fr_1fr]">
-        <span className="hidden text-[10px] lg:block">&nbsp;</span>
+      <div className="hidden gap-x-3 border-y border-hairline-soft px-5 py-2.5 sm:grid sm:grid-cols-[1.4fr_1fr_1fr]">
+        <span aria-hidden="true" />
         <span className="wz-label min-w-0 text-[10px] leading-tight">{t.without}</span>
         <span className="wz-label min-w-0 text-[10px] leading-tight">{t.with}</span>
       </div>
 
-      <ul>
-        {ledger.rows.map((row) => (
+      <ul key={mode}>
+        {ledger.rows.map((row, i) => (
           <li
             key={row.label}
-            className="border-b border-hairline-soft px-5 py-3 last:border-b-0 lg:grid lg:grid-cols-[1.4fr_1fr_1fr] lg:items-center lg:gap-x-2"
+            className="wz-cascade grid grid-cols-[1fr_1fr] gap-x-3 gap-y-1.5 border-b border-hairline-soft px-5 py-3 last:border-b-0 sm:grid-cols-[1.4fr_1fr_1fr] sm:items-center"
+            style={{ "--i": i } as CSSProperties}
           >
-            <span className="block text-[13px] leading-relaxed text-ink-2 lg:min-w-0">
+            <span className="col-span-2 min-w-0 text-[13px] leading-relaxed text-ink-2 sm:col-span-1">
               {row.label}
             </span>
-            <div className="mt-3 grid grid-cols-1 gap-y-1.5 lg:contents">
-              <span
-                className={`wz-num block min-w-0 rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 ${
-                  mode === "without" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
-                }`}
-              >
-                {row.without}
-              </span>
-              <span
-                className={`wz-num block min-w-0 rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 ${
-                  mode === "with" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
-                }`}
-              >
-                {row.with}
-              </span>
-            </div>
+            <span
+              className={`wz-num block min-w-0 overflow-hidden rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 [overflow-wrap:anywhere] ${
+                mode === "without" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
+              }`}
+            >
+              {row.without}
+            </span>
+            <span
+              className={`wz-num block min-w-0 overflow-hidden rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 [overflow-wrap:anywhere] ${
+                mode === "with" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
+              }`}
+            >
+              {row.with}
+            </span>
           </li>
         ))}
       </ul>

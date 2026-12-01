@@ -16,17 +16,17 @@ export type DemoState = {
 export const demoStates: DemoState[] = [
   {
     id: "qualified",
-    points: { budget: 24, urgency: 18, intent: 25, completeness: 15 },
+    points: { budget: 26, urgency: 20, intent: 25, completeness: 17 },
     killArmed: true,
   },
   {
     id: "escalated",
-    points: { budget: 28, urgency: 25, intent: 25, completeness: 16 },
+    points: { budget: 28, urgency: 25, intent: 25, completeness: 18 },
     killArmed: true,
   },
   {
     id: "cold",
-    points: { budget: 2, urgency: 3, intent: 0, completeness: 3 },
+    points: { budget: 4, urgency: 3, intent: 0, completeness: 5 },
     killArmed: false,
   },
 ];

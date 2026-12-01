@@ -15,14 +15,6 @@
   --color-wash-soft: #ffffff05;
   --color-glow: #ffffff0a;
 
-  --font-display: var(--font-space-grotesk), var(--font-plex-arabic), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-sans: var(--font-space-grotesk), var(--font-plex-arabic), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-mono: var(--font-plex-mono), var(--font-plex-arabic), ui-monospace, SFMono-Regular,
-    monospace;
-  --font-arabic: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1.5;
   --text-lg: 1.125rem;
@@ -51,6 +43,16 @@
 
   --shadow-soft: inset 0 1px 0 0 #ffffff0d, 0 24px 60px -40px #000000;
   --shadow-lift: inset 0 1px 0 0 #ffffff14, 0 40px 90px -48px #000000;
+}
+
+/* Runtime font stacks: the families are self-hosted by next/font at build time. */
+@theme inline {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), var(--font-ibm-plex-sans-arabic), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), var(--font-ibm-plex-sans-arabic), ui-monospace,
+    SFMono-Regular, monospace;
+  --font-ar: var(--font-ibm-plex-sans-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -346,30 +348,168 @@
     mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
   }
 
+  /* Cursor-tracked 1px edge highlight plus a quiet ambient inner glow. */
   .wz-sheen {
     position: relative;
     isolation: isolate;
   }
 
-  .wz-sheen::before {
+  .wz-sheen::before,
+  .wz-sheen::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 0;
     border-radius: inherit;
-    background: radial-gradient(
-      260px circle at var(--mx, 50%) var(--my, 0%),
-      #ffffff12,
-      transparent 70%
-    );
-    opacity: 0;
     pointer-events: none;
-    transition: opacity var(--speed-base) var(--ease-out);
+    opacity: 0;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .wz-sheen::before {
+    z-index: 0;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 0%),
+      #ffffff0f,
+      transparent 72%
+    );
+  }
+
+  .wz-sheen::after {
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 0%),
+      #ffffff47,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
   }
 
   .wz-sheen:hover::before,
-  .wz-sheen:focus-within::before {
+  .wz-sheen:hover::after,
+  .wz-sheen:focus-within::before,
+  .wz-sheen:focus-within::after {
     opacity: 1;
+  }
+
+  /* Scroll reveal: 18px lift, 650ms, staggered per item by --reveal-delay. */
+  .wz-reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+
+  .wz-reveal-item[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* WITHOUT / WITH switch: solid active pill on an inset track. */
+  .wz-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 3px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-obsidian-alt);
+  }
+
+  .wz-cascade {
+    position: relative;
+    animation: wz-cascade 420ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  .wz-cascade::before {
+    content: "";
+    position: absolute;
+    inset-block: 2px;
+    inset-inline-start: 0;
+    width: 1px;
+    background: var(--color-ink-2);
+    transform-origin: top;
+    animation: wz-sweep 420ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  /* Platform switcher: sliding rail + panel fade/slide. */
+  .wz-tab-rail {
+    position: relative;
+  }
+
+  .wz-tab-indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(100% / var(--tab-count, 3));
+    transform: translateX(calc(var(--tab-index, 0) * 100%));
+    transition: transform 280ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .wz-tab-indicator::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--color-ink);
+  }
+
+  [dir="rtl"] .wz-tab-indicator {
+    transform: translateX(calc(var(--tab-index, 0) * -100%));
+  }
+
+  .wz-panel-in {
+    animation: wz-panel-in 240ms var(--ease-out) both;
+  }
+
+  /* Monochrome status beacon. */
+  .wz-beacon {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+
+  .wz-beacon::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid var(--color-ink);
+    animation: wz-beacon 1.8s var(--ease-out) infinite;
+  }
+
+  /* One hairline of the hero grid carries a slow light beam. */
+  .wz-beam {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    overflow: hidden;
+    background: #ffffff0a;
+    pointer-events: none;
+  }
+
+  .wz-beam::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -28%;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    animation: wz-beam 8s linear infinite;
   }
 
   .wz-tnum {
@@ -435,8 +575,81 @@
   }
 }
 
-html[lang="ar"] body {
-  font-family: var(--font-arabic);
+@keyframes wz-cascade {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wz-sweep {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes wz-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wz-beacon {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes wz-beam {
+  0% {
+    transform: translateX(0);
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translateX(460%);
+    opacity: 0.08;
+  }
+}
+
+@keyframes wz-flip {
+  from {
+    opacity: 0;
+    transform: rotateX(-70deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[lang="ar"] body,
+[dir="rtl"] body {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
 }
 
 html[lang="ar"] .wz-display,
@@ -462,5 +675,16 @@ html[lang="ar"] .wz-lede {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .wz-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .wz-beam::after,
+  .wz-beacon::after {
+    animation: none !important;
   }
 }
