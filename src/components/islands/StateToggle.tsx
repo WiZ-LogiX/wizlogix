@@ -73,7 +73,7 @@ export function StateToggle({ t, ledger }: Props) {
             <span className="block text-[13px] leading-relaxed text-ink-2 lg:min-w-0">
               {row.label}
             </span>
-            <div className="mt-3 grid grid-cols-2 gap-x-3 lg:contents">
+            <div className="mt-3 grid grid-cols-1 gap-y-1.5 lg:contents">
               <span
                 className={`wz-num block min-w-0 rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 ${
                   mode === "without" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
