@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "title": "WIZNUX — Business Transformation & Operational AI Studio",
+    "description": "WIZNUX is a business transformation and operational AI studio in Egypt and the GCC. Three specialist operating platforms, practical AI, and growth engineering — without enterprise overhead.",
+    "ogAlt": "WIZNUX — winged-wolf emblem and wordmark"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "lang": "Change language",
+    "palette": "Open command palette",
+    "toggleState": "Preview the operation with and without WIZNUX"
+  },
+  "lang": { "en": "EN", "ar": "AR" },
+  "nav": {
+    "platforms": "Platforms",
+    "framework": "Framework",
+    "engagement": "Engagement",
+    "faq": "FAQ",
+    "cta": "Book Free Diagnostic",
+    "ctaShort": "Book Diagnostic",
+    "wa": "WhatsApp",
+    "menu": "Menu",
+    "palette": "Search",
+    "paletteHint": "⌘K"
+  },
+  "hero": {
+    "kicker": "01 // BUSINESS TRANSFORMATION & OPERATIONAL AI STUDIO",
+    "h1": "Paid demand is not your bottleneck.",
+    "sub": "We find the operational constraint that stops paid demand from becoming revenue — then engineer it out. Strategies built on your actual numbers, not on what is trending.",
+    "geo": "EGYPT & THE GCC · REMOTE-FIRST · EN / AR",
+    "ctaPrimary": "Book Free Operational Diagnostic",
+    "ctaSecondary": "WhatsApp"
+  },
+  "toggle": {
+    "without": "WITHOUT WIZNUX",
+    "with": "WITH WIZNUX",
+    "live": "live comparison",
+    "announce": "Showing state: {state}"
+  },
+  "ledger": {
+    "eyebrow": "TOGGLE THE MODEL",
+    "meta": "Two states. One constraint.",
+    "rows": [
+      { "label": "Time to LTV", "without": "6–9 months", "with": "6–10 weeks" },
+      { "label": "Ad spend control", "without": "Manual, weekly", "with": "Live guardrails" },
+      { "label": "Intelligence", "without": "Spreadsheet archaeology", "with": "One operating view" },
+      { "label": "Quote control", "without": "Rep cycles", "with": "One canonical lane" },
+      { "label": "Sales litmus", "without": "Gut feel", "with": "Scored before spend" },
+      { "label": "Decision input", "without": "Gut feel + spreadsheets", "with": "Constraint-optimized" }
+    ]
+  },
+  "ops": {
+    "kicker": "02 // OPERATOR DEPTH",
+    "h2": "Built by operators, not by an agency.",
+    "sub": "Every module ships with the business model already argued: which constraint it removes, what it costs, and what breaks if you copy it badly.",
+    "stats": [
+      { "value": "50+", "label": "years of combined operating depth" },
+      { "value": "05", "label": "GCC + North Africa markets configured" },
+      { "value": "00", "label": "generic playbooks used" }
+    ],
+    "note": "Modules are renamed per client. The constraint logic is not."
+  },
+  "thesis": {
+    "kicker": "03 // OPTIMISATION THESIS",
+    "h2": "The bottleneck is never the ads.",
+    "sub": "Paid demand usually works. What fails is everything after the click: pricing, quoting, handoffs, intelligence, throughput. We engineer the operation that turns demand into margin.",
+    "groups": [
+      { "title": "WHAT WE ENGINEER", "items": ["Revenue supply chain", "Demand operations", "Pricing architecture", "AI leverage"] },
+      { "title": "HOW WE THINK", "items": ["Constraint first", "Unit economics over vanity", "Systems over tactics", "Human-in-the-loop AI"] },
+      { "title": "WHERE WE OPERATE", "items": ["Egypt & GCC", "B2B services", "Distribution & e-commerce", "Arabic + English operations"] }
+    ],
+    "antiEyebrow": "WHAT WE REFUSE TO BUILD",
+    "anti": [
+      { "title": "Lead-gen theatre", "body": "Spend that cannot be tied to a unit-economics decision." },
+      { "title": "Copy-paste strategy", "body": "Playbooks imported from a market that is not yours." },
+      { "title": "Enterprise cosplay", "body": "Governance layers a 20-person operation does not need." }
+    ]
+  },
+  "plat": {
+    "kicker": "04 // PLATFORM ECOSYSTEM",
+    "h2": "Three systems. One operating spine.",
+    "sub": "Each platform can stand alone. Together they cover the demand, the intelligence and the flow — with no integration tax.",
+    "headers": { "dimension": "DIMENSION", "spec": "SPEC", "output": "OPERATIONAL OUTPUT" },
+    "rowLabels": ["Product type", "Primary user", "Core function", "AI layer", "Integration surface", "Current status"],
+    "statusLive": "LIVE",
+    "statusBuilding": "IN BUILD"
+  },
+  "score": {
+    "kicker": "05 // SCORECARD (PRODUCT PREVIEW)",
+    "h2": "Score the lead before you chase it.",
+    "sub": "A 100-point scorecard run by Syntra on every inbound enquiry: fit, urgency, intent and completeness — so sales talks to buyers, not to noise.",
+    "rubric": "Budget Fit 30 · Urgency 25 · Buying Intent 25 · Completeness 20.",
+    "rubricNote": "Weights are fixed, versioned, and visible to you — never guessed per chat.",
+    "labels": { "budget": "Budget fit", "urgency": "Urgency", "intent": "Buying intent", "completeness": "Completeness" },
+    "total": "TOTAL",
+    "verdict": "VERDICT",
+    "kill": "KILL SWITCH",
+    "armed": "ARMED",
+    "tripped": "TRIPPED",
+    "killNote": "Zero buying intent caps the score at 15 — regardless of budget.",
+    "chips": { "qualified": "QUALIFIED", "cold": "COLD", "escalated": "ESCALATED TO OWNER" },
+    "demoStates": {
+      "qualified": "QUALIFIED LEAD",
+      "escalated": "HIGH-INTENT BUYER",
+      "cold": "JOB-SEEKER"
+    },
+    "caption": "Live demo — pre-modelled Syntra states, not a client record."
+  },
+  "fw": {
+    "kicker": "06 // DIAGNOSTIC FRAMEWORK",
+    "h2": "Four pillars. Four probes.",
+    "sub": "Every engagement runs the same diagnostic before it proposes anything. Open a pillar to see the signal and the question we ask.",
+    "headers": { "pillar": "PILLAR", "signal": "SIGNAL", "probe": "WE PROBE" }
+  },
+  "eng": {
+    "kicker": "07 // STAGED ENGAGEMENT MODEL",
+    "h2": "Three stages. No retainer trap.",
+    "sub": "We work in stages because a diagnosis should earn the build. You can stop after any stage and keep what was shipped.",
+    "steps": [
+      {
+        "title": "DIAGNOSIS",
+        "body": "Two weeks, four pillars, one constraint named in writing. You leave with the operating map, not a slide deck.",
+        "chips": ["2 WEEKS", "PAID DIAGNOSTIC"]
+      },
+      {
+        "title": "BUILD",
+        "body": "One constraint, engineered and instrumented. Dashboards, automations, and the scorecard your team actually uses.",
+        "chips": ["6–10 WEEKS", "FIXED SCOPE"]
+      },
+      {
+        "title": "OPERATE",
+        "body": "We hold the operating cadence: weekly numbers, monthly constraint review, quarterly veto. Billed on outcomes, capped on effort.",
+        "chips": ["MONTHLY", "OUTCOME LINKED"]
+      }
+    ],
+    "footTerm": "How we value the work",
+    "foot": "No hourly billing. No open-ended retainers. Price follows the value of the constraint removed — agreed before work starts."
+  },
+  "faq": {
+    "kicker": "08 // FAQ",
+    "h2": "Questions owners actually ask.",
+    "items": [
+      {
+        "q": "Do you only work with companies already spending on ads?",
+        "a": "Most engagements start there, because paid demand exposes the operational constraint fastest. We do not run ads as a service; we fix what happens after the click."
+      },
+      {
+        "q": "Is this consulting, software, or both?",
+        "a": "Both, in stages. The diagnosis is consulting. The build ships software: a Syntra scorecard lane, a Planum workflow, dashboards, or a smaller internal tool. You own the code and the data."
+      },
+      {
+        "q": "How is this different from a big consultancy?",
+        "a": "Scope and speed. We work on one constraint at a time, in sprint-sized stages, with operators who have run the work. No pyramid, no six-month discovery, no 200-page deliverable."
+      },
+      {
+        "q": "What does the free operational diagnostic include?",
+        "a": "30 minutes, a structured look at your funnel and handoffs, and a written read of where the revenue is leaking. If we are not the right fit, we say so and point you elsewhere."
+      },
+      {
+        "q": "Do you work in Arabic and English?",
+        "a": "Yes. Delivery, documents and dashboards work in both. Arabic-first operations are the default in Egypt and the GCC, not a translation layer."
+      }
+    ]
+  },
+  "cta": {
+    "kicker": "09 // FIRST CONVERSATION",
+    "h2": "Let's find the constraint in your operation.",
+    "sub": "Bring one number — current monthly ad spend, or your cost per qualified lead. We will show you where it leaks and what it takes to fix it.",
+    "primary": "WhatsApp us — 30 min, no deck.",
+    "secondary": "Book Free Diagnostic",
+    "note": "No pitch deck. No commitment.",
+    "rights": "© {year} WIZNUX DIGITAL SERVICES. ALL RIGHTS RESERVED."
+  },
+  "wa": {
+    "prefill": "Hi WIZNUX — I run {company} and want a 30-minute operational diagnostic. Current focus: {focus}.",
+    "shortPrefill": "Hi WIZNUX — I'd like to book a 30-minute operational diagnostic."
+  },
+  "foot": {
+    "blurb": "A business transformation and operational AI studio. Egypt & the GCC. Founders who have run operations, systems and growth.",
+    "platforms": "PLATFORMS",
+    "studio": "STUDIO",
+    "connect": "CONNECT",
+    "legal": "PRIVACY",
+    "legal2": "TERMS",
+    "locale": "EN / AR"
+  },
+  "diag": {
+    "kicker": "00 // OPERATIONAL DIAGNOSTIC",
+    "h1": "Book the free operational diagnostic.",
+    "intro": "30 minutes, one written read of where revenue leaks. Fill this in and we reply within one business day.",
+    "name": "Full name",
+    "company": "Company",
+    "email": "Work email",
+    "whatsapp": "WhatsApp number",
+    "market": "Primary market",
+    "markets": { "eg": "Egypt", "sa": "Saudi Arabia", "ae": "UAE", "kw": "Kuwait", "om": "Oman", "other": "Other" },
+    "pillar": "Primary pillar",
+    "pillarAny": "Not sure yet",
+    "bottleneck": "Where does work stall today?",
+    "bottleneckHint": "One or two sentences is enough.",
+    "spend": "Monthly ad spend (optional)",
+    "submit": "Request the diagnostic",
+    "sending": "Sending…",
+    "privacy": "We use this only to prepare your session. No newsletters.",
+    "errorSummary": "Check the highlighted fields.",
+    "errorRequired": "Required.",
+    "errorEmail": "Enter a valid work email.",
+    "errorPhone": "Include country code, digits only.",
+    "errorShort": "A little more detail, please.",
+    "errorLong": "Trim this to under 1,000 characters.",
+    "successTitle": "Request received.",
+    "successBody": "We have your brief. You will get a reply within one business day at the email you gave us.",
+    "successWa": "Prefer to talk now? Message us on WhatsApp.",
+    "back": "Back to the site",
+    "failTitle": "We could not save that.",
+    "failBody": "Your answers are still in the form. Try once more, or message us on WhatsApp."
+  },
+  "notfound": {
+    "code": "404",
+    "h1": "This route is outside the map.",
+    "body": "The page moved, or it was never built. The operating model is still on the front page.",
+    "back": "Back to WIZNUX"
+  },
+  "palette": {
+    "label": "Command palette",
+    "placeholder": "Jump to a section, platform or action…",
+    "empty": "No matches. Esc to close.",
+    "hint": "↑ ↓ to move · Enter to open · Esc to close",
+    "groups": { "action": "ACTION", "section": "SECTION", "platform": "PLATFORM", "language": "LANGUAGE" }
+  }
+}

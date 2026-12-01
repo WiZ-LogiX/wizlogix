@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
-import withMDX from "@next/mdx";
 import { fileURLToPath } from "node:url";
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx", "mdx"],
+  allowedDevOrigins: ["*.vercel.run"],
   cacheComponents: true,
   partialPrefetching: true,
+  env: {
+    BUILD_YEAR: String(new Date().getFullYear()),
+  },
   turbopack: {
     root: fileURLToPath(new URL(".", import.meta.url)),
     rules: {
@@ -17,4 +19,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withMDX()(nextConfig);
+export default nextConfig;

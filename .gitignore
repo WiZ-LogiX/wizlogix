@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local diagnostic submissions
+/.data/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -43,3 +46,6 @@ next-env.d.ts
 # python
 __pycache__/
 *.pyc
+
+# editor/tooling state
+/.mlai/

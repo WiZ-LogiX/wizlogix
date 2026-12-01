@@ -1,81 +1,58 @@
-import { WolfMark } from "@/components/sections/WolfMark";
-import { ButtonLink } from "@/components/ui/Button";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import type { Dictionary } from "@/dictionaries/en";
-import { route, type Locale } from "@/lib/i18n";
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import type { Messages } from "@/i18n/messages";
+import { waHref } from "@/lib/site";
+import { ArchGrid } from "@/components/wz/ArchGrid";
+import { ArrowUpRight, WhatsAppGlyph } from "@/components/wz/Glyphs";
+import { StateToggle } from "@/components/islands/StateToggle";
 
-type HeroProps = {
-  locale: Locale;
-  dict: Dictionary;
-};
+type Props = { locale: Locale; t: Messages };
 
-export function Hero({ locale, dict }: HeroProps) {
+export function Hero({ locale, t }: Props) {
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
-      {/* backdrop: hairline grid + vignette */}
-      <div
-        aria-hidden
-        className="grid-lines pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          maskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 20%, transparent 75%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 90% 70% at 50% 30%, black 20%, transparent 75%)",
-        }}
-      />
+    <section id="top" className="relative overflow-hidden border-b border-hairline">
+      <ArchGrid />
+      <div className="wz-container relative">
+        <div className="grid gap-12 pb-section pt-12 lg:grid-cols-12 lg:gap-8 lg:pt-20">
+          <div className="lg:col-span-7">
+            <p className="wz-kicker flex items-start gap-3">
+              <span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 bg-ink" />
+              {t.hero.kicker}
+            </p>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        {/* --- copy --- */}
-        <div className="max-w-2xl">
-          <SectionLabel>{dict.hero.eyebrow}</SectionLabel>
+            <h1 className="wz-display mt-6 max-w-[16ch]">
+              {t.hero.h1}
+              <span aria-hidden="true" className="wz-caret ms-2" />
+            </h1>
 
-          <h1 className="mt-7 font-display text-[2.9rem] font-bold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-[4.4rem]">
-            {dict.hero.line1}
-            <br />
-            <span className="text-silver-gradient">{dict.hero.line2}</span>
-          </h1>
+            <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-3 md:text-xl">
+              {t.hero.sub}
+            </p>
 
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-silver md:text-lg">
-            {dict.hero.sub}
-          </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href={`/${locale}/diagnostic`} className="wz-btn wz-btn--primary">
+                {t.hero.ctaPrimary}
+                <ArrowUpRight />
+              </Link>
+              <a
+                href={waHref(t.wa.shortPrefill)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="wz-btn wz-btn--outline"
+              >
+                <WhatsAppGlyph />
+                {t.hero.ctaSecondary}
+              </a>
+            </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <ButtonLink href={route(locale, "/contact")} size="lg">
-              {dict.hero.ctaPrimary}
-            </ButtonLink>
-            <ButtonLink href={route(locale, "/work")} variant="ghost" size="lg">
-              {dict.hero.ctaSecondary}
-            </ButtonLink>
+            <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              {t.hero.geo}
+            </p>
           </div>
 
-          {/* discipline chips */}
-          <div className="mt-12 flex flex-wrap gap-3">
-            {[dict.hero.badge1, dict.hero.badge2, dict.hero.badge3].map(
-              (badge) => (
-                <span
-                  key={badge}
-                  className="facet-cut-sm border border-graphite-2 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.22em] text-silver-2"
-                >
-                  {badge}
-                </span>
-              ),
-            )}
+          <div className="lg:col-span-5 lg:col-start-8">
+            <StateToggle t={t.toggle} ledger={t.ledger} />
           </div>
-        </div>
-
-        {/* --- the wolf --- */}
-        <div className="relative">
-          <WolfMark locale={locale} dict={dict} />
-        </div>
-      </div>
-
-      {/* scroll hint */}
-      <div className="relative mx-auto mt-16 max-w-7xl px-5 md:px-8">
-        <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
-          <span className="h-px w-10 bg-graphite-2" />
-          {dict.hero.scroll}
-          <span aria-hidden className="animate-bounce text-silver-2">
-            ↓
-          </span>
         </div>
       </div>
     </section>
