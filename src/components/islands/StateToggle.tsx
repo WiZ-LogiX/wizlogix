@@ -38,7 +38,7 @@ export function StateToggle({ t, ledger }: Props) {
             className={`min-h-11 rounded-[10px] px-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] transition-colors duration-200 ${
               mode === "without"
                 ? "bg-ink text-obsidian"
-                : "text-ink-3 hover:bg-wash hover:text-ink"
+                : "text-ink-2 hover:bg-wash hover:text-ink"
             }`}
           >
             <span className="block">{t.without}</span>
@@ -50,7 +50,7 @@ export function StateToggle({ t, ledger }: Props) {
             className={`min-h-11 rounded-[10px] px-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] transition-colors duration-200 ${
               mode === "with"
                 ? "bg-ink text-obsidian"
-                : "text-ink-3 hover:bg-wash hover:text-ink"
+                : "text-ink-2 hover:bg-wash hover:text-ink"
             }`}
           >
             <span className="block">{t.with}</span>
@@ -60,8 +60,8 @@ export function StateToggle({ t, ledger }: Props) {
 
       <div className="hidden gap-x-3 border-y border-hairline-soft px-5 py-2.5 sm:grid sm:grid-cols-[1.4fr_1fr_1fr]">
         <span aria-hidden="true" />
-        <span className="wz-label min-w-0 text-[10px] leading-tight">{t.without}</span>
-        <span className="wz-label min-w-0 text-[10px] leading-tight">{t.with}</span>
+        <span className="wz-label min-w-0 text-[10px] leading-tight !text-ink-2">{t.without}</span>
+        <span className="wz-label min-w-0 text-[10px] leading-tight !text-ink-2">{t.with}</span>
       </div>
 
       <ul key={mode}>
@@ -76,14 +76,14 @@ export function StateToggle({ t, ledger }: Props) {
             </span>
             <span
               className={`wz-num block min-w-0 overflow-hidden rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 [overflow-wrap:anywhere] ${
-                mode === "without" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
+                mode === "without" ? "bg-wash text-ink" : "text-ink-2"
               }`}
             >
               {row.without}
             </span>
             <span
               className={`wz-num block min-w-0 overflow-hidden rounded px-1.5 py-1 text-[11px] leading-normal transition-colors duration-200 [overflow-wrap:anywhere] ${
-                mode === "with" ? "bg-wash text-ink" : "text-ink-3 opacity-45"
+                mode === "with" ? "bg-wash text-ink" : "text-ink-2"
               }`}
             >
               {row.with}
@@ -93,8 +93,8 @@ export function StateToggle({ t, ledger }: Props) {
       </ul>
 
       <div className="flex items-center justify-between gap-4 border-t border-hairline px-5 py-3">
-        <span className="wz-label text-[9px]">{ledger.meta}</span>
-        <span className="wz-label text-[9px]">
+        <span className="wz-label text-[10px]">{ledger.meta}</span>
+        <span className="wz-label text-[10px]">
           <span aria-hidden="true">{mode === "with" ? "02" : "01"}</span> / 02
         </span>
       </div>
