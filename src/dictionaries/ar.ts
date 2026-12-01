@@ -275,7 +275,10 @@ const ar = {
         q: "تفاصيل المشروع",
         hint: "اعطنا فكرة أولية عن شركتك والتحدي الحالي.",
         fields: ["company", "message"],
-        validate: [],
+        /* the brief lives on THIS step, so it must be validated here —
+           validating it on the last step would raise an error under a
+           textarea that is no longer on screen (invisible dead-end) */
+        validate: ["message"],
       },
       {
         key: "الجدول الزمني",
@@ -289,7 +292,7 @@ const ar = {
         q: "بيانات التواصل",
         hint: "لنتمكن من التواصل معك مباشرة.",
         fields: ["name", "email", "phone"],
-        validate: ["name", "email", "message"],
+        validate: ["name", "email"],
       },
     ],
     fields: {

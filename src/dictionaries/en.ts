@@ -32,7 +32,7 @@ const en = {
     /** Full <title> used by the layout + og:title. */
     siteTitle: "Wiz Logix | Strategic Thinking. Systematic Execution.",
     description:
-      "Wiz Logix builds intelligent automation and growth systems for ambitious businesses — AI solutions, business development, and web & app engineering under one roof.",
+      "Wiz Logix builds intelligent automation and growth systems for ambitious businesses — AI systems & custom software, marketing & growth engineering, and data & workflow automation under one roof.",
   },
 
   common: {

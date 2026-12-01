@@ -66,7 +66,7 @@ const jsonLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/brand/wolf-wordmark.png`,
+  logo: `${site.url}/brand/wolf-wordmark-transparent.png`,
   description: dict.meta.description,
   slogan: dict.footer.tagline,
   sameAs: site.socials.filter((s) => s.href).map((s) => s.href),

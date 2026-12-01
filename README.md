@@ -25,7 +25,8 @@ Everything you'll want to change lives in `src/content/` and `src/dictionaries/`
 
 | What | File |
 |---|---|
-| **Email + WhatsApp, hours, stats, socials** | `src/content/site.ts` |
+| **Email, WhatsApp, Linktree, socials** | `src/content/site.ts` |
+| **Stats, business hours, all UI copy (EN + AR)** | `src/dictionaries/en.ts` + `ar.ts` |
 | **Case study list (titles, clients, metrics)** | `src/content/case-studies.ts` |
 | **Case study long-form stories** | `src/content/case-studies/<slug>.mdx` |
 | **All site copy (headings, buttons, form)** | `src/dictionaries/en.ts` |
@@ -59,7 +60,7 @@ Keep the `slug` identical across all three places.
 
 ### 3. The stats band
 
-`src/content/site.ts` → `stats` — currently `{ value: "5 Days", label: "Average Deployment" }` and three siblings.
+`src/dictionaries/en.ts` → `stats.items` (Arabic: `src/dictionaries/ar.ts` → `stats.items`). Edit **both** files — `site.ts` also has a `stats` array, but it is not rendered anywhere and editing it does nothing.
 
 ---
 
@@ -138,7 +139,7 @@ src/
 │   ├── contact/ContactForm.tsx  # 4-step qualifying form
 │   └── ui/                      # Button, Reveal, CaseStudyCard…
 ├── content/
-│   ├── site.ts                  # contact, stats, nav, socials
+│   ├── site.ts                  # contact details + socials (only live fields)
 │   ├── case-studies.ts          # case study registry
 │   └── case-studies/*.mdx       # long-form stories
 ├── dictionaries/en.ts           # all UI copy

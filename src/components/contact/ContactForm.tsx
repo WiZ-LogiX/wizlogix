@@ -81,14 +81,21 @@ export function ContactForm({ dict, locale }: ContactFormProps) {
       setServicesError(true);
       return;
     }
-    if (current.validate.length === 0) {
-      setStep((s) => s + 1);
-      return;
+    if (current.validate.length > 0) {
+      const ok = await trigger([
+        ...current.validate,
+      ] as (keyof FormValues)[]);
+      if (!ok) return;
     }
-    const ok = await trigger([
-      ...current.validate,
-    ] as (keyof FormValues)[]);
-    if (ok) setStep((s) => s + 1);
+    // The last step must run its own declared validation before submitting.
+    // Bypassing it (as this did) leaves `validate` on the final step dead
+    // config — and in Arabic the brief is validated on an earlier step, so
+    // a failure here raised an error under a textarea that was off-screen.
+    if (step === steps.length - 1) {
+      handleSubmit(onSubmit)();
+    } else {
+      setStep((s) => s + 1);
+    }
   };
 
   const back = () => setStep((s) => Math.max(0, s - 1));
@@ -155,11 +162,7 @@ export function ContactForm({ dict, locale }: ContactFormProps) {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (step === steps.length - 1) {
-          handleSubmit(onSubmit)();
-        } else {
-          next();
-        }
+        next();
       }}
       className="facet-cut border border-graphite bg-surface"
       noValidate

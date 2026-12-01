@@ -74,6 +74,17 @@ function openGraphBlock(
   };
 }
 
+/** Twitter/X card for a page. Emitted explicitly because Next shallow-merges
+ *  metadata: a page-level `openGraph` does NOT update the layout's `twitter`. */
+function twitterBlock(title: string, description: string) {
+  return {
+    card: "summary_large_image" as const,
+    title,
+    description,
+    images: ["/og.png"],
+  };
+}
+
 /**
  * Page-level metadata with canonical + hreflang alternates baked in.
  */
@@ -98,6 +109,7 @@ export function pageMetadata({
       description,
       ogType,
     ),
+    twitter: twitterBlock(`${title} — ${site.name}`, description),
   };
 }
 
@@ -119,5 +131,6 @@ export function homeMetadata(locale: Locale, description: string): Metadata {
       description,
       "website",
     ),
+    twitter: twitterBlock(siteTitleFor(locale), description),
   };
 }

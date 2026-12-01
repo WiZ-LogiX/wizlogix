@@ -14,7 +14,18 @@ import { pageMetadata } from "@/lib/seo";
 const locale = "en" as const;
 const dict = getDictionary(locale);
 
-/** This segment reads URL data (`params`) — it cannot render an instant UI. */
+/**
+ * Opts this segment out of instant-UI / static-shell validation.
+ * (Per Next 16 docs, `false` is an opt-out — not a statement about params.)
+ * `params` is resolved statically via generateStaticParams, so removing this
+ * flag only buys dev-time validation warnings; keeping it avoids them.
+ *
+ * NOTE: `dynamicParams = false` cannot be used here — it is rejected when
+ * `cacheComponents` is enabled. Consequence (documented, not fixed): the first
+ * (cold) request to an unknown slug returns a postponed 200 shell rather than
+ * a 404 — a crawlable soft-404. Mitigate with a middleware/edge guard if it
+ * matters in production.
+ */
 export const instant = false;
 
 export function generateStaticParams() {
