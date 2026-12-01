@@ -19,6 +19,31 @@ npm run lint    # eslint
 
 ---
 
+## Diagnostic delivery
+
+A diagnostic submit is written to `.data/diagnostics.jsonl` and then queued in `.data/delivery/outbox.json`. Each lead gets two jobs, `owner-email` (Resend) and `crm-lead` (webhook), each with a stable idempotency key so a retry can never deliver twice. Set these environment variables to turn delivery on:
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Resend key; the owner email is sent through `https://api.resend.com` |
+| `RESEND_FROM` | Verified sender, default `WIZNUX <hello@wiznux.xyz>` |
+| `OWNER_EMAIL` | Inbox that receives the lead and the `.ics` invite |
+| `CRM_WEBHOOK_URL` | POST target for the lead (Zapier/Make/HubSpot workflow, any CRM) |
+| `DELIVERY_RETRY_SECRET` | Bearer token for the replay endpoint; unset disables it |
+| `DIAGNOSTIC_TIME_ZONE` | Zone of the proposed slot, default `Africa/Cairo` |
+| `DIAGNOSTIC_SLOT_MINUTES` | Slot length, default `30` |
+| `RESEND_BASE_URL` | Only for a local stand-in; defaults to the real Resend API |
+
+Jobs whose destination is unconfigured are parked as `blocked` and the visitor still sees the confirmation. Replay them once the keys exist:
+
+```bash
+curl -X POST -H "authorization: Bearer $DELIVERY_RETRY_SECRET" https://wiznux.xyz/api/delivery/retry
+```
+
+The outbox is a local file; on a serverless host it needs a database-backed store before replay can be trusted in production.
+
+---
+
 ## Where to edit what
 
 Everything you'll want to change lives in `src/content/` and `src/dictionaries/` — no component code needed.

@@ -5,11 +5,14 @@ import path from "node:path";
 import { headers } from "next/headers";
 import {
   diagnosticFields,
+  marketLabels,
   type DiagErrorCode,
   type DiagFormState,
   type DiagnosticField,
+  type DiagnosticRecord,
 } from "@/lib/diagnostic";
 import { pillars } from "@/lib/framework";
+import { queueDiagnosticDelivery } from "@/lib/delivery";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -27,7 +30,7 @@ function rateLimited(key: string): boolean {
   return false;
 }
 
-const markets = new Set(["eg", "sa", "ae", "kw", "om", "other"]);
+const markets = new Set<string>(Object.keys(marketLabels));
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function countDigits(value: string): number {
@@ -94,7 +97,7 @@ export async function submitDiagnostic(
 
   const locale = formData.get("locale") === "ar" ? "ar" : "en";
 
-  const record = {
+  const record: DiagnosticRecord = {
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
     locale,
@@ -121,18 +124,15 @@ export async function submitDiagnostic(
     return { status: "error", formError: "server", values };
   }
 
-  const webhook = process.env.DIAGNOSTIC_WEBHOOK_URL;
-  if (webhook) {
-    try {
-      await fetch(webhook, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(record),
-        signal: AbortSignal.timeout(5000),
-      });
-    } catch (error) {
-      console.error("[diagnostic] webhook delivery failed (record saved)", error);
+  try {
+    const delivery = await queueDiagnosticDelivery(record);
+    if (delivery.errors.length > 0) {
+      console.warn(
+        `[diagnostic] delivery for ${record.id}: ${delivery.errors.join("; ")}`,
+      );
     }
+  } catch (error) {
+    console.error("[diagnostic] delivery queue failed (record saved)", error);
   }
 
   return { status: "ok", values };

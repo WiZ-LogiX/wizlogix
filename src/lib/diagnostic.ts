@@ -21,6 +21,31 @@ export const diagnosticFields = [
 
 export type DiagnosticField = (typeof diagnosticFields)[number];
 
+export const marketLabels = {
+  eg: "Egypt",
+  sa: "Saudi Arabia",
+  ae: "UAE",
+  kw: "Kuwait",
+  om: "Oman",
+  other: "Other",
+} as const;
+
+export type MarketCode = keyof typeof marketLabels;
+
+export type DiagnosticRecord = {
+  id: string;
+  createdAt: string;
+  locale: "en" | "ar";
+  name: string;
+  company: string;
+  email: string;
+  whatsapp: string;
+  market: MarketCode | string;
+  pillar: string | null;
+  bottleneck: string;
+  spend: string | null;
+};
+
 export type DiagFormState = {
   status: "idle" | "ok" | "error";
   fieldErrors?: Partial<Record<DiagnosticField, DiagErrorCode>>;
