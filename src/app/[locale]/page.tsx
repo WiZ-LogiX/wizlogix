@@ -11,7 +11,6 @@ import { FrameworkMatrix } from "@/components/sections/FrameworkMatrix";
 import { EngagementModel } from "@/components/sections/EngagementModel";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { InvertedCtaBand } from "@/components/sections/InvertedCtaBand";
-import { ScrollCtaBar } from "@/components/islands/ScrollCtaBar";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -31,7 +30,6 @@ export default async function HomePage({ params }: PageProps) {
       <EngagementModel t={t} />
       <FaqSection locale={locale} t={t} />
       <InvertedCtaBand locale={locale} t={t} />
-      <ScrollCtaBar locale={locale} t={t} />
 
       <script
         type="application/ld+json"

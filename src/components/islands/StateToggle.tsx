@@ -41,7 +41,7 @@ export function StateToggle({ t, ledger }: Props) {
                 : "text-ink-2 hover:bg-wash hover:text-ink"
             }`}
           >
-            <span className="block">{t.without}</span>
+            <span className="block min-w-0 [overflow-wrap:anywhere]">{t.without}</span>
           </button>
           <button
             type="button"
@@ -53,7 +53,7 @@ export function StateToggle({ t, ledger }: Props) {
                 : "text-ink-2 hover:bg-wash hover:text-ink"
             }`}
           >
-            <span className="block">{t.with}</span>
+            <span className="block min-w-0 [overflow-wrap:anywhere]">{t.with}</span>
           </button>
         </div>
       </div>

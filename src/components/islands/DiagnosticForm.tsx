@@ -239,7 +239,7 @@ export function DiagnosticForm({ locale, t, pillars, wa }: Props) {
 
       <div className="mt-7 flex flex-col gap-4 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[36ch] text-[11px] leading-relaxed text-ink-3">{t.privacy}</p>
-        <button type="submit" disabled={pending} className="wz-btn wz-btn--primary">
+        <button type="submit" disabled={pending} suppressHydrationWarning className="wz-btn wz-btn--primary">
           {pending ? t.sending : t.submit}
         </button>
       </div>

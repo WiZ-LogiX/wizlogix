@@ -8,6 +8,7 @@ import { getMessages } from "@/i18n/messages";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/sections/Nav";
 import { SiteFooter } from "@/components/sections/SiteFooter";
+import { MobileCtaBar } from "@/components/sections/MobileCtaBar";
 import { SheenLayer } from "@/components/islands/SheenLayer";
 
 const display = Space_Grotesk({
@@ -89,6 +90,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         </main>
 
         <SiteFooter locale={locale} t={t} />
+        <MobileCtaBar t={t} />
         <SheenLayer />
 
         <script

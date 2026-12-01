@@ -96,7 +96,10 @@ export function Nav({ locale, t }: Props) {
             />
           </div>
 
-          <Link href={`${base}/diagnostic`} className="wz-btn wz-btn--primary hidden lg:inline-flex">
+          <Link
+            href={`${base}/diagnostic`}
+            className="wz-btn wz-btn--primary px-3 text-[10px] tracking-[0.08em] sm:px-5 sm:text-xs sm:tracking-[0.1em]"
+          >
             {t.nav.ctaShort}
           </Link>
 
