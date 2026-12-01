@@ -12,6 +12,7 @@ type Props = {
 export function StateToggle({ t, ledger }: Props) {
   const [mode, setMode] = useState<"without" | "with">("with");
 
+
   const activeCopy = mode === "with" ? t.with : t.without;
   const [hasToggled, setHasToggled] = useState(false);
   const select = (next: "without" | "with") => {
