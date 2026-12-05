@@ -2,104 +2,116 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { fill } from "@/i18n/messages";
-import { platforms } from "@/lib/platforms";
-import { waHref } from "@/lib/site";
+import { site, waHref } from "@/lib/site";
+import { SectionAnchor } from "@/components/islands/SectionAnchor";
+import { LocaleSwitch } from "@/components/islands/LocaleSwitch";
 import { WolfEmblem } from "@/components/wz/WolfEmblem";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { WhatsAppGlyph } from "@/components/wz/Glyphs";
 
 type Props = { locale: Locale; t: Messages };
 
 export function SiteFooter({ locale, t }: Props) {
+  const year = process.env.BUILD_YEAR ?? String(new Date().getFullYear());
   const base = `/${locale}`;
-  const year = process.env.BUILD_YEAR ?? "2026";
+  const wa = waHref(t.wa.shortPrefill);
+
+  const sections = [
+    { href: "#problem", label: t.nav.problem },
+    { href: "#tracks", label: t.nav.tracks },
+    { href: "#pulse", label: t.nav.pulse },
+    { href: "#sectors", label: t.nav.sectors },
+    { href: "#how", label: t.nav.how },
+    { href: "#founders", label: t.nav.founders },
+  ];
 
   return (
-    <footer className="bg-obsidian">
-      <div className="wz-container pb-10 pt-14">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <Link href={base} aria-label="WIZNUX" className="inline-flex items-center gap-3">
-              <WolfEmblem className="h-8 w-auto text-ink" />
-              <span className="font-display text-base font-semibold tracking-[0.22em] -me-[0.22em]">
+    <footer className="wz-band border-t border-white/10">
+      <div className="wz-container py-14 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <Link href={base} aria-label={t.meta.name} className="inline-flex items-center gap-3">
+              <WolfEmblem tone="onDark" className="h-8 w-auto" />
+              <span className="font-display text-base font-semibold tracking-[0.22em] -me-[0.22em] text-white">
                 WIZNUX
               </span>
             </Link>
-            <p className="mt-5 max-w-[34ch] text-[13px] leading-relaxed text-ink-3">
+            <p className="mt-5 max-w-[40ch] text-[13px] leading-relaxed text-zinc-400">
               {t.foot.blurb}
             </p>
+            <p className="wz-label mt-6">{t.meta.slogan}</p>
           </div>
 
-          <div className="md:col-span-8">
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-              <nav aria-label={t.foot.platforms}>
-                <h2 className="wz-label">{t.foot.platforms}</h2>
-                <ul className="mt-4 space-y-3">
-                  {platforms.map((platform) => (
-                    <li key={platform.id}>
-                      <Link
-                        href={`${base}#${platform.id}`}
-                        className="text-[13px] text-ink-2 transition-colors duration-150 hover:text-ink"
-                      >
-                        {platform.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+          <nav className="lg:col-span-3" aria-label={t.foot.sections}>
+            <p className="wz-label text-zinc-400">{t.foot.sections}</p>
+            <ul className="mt-4 space-y-2.5">
+              {sections.map((link) => (
+                <li key={link.href}>
+                  <SectionAnchor
+                    locale={locale}
+                    href={link.href as `#${string}`}
+                    className="inline-flex min-h-8 items-center text-[13px] text-zinc-400 transition-colors duration-150 hover:text-white"
+                  >
+                    {link.label}
+                  </SectionAnchor>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-              <nav aria-label={t.foot.studio}>
-                <h2 className="wz-label">{t.foot.studio}</h2>
-                <ul className="mt-4 space-y-3">
-                  {[
-                    { href: "#framework", label: t.nav.framework },
-                    { href: "#engagement", label: t.nav.engagement },
-                    { href: "#faq", label: t.nav.faq },
-                  ].map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={`${base}${link.href}`}
-                        className="text-[13px] text-ink-2 transition-colors duration-150 hover:text-ink"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-
-              <nav aria-label={t.foot.connect}>
-                <h2 className="wz-label">{t.foot.connect}</h2>
-                <ul className="mt-4 space-y-3">
-                  <li>
-                    <Link
-                      href={`${base}/diagnostic`}
-                      className="text-[13px] text-ink-2 transition-colors duration-150 hover:text-ink"
-                    >
-                      {t.nav.ctaShort}
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href={waHref(t.wa.shortPrefill)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[13px] text-ink-2 transition-colors duration-150 hover:text-ink"
-                    >
-                      {t.nav.wa}
-                    </a>
-                  </li>
-                </ul>
-              </nav>
-            </div>
+          <div className="lg:col-span-4">
+            <p className="wz-label text-zinc-400">{t.foot.contact}</p>
+            <ul className="mt-4 space-y-2.5 text-[13px]">
+              <li>
+                <SectionAnchor
+                  locale={locale}
+                  href="#intake"
+                  data-intake-preset="audit"
+                  className="inline-flex min-h-8 items-center gap-2 text-white transition-opacity duration-150 hover:opacity-70"
+                >
+                  <ArrowUpRight className="wz-arrow h-3.5 w-3.5" aria-hidden="true" />
+                  {t.nav.cta}
+                </SectionAnchor>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex min-h-8 items-center gap-2 text-zinc-400 transition-colors duration-150 hover:text-white"
+                >
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-8 items-center gap-2 text-zinc-400 transition-colors duration-150 hover:text-white"
+                >
+                  <WhatsAppGlyph className="h-3.5 w-3.5" />
+                  {t.wa.button}
+                </a>
+              </li>
+            </ul>
+            <p className="mt-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-zinc-400">
+              {t.meta.markets}
+            </p>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-hairline pt-6 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3 md:flex-row md:items-center md:justify-between">
-          <p>{fill(t.cta.rights, { year })}</p>
-          <p className="flex flex-wrap gap-x-5 gap-y-2">
-            <span>{t.foot.legal}</span>
-            <span>{t.foot.legal2}</span>
-            <span>{t.foot.locale}</span>
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] leading-relaxed text-zinc-400">
+            {fill(t.cta.rights, { year })}
           </p>
+          <div className="flex items-center gap-4">
+            <span className="wz-label text-zinc-400">{t.a11y.lang}</span>
+            <LocaleSwitch
+              locale={locale}
+              tone="dark"
+              labels={{ en: t.lang.en, ar: t.lang.ar, label: t.a11y.lang }}
+            />
+          </div>
         </div>
       </div>
     </footer>

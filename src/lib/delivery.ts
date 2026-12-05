@@ -7,10 +7,11 @@ import {
   icsFor,
   marketName,
   nextBusinessSlot,
-  pillarName,
   slotLines,
+  startName,
   type DiagnosticSlot,
 } from "./calendar";
+import { serviceLabels } from "./diagnostic";
 
 export type DeliveryKind = "owner-email" | "crm-lead";
 
@@ -148,22 +149,24 @@ function escapeHtml(value: string): string {
 }
 
 function emailContent(record: DiagnosticRecord, slot: DiagnosticSlot) {
+  const deliverables =
+    (record.services ?? []).length > 0
+      ? (record.services ?? []).map((id) => serviceLabels[id] ?? id).join(" · ")
+      : "None selected — audit first";
   const rows: { label: string; value: string }[] = [
     { label: "Name", value: record.name },
     { label: "Company", value: record.company },
-    { label: "Email", value: record.email },
     { label: "WhatsApp", value: record.whatsapp },
     { label: "Market", value: marketName(record.market) },
-    { label: "Pillar", value: pillarName(record.pillar) },
-    { label: "Monthly ad spend", value: record.spend || "Not stated" },
-    { label: "Bottleneck", value: record.bottleneck },
+    { label: "Entry door", value: startName(record) },
+    { label: "Requested deliverables", value: deliverables },
     { label: "Language", value: record.locale === "ar" ? "Arabic" : "English" },
   ];
 
   const calendar = googleCalendarUrl(record, slot);
 
   const text = [
-    `New diagnostic request — ${record.company}`,
+    `New business brief — ${record.company}`,
     `Submitted ${record.createdAt}`,
     "",
     ...rows.map((row) => `${row.label}: ${row.value}`),
@@ -179,7 +182,7 @@ function emailContent(record: DiagnosticRecord, slot: DiagnosticSlot) {
 <html lang="en"><body style="margin:0;padding:24px;background:#f4f4f5;font-family:Helvetica,Arial,sans-serif;color:#09090b">
 <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #d4d4d8">
 <div style="padding:20px 24px;border-bottom:1px solid #d4d4d8">
-<p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#52525b">New diagnostic request</p>
+<p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#52525b">New business brief</p>
 <h1 style="margin:8px 0 0;font-size:22px;line-height:1.25">${escapeHtml(record.company)}</h1>
 </div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px">
@@ -205,7 +208,7 @@ Lead reference ${escapeHtml(record.id)}
 </body></html>`;
 
   return {
-    subject: `New diagnostic request — ${record.company}`,
+    subject: `New business brief — ${record.company}`,
     text,
     html,
   };
@@ -215,7 +218,7 @@ function crmPayload(job: DeliveryJob) {
   const { record } = job;
   const slot = toSlot(job);
   return {
-    event: "diagnostic.requested",
+    event: "brief.submitted",
     idempotencyKey: job.idempotencyKey,
     source: "wiznux.xyz",
     leadId: record.id,
@@ -224,16 +227,15 @@ function crmPayload(job: DeliveryJob) {
     contact: {
       name: record.name,
       company: record.company,
-      email: record.email,
       whatsapp: record.whatsapp,
     },
     qualification: {
       market: record.market,
       marketLabel: marketName(record.market),
-      pillar: record.pillar,
-      pillarLabel: pillarName(record.pillar),
-      spend: record.spend,
-      bottleneck: record.bottleneck,
+      entryDoor: record.start,
+      entryDoorLabel: startName(record),
+      services: record.services ?? [],
+      serviceLabels: (record.services ?? []).map((id) => serviceLabels[id] ?? id),
     },
     calendar: {
       proposedStart: slot.start.toISOString(),
@@ -261,12 +263,11 @@ async function sendOwnerEmail(job: DeliveryJob, config: DeliveryConfig): Promise
     {
       from: config.from,
       to: [config.owner],
-      reply_to: job.record.email,
       subject: content.subject,
       text: content.text,
       html: content.html,
       attachments: [
-        { filename: `diagnostic-${job.record.id.slice(-8)}.ics`, content: ics },
+        { filename: `brief-${job.record.id.slice(-8)}.ics`, content: ics },
       ],
     },
     {

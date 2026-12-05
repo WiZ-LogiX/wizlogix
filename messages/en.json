@@ -1,233 +1,441 @@
 {
   "meta": {
-    "title": "WIZNUX — Business Transformation & Operational AI Studio",
-    "description": "WIZNUX is a business transformation and operational AI studio in Egypt and the GCC. Three specialist operating platforms, practical AI, and growth engineering — without enterprise overhead.",
-    "ogAlt": "WIZNUX — winged-wolf emblem and wordmark"
+    "name": "WIZNUX Business Solutions",
+    "title": "WIZNUX Business Solutions — Growth, Operations & Data Systems Partner (Egypt · GCC · Jordan)",
+    "description": "WIZNUX is a service-first business solutions partner for Egypt, the GCC and Jordan. A 45-minute executive audit names your revenue leaks across growth, operations and data, then one scoped team fixes them under one invoice.",
+    "ogAlt": "WIZNUX Business Solutions — Stop Revenue Leaks Across Growth, Operations & Data",
+    "slogan": "Sustain · Optimize · Grow Revenue",
+    "markets": "Egypt · GCC · Jordan"
+  },
+  "nav": {
+    "problem": "The Problem",
+    "tracks": "3-Track System",
+    "pulse": "Leak Pulse",
+    "sectors": "Sectors",
+    "how": "How We Work",
+    "founders": "Founders",
+    "cta": "Book Your 4-Pillar Audit",
+    "ctaShort": "Book Audit",
+    "menu": "Sections",
+    "wa": "WhatsApp",
+    "palette": "Search",
+    "intake": "Start with Step 00"
   },
   "a11y": {
     "skip": "Skip to content",
-    "menu": "Open menu",
-    "close": "Close menu",
-    "lang": "Change language",
-    "palette": "Open command palette",
-    "toggleState": "Preview the operation with and without WIZNUX"
-  },
-  "lang": { "en": "EN", "ar": "AR" },
-  "nav": {
-    "platforms": "Platforms",
-    "framework": "Framework",
-    "engagement": "Engagement",
-    "faq": "FAQ",
-    "cta": "Book Free Diagnostic",
-    "ctaShort": "Book Diagnostic",
-    "wa": "WhatsApp",
     "menu": "Menu",
-    "palette": "Search",
-    "paletteHint": "⌘K"
+    "close": "Close",
+    "palette": "Open search",
+    "lang": "Language"
   },
-  "hero": {
-    "kicker": "01 // BUSINESS TRANSFORMATION & OPERATIONAL AI STUDIO",
-    "h1": "Paid demand is not your bottleneck.",
-    "sub": "We find the operational constraint that stops paid demand from becoming revenue — then engineer it out. Strategies built on your actual numbers, not on what is trending.",
-    "geo": "EGYPT & THE GCC · REMOTE-FIRST · EN / AR",
-    "ctaPrimary": "Book Free Operational Diagnostic",
-    "ctaSecondary": "WhatsApp"
-  },
-  "toggle": {
-    "without": "WITHOUT WIZNUX",
-    "with": "WITH WIZNUX",
-    "live": "live comparison",
-    "announce": "Showing state: {state}"
-  },
-  "ledger": {
-    "eyebrow": "TOGGLE THE MODEL",
-    "meta": "Two states. One constraint.",
-    "rows": [
-      { "label": "Time to LTV", "without": "6–9 months", "with": "6–10 weeks" },
-      { "label": "Ad spend control", "without": "Manual, weekly", "with": "Live guardrails" },
-      { "label": "Intelligence", "without": "Spreadsheet archaeology", "with": "One operating view" },
-      { "label": "Quote control", "without": "Rep cycles", "with": "One canonical lane" },
-      { "label": "Sales litmus", "without": "Gut feel", "with": "Scored before spend" },
-      { "label": "Decision input", "without": "Gut feel + spreadsheets", "with": "Constraint-optimized" }
-    ]
-  },
-  "ops": {
-    "kicker": "02 // OPERATOR DEPTH",
-    "h2": "Built by operators, not by an agency.",
-    "sub": "Every module ships with the business model already argued: which constraint it removes, what it costs, and what breaks if you copy it badly.",
-    "stats": [
-      { "value": "50+", "label": "years of combined operating depth" },
-      { "value": "05", "label": "GCC + North Africa markets configured" },
-      { "value": "00", "label": "generic playbooks used" }
-    ],
-    "note": "Modules are renamed per client. The constraint logic is not."
-  },
-  "thesis": {
-    "kicker": "03 // OPTIMISATION THESIS",
-    "h2": "The bottleneck is never the ads.",
-    "sub": "Paid demand usually works. What fails is everything after the click: pricing, quoting, handoffs, intelligence, throughput. We engineer the operation that turns demand into margin.",
-    "groups": [
-      { "title": "WHAT WE ENGINEER", "items": ["Revenue supply chain", "Demand operations", "Pricing architecture", "AI leverage"] },
-      { "title": "HOW WE THINK", "items": ["Constraint first", "Unit economics over vanity", "Systems over tactics", "Human-in-the-loop AI"] },
-      { "title": "WHERE WE OPERATE", "items": ["Egypt & GCC", "B2B services", "Distribution & e-commerce", "Arabic + English operations"] }
-    ],
-    "antiEyebrow": "WHAT WE REFUSE TO BUILD",
-    "anti": [
-      { "title": "Lead-gen theatre", "body": "Spend that cannot be tied to a unit-economics decision." },
-      { "title": "Copy-paste strategy", "body": "Playbooks imported from a market that is not yours." },
-      { "title": "Enterprise cosplay", "body": "Governance layers a 20-person operation does not need." }
-    ]
-  },
-  "plat": {
-    "kicker": "04 // PLATFORM ECOSYSTEM",
-    "h2": "Three systems. One operating spine.",
-    "sub": "Each platform can stand alone. Together they cover the demand, the intelligence and the flow — with no integration tax.",
-    "headers": { "dimension": "DIMENSION", "spec": "SPEC", "output": "OPERATIONAL OUTPUT" },
-    "rowLabels": ["Product type", "Primary user", "Core function", "AI layer", "Integration surface", "Current status"],
-    "statusLive": "LIVE",
-    "statusBuilding": "IN BUILD"
-  },
-  "score": {
-    "kicker": "05 // SCORECARD (PRODUCT PREVIEW)",
-    "h2": "Score the lead before you chase it.",
-    "sub": "A 100-point scorecard run by Syntra on every inbound enquiry: fit, urgency, intent and completeness — so sales talks to buyers, not to noise.",
-    "rubric": "Budget Fit 30 · Urgency 25 · Buying Intent 25 · Completeness 20.",
-    "rubricNote": "Weights are fixed, versioned, and visible to you — never guessed per chat.",
-    "labels": { "budget": "Budget fit", "urgency": "Urgency", "intent": "Buying intent", "completeness": "Completeness" },
-    "total": "TOTAL",
-    "verdict": "VERDICT",
-    "kill": "KILL SWITCH",
-    "armed": "ARMED",
-    "tripped": "TRIPPED",
-    "killNote": "Zero buying intent caps the score at 15 — regardless of budget.",
-    "chips": { "qualified": "QUALIFIED", "cold": "COLD", "escalated": "ESCALATED TO OWNER" },
-    "demoStates": {
-      "qualified": "QUALIFIED LEAD",
-      "escalated": "HIGH-INTENT BUYER",
-      "cold": "JOB-SEEKER"
-    },
-    "caption": "Live demo — pre-modelled Syntra states, not a client record."
-  },
-  "fw": {
-    "kicker": "06 // DIAGNOSTIC FRAMEWORK",
-    "h2": "Four pillars. Four probes.",
-    "sub": "Every engagement runs the same diagnostic before it proposes anything. Open a pillar to see the signal and the question we ask.",
-    "headers": { "pillar": "PILLAR", "signal": "SIGNAL", "probe": "WE PROBE" }
-  },
-  "eng": {
-    "kicker": "07 // STAGED ENGAGEMENT MODEL",
-    "h2": "Three stages. No retainer trap.",
-    "sub": "We work in stages because a diagnosis should earn the build. You can stop after any stage and keep what was shipped.",
-    "steps": [
-      {
-        "title": "DIAGNOSIS",
-        "body": "Two weeks, four pillars, one constraint named in writing. You leave with the operating map, not a slide deck.",
-        "chips": ["2 WEEKS", "PAID DIAGNOSTIC"]
-      },
-      {
-        "title": "BUILD",
-        "body": "One constraint, engineered and instrumented. Dashboards, automations, and the scorecard your team actually uses.",
-        "chips": ["6–10 WEEKS", "FIXED SCOPE"]
-      },
-      {
-        "title": "OPERATE",
-        "body": "We hold the operating cadence: weekly numbers, monthly constraint review, quarterly veto. Billed on outcomes, capped on effort.",
-        "chips": ["MONTHLY", "OUTCOME LINKED"]
-      }
-    ],
-    "footTerm": "How we value the work",
-    "foot": "No hourly billing. No open-ended retainers. Price follows the value of the constraint removed — agreed before work starts."
-  },
-  "faq": {
-    "kicker": "08 // FAQ",
-    "h2": "Questions owners actually ask.",
-    "items": [
-      {
-        "q": "Do you only work with companies already spending on ads?",
-        "a": "Most engagements start there, because paid demand exposes the operational constraint fastest. We do not run ads as a service; we fix what happens after the click."
-      },
-      {
-        "q": "Is this consulting, software, or both?",
-        "a": "Both, in stages. The diagnosis is consulting. The build ships software: a Syntra scorecard lane, a Planum workflow, dashboards, or a smaller internal tool. You own the code and the data."
-      },
-      {
-        "q": "How is this different from a big consultancy?",
-        "a": "Scope and speed. We work on one constraint at a time, in sprint-sized stages, with operators who have run the work. No pyramid, no six-month discovery, no 200-page deliverable."
-      },
-      {
-        "q": "What does the free operational diagnostic include?",
-        "a": "30 minutes, a structured look at your funnel and handoffs, and a written read of where the revenue is leaking. If we are not the right fit, we say so and point you elsewhere."
-      },
-      {
-        "q": "Do you work in Arabic and English?",
-        "a": "Yes. Delivery, documents and dashboards work in both. Arabic-first operations are the default in Egypt and the GCC, not a translation layer."
-      }
-    ]
-  },
-  "cta": {
-    "kicker": "09 // FIRST CONVERSATION",
-    "h2": "Let's find the constraint in your operation.",
-    "sub": "Bring one number — current monthly ad spend, or your cost per qualified lead. We will show you where it leaks and what it takes to fix it.",
-    "primary": "WhatsApp us — 30 min, no deck.",
-    "secondary": "Book Free Diagnostic",
-    "note": "No pitch deck. No commitment.",
-    "rights": "© {year} WIZNUX DIGITAL SERVICES. ALL RIGHTS RESERVED."
-  },
-  "wa": {
-    "prefill": "Hi WIZNUX — I run {company} and want a 30-minute operational diagnostic. Current focus: {focus}.",
-    "shortPrefill": "Hi WIZNUX — I'd like to book a 30-minute operational diagnostic."
-  },
-  "foot": {
-    "blurb": "A business transformation and operational AI studio. Egypt & the GCC. Founders who have run operations, systems and growth.",
-    "platforms": "PLATFORMS",
-    "studio": "STUDIO",
-    "connect": "CONNECT",
-    "legal": "PRIVACY",
-    "legal2": "TERMS",
-    "locale": "EN / AR"
-  },
-  "diag": {
-    "kicker": "00 // OPERATIONAL DIAGNOSTIC",
-    "h1": "Book the free operational diagnostic.",
-    "intro": "30 minutes, one written read of where revenue leaks. Fill this in and we reply within one business day.",
-    "name": "Full name",
-    "company": "Company",
-    "email": "Work email",
-    "whatsapp": "WhatsApp number",
-    "market": "Primary market",
-    "markets": { "eg": "Egypt", "sa": "Saudi Arabia", "ae": "UAE", "kw": "Kuwait", "om": "Oman", "other": "Other" },
-    "pillar": "Primary pillar",
-    "pillarAny": "Not sure yet",
-    "bottleneck": "Where does work stall today?",
-    "bottleneckHint": "One or two sentences is enough.",
-    "spend": "Monthly ad spend (optional)",
-    "submit": "Request the diagnostic",
-    "sending": "Sending…",
-    "privacy": "We use this only to prepare your session. No newsletters.",
-    "errorSummary": "Check the highlighted fields.",
-    "errorRequired": "Required.",
-    "errorEmail": "Enter a valid work email.",
-    "errorPhone": "Include country code, digits only.",
-    "errorShort": "A little more detail, please.",
-    "errorLong": "Trim this to under 1,000 characters.",
-    "successTitle": "Request received.",
-    "successBody": "We have your brief. You will get a reply within one business day at the email you gave us.",
-    "successWa": "Prefer to talk now? Message us on WhatsApp.",
-    "back": "Back to the site",
-    "failTitle": "We could not save that.",
-    "failBody": "Your answers are still in the form. Try once more, or message us on WhatsApp."
-  },
-  "notfound": {
-    "code": "404",
-    "h1": "This route is outside the map.",
-    "body": "The page moved, or it was never built. The operating model is still on the front page.",
-    "back": "Back to WIZNUX"
+  "lang": {
+    "en": "EN",
+    "ar": "عربي"
   },
   "palette": {
-    "label": "Command palette",
-    "placeholder": "Jump to a section, platform or action…",
-    "empty": "No matches. Esc to close.",
+    "label": "Search WIZNUX",
+    "placeholder": "Jump to a section or an action…",
+    "empty": "No match. Try “audit”, “leak pulse” or “founders”.",
     "hint": "↑ ↓ to move · Enter to open · Esc to close",
-    "groups": { "action": "ACTION", "section": "SECTION", "platform": "PLATFORM", "language": "LANGUAGE" }
+    "groups": {
+      "action": "Action",
+      "section": "Section",
+      "language": "Language"
+    }
+  },
+  "wa": {
+    "shortPrefill": "Hello WIZNUX — I would like to discuss a business audit.",
+    "button": "Message on WhatsApp"
+  },
+  "hero": {
+    "kicker": "01 // Service-First Business Solutions Partner",
+    "title": "Stop Revenue Leaks Across Growth, Operations & Data.",
+    "titleLines": ["Stop Revenue Leaks Across", "Growth, Operations & Data."],
+    "sub": "WIZNUX is your Growth & Operations Systems Partner — one diagnostic team across brand, demand systems, WhatsApp and CRM automation, server-side attribution and executive BI. We diagnose first, then deploy the exact fix.",
+    "ctaPrimary": "Book Your 4-Pillar Business Audit",
+    "ctaSecondary": "Request a Specific Service",
+    "slogan": "Sustain · Optimize · Grow Revenue",
+    "markets": "Egypt · Saudi Arabia · UAE · Kuwait · Oman · Jordan",
+    "proof": [
+      { "value": "45", "unit": "min", "label": "Executive audit, live" },
+      { "value": "35", "unit": "checks", "label": "10 async + 25 operating" },
+      { "value": "02", "unit": "pages", "label": "Cash Leak Scorecard" },
+      { "value": "01", "unit": "invoice", "label": "One partner, one scope" }
+    ],
+    "scroll": "Read the diagnosis"
+  },
+  "problem": {
+    "kicker": "02 // The Problem We Solve",
+    "title": "Agencies Sell Clicks. Developers Sell Code. Neither Owns Your Margin.",
+    "lead": "Three systems fail quietly inside most owner-run businesses, and each one is invoiced monthly by a different supplier who never sees the other two.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Marketing Without Conversion Systems",
+        "body": "Ad budgets driving traffic into slow response times, generic offers and high-friction landing paths. Spend rises, qualified conversations do not.",
+        "signal": "Traffic is bought. Margin is not measured."
+      },
+      {
+        "index": "02",
+        "title": "WhatsApp & Excel Operational Chaos",
+        "body": "Sales and delivery teams losing leads after hours, revising quotes manually and stalling across broken handoffs. Every revision is a margin leak.",
+        "signal": "The business runs on the founder's memory."
+      },
+      {
+        "index": "03",
+        "title": "Blind Executive Decisions",
+        "body": "Owners staring at vanity CPL metrics with no server-side attribution, true cost per qualified lead or live margin visibility. Decisions are made on instinct and defended after the fact.",
+        "signal": "Reports arrive weeks after the money left."
+      }
+    ],
+    "cta": "See How Our 3-Track System Connects",
+    "evidence": {
+      "label": "The cost of the gap, in published research",
+      "items": [
+        { "value": "84%", "body": "of digital transformation efforts fail to deliver their intended margin impact." },
+        { "value": "55%", "body": "of marketing budgets is judged wasted by the executives who sign them off." },
+        { "value": "25–40%", "body": "of owner-run operating cost sits in manual reporting and rework." }
+      ],
+      "note": "Composite of published transformation, marketing-effectiveness and operations research; direction, not a promise."
+    }
+  },
+  "tracks": {
+    "kicker": "03 // Core Services",
+    "title": "One Connected Operating Sequence. Zero Silos.",
+    "lead": "Three systems, delivered as one sequence. Every engagement starts by measuring the leak before a single deliverable is proposed.",
+    "entry": {
+      "step": "Step 00 // Entry Door",
+      "title": "4-Pillar Business Audit & Diagnosis",
+      "body": "Every engagement starts with Step 00. Before we propose anything, we diagnose exact leaks across growth, operations, data and brand — then price the fix against evidence.",
+      "deliverables": [
+        "45-Min Executive Audit",
+        "10 Async Pre-Checks",
+        "25 Live Operating Checks",
+        "2-Page Cash Leak Scorecard & Roadmap"
+      ],
+      "cta": "Start With Step 00"
+    },
+    "items": [
+      {
+        "id": "track-01",
+        "index": "01",
+        "code": "Track 01",
+        "tag": "Acquisition",
+        "title": "Acquisition & Demand Systems",
+        "lead": "The Butterfly · Nux",
+        "sub": "Turn ad spend into qualified, boardroom-ready conversations.",
+        "body": "Brand, demand and paid media engineered as one funnel — so the first conversation a buyer has with you is already the right one.",
+        "services": [
+          "Brand identity & commercial positioning",
+          "Conversion website / landing system",
+          "Content & video storytelling (40x–90x)",
+          "Paid media & full-funnel demand"
+        ],
+        "scope": "Scope Track"
+      },
+      {
+        "id": "track-02",
+        "index": "02",
+        "code": "Track 02",
+        "tag": "Operations",
+        "title": "Operations & Automation Systems",
+        "lead": "The Wolf · Wiz",
+        "sub": "Close the gap between a lead arriving and money collected.",
+        "body": "WhatsApp, CRM and quoting rebuilt around how the business actually runs — without adding headcount to absorb the chaos.",
+        "services": [
+          "WhatsApp & CRM lead automation",
+          "After-hours response playbooks",
+          "Quoting, approvals & SOP redesign",
+          "Sales-to-delivery handoff mapping"
+        ],
+        "scope": "Scope Track"
+      },
+      {
+        "id": "track-03",
+        "index": "03",
+        "code": "Track 03",
+        "tag": "Data",
+        "title": "Attribution & Executive BI",
+        "lead": "The Wolf · Wiz",
+        "sub": "See true cost per qualified lead and live margin.",
+        "body": "Server-side attribution and executive dashboards that survive an audit — one number the founders and the finance lead both trust.",
+        "services": [
+          "GA4 & Meta CAPI server-side tracking",
+          "True CPQL & ROAS modeling",
+          "Live margin & cash dashboards",
+          "Executive reporting cadence"
+        ],
+        "scope": "Scope Track"
+      }
+    ]
+  },
+  "pulse": {
+    "kicker": "04 // 30-Second Leak Pulse",
+    "title": "How Much Revenue Is Leaking Right Now?",
+    "sub": "Toggle the symptoms you recognise. The Operating Health Ring scores the pattern live, then carries your selection straight into Executive Intake.",
+    "hint": "Select every symptom that sounds like your week.",
+    "selectedLabel": "Symptoms selected",
+    "of": "of",
+    "ringLabel": "Operating Health",
+    "ringUnit": "%",
+    "statusLabel": "Status",
+    "status": {
+      "healthy": "HEALTHY",
+      "leaking": "LEAKING",
+      "critical": "CRITICAL"
+    },
+    "statusNote": {
+      "healthy": "No symptoms selected. Start with the audit to confirm it holds.",
+      "leaking": "Revenue is escaping between systems. Step 00 will price the fix.",
+      "critical": "Multiple systems are failing together. This is a margin emergency, not a marketing problem."
+    },
+    "groups": {
+      "track-01": "Track 01 · Acquisition",
+      "track-02": "Track 02 · Operations",
+      "track-03": "Track 03 · Data"
+    },
+    "symptoms": [
+      {
+        "id": "capi",
+        "track": "track-01",
+        "label": "No ad-to-booking CAPI attribution"
+      },
+      {
+        "id": "after-hours",
+        "track": "track-02",
+        "label": "After-hours WhatsApp drop-off"
+      },
+      {
+        "id": "cro",
+        "track": "track-01",
+        "label": "Landing pages with no conversion tracking"
+      },
+      {
+        "id": "quoting",
+        "track": "track-02",
+        "label": "Manual Excel quoting revisions"
+      },
+      {
+        "id": "margin",
+        "track": "track-03",
+        "label": "No live margin dashboard"
+      },
+      {
+        "id": "silos",
+        "track": "track-03",
+        "label": "CRM and sales data in separate silos"
+      }
+    ],
+    "defaultIds": ["capi", "after-hours"],
+    "reset": "Reset",
+    "cta": "Send This Leak Pulse to Executive Intake",
+    "note": "Attaches your selected symptoms to the brief. Nothing is sent until you submit."
+  },
+  "sectors": {
+    "kicker": "04 // Sectors We Diagnose",
+    "title": "Five Sectors. The Same Leak, Dressed Differently.",
+    "lead": "Same diagnosis, different leak. These are the revenue and operational failures we find most often in each sector — and the fixes that follow.",
+    "leaksLabel": "Typical leak",
+    "fixLabel": "What we install",
+    "cta": "View Sector Approach",
+    "items": [
+      {
+        "id": "clinics",
+        "index": "01",
+        "name": "Clinics & Medical Centers",
+        "desc": "Appointment-driven revenue where an empty slot is never recovered.",
+        "leak": "No-shows and unanswered DMs billed as marketing spend.",
+        "fix": "Booking automation, reminder sequences and front-desk SOPs.",
+        "size": "third"
+      },
+      {
+        "id": "d2c",
+        "index": "02",
+        "name": "D2C E-Commerce Brands",
+        "desc": "Paid social at scale with returns and margins that rarely reconcile.",
+        "leak": "Ad platforms claim sales the warehouse never shipped.",
+        "fix": "Server-side CAPI, true ROAS and returns-aware margin.",
+        "size": "third"
+      },
+      {
+        "id": "fit-out",
+        "index": "03",
+        "name": "Interior Fit-Out & Manufacturing",
+        "desc": "Long quotations, custom revisions and workshop capacity to protect.",
+        "leak": "Every design revision is rebuilt by hand and re-priced from scratch.",
+        "fix": "Quotation templates, approval flow and project-profitability BI.",
+        "size": "third"
+      },
+      {
+        "id": "construction",
+        "index": "04",
+        "name": "Construction & Architecture",
+        "desc": "Tender-led pipelines with long cycles and thin margins.",
+        "leak": "Tender and BOQ versions live in separate files nobody trusts.",
+        "fix": "One source of truth, tender tracking and milestone cash dashboards.",
+        "size": "half"
+      },
+      {
+        "id": "hospitality",
+        "index": "05",
+        "name": "Hospitality, Travel & Education",
+        "desc": "Seasonal demand, direct-booking pressure and multi-channel enquiries.",
+        "leak": "Direct bookings leak to booking platforms while enquiries wait overnight.",
+        "fix": "Direct-booking funnels, WhatsApp response playbooks and occupancy BI.",
+        "size": "half"
+      }
+    ]
+  },
+  "how": {
+    "kicker": "05 // Hybrid Entry Door",
+    "title": "Choosing How You Start Is the Only Variable.",
+    "lead": "Same founders, same evidence. Take the audit path when the leak is unnamed; take the direct path when you already know the deliverable.",
+    "paths": [
+      {
+        "preset": "audit",
+        "label": "Path A",
+        "tag": "Recommended",
+        "title": "Start With the 4-Pillar Business Audit",
+        "body": "For owners who feel the leak but cannot price it. Step 00 measures it first, then the scope is written against that evidence.",
+        "steps": [
+          "45-minute executive audit with a founder",
+          "10 async pre-checks + 25 live operating checks",
+          "2-page Cash Leak Scorecard and a scoped proposal"
+        ],
+        "cta": "Start Business Audit"
+      },
+      {
+        "preset": "direct",
+        "label": "Path B",
+        "tag": "Fast-Track",
+        "title": "Direct Specific Service",
+        "body": "For teams that already know the deliverable. Send the brief and get a fixed scope, fixed fee and start date.",
+        "steps": [
+          "Name the deliverables you need",
+          "Get a fixed scope, fixed fee and start date",
+          "Delivery begins on one unified invoice"
+        ],
+        "cta": "Submit Service Brief"
+      }
+    ]
+  },
+  "founders": {
+    "kicker": "06 // Dual-Founder Authority",
+    "title": "The Wolf & The Butterfly — Direct Founder Execution.",
+    "sub": "Zero junior handoffs. Strategy, systems and vetted specialist delivery unified under one partner and one invoice.",
+    "items": [
+      {
+        "name": "Wiz",
+        "badge": "W // WOLF",
+        "mark": "THE WOLF",
+        "role": "Systems, Ops & Data Engine",
+        "lead": "Track 02 & 03 Lead",
+        "body": "Enterprise workforce-management operational rigor applied to owner-run businesses: process engineering, WhatsApp and CRM automation, server-side attribution and executive BI architecture that survives an audit.",
+        "facts": ["Enterprise WFM rigor", "Process engineering", "WhatsApp & CRM automation", "Executive BI dashboards"]
+      },
+      {
+        "name": "Nux",
+        "badge": "N // BUTTERFLY",
+        "mark": "THE BUTTERFLY",
+        "role": "Growth, Brand & Demand Engine",
+        "lead": "Track 01 Lead",
+        "body": "54+ documented projects across 5 MENA markets — Egypt, KSA, UAE, Kuwait and Oman. 40x–90x video storytelling frameworks, commercial positioning and demand systems built for boardroom buyers rather than vanity impressions.",
+        "facts": ["54+ documented projects", "5 MENA markets", "40x–90x video storytelling", "B2B commercial positioning"]
+      }
+    ]
+  },
+  "intake": {
+    "kicker": "07 // Conversion Gate",
+    "title": "Ready to See Where Your Business Leaks Cash?",
+    "lead": "Two minutes now saves a quarter of spending in the dark. Every brief is read by a founder, not a queue.",
+    "formLabel": "Business brief",
+    "fields": {
+      "name": "Full Name",
+      "company": "Company / Brand Name",
+      "whatsapp": "WhatsApp Number",
+      "market": "Primary Market",
+      "start": "How Would You Like to Start?",
+      "services": "Select the deliverables you need",
+      "marketPlaceholder": "Select a market",
+      "marketOptions": [
+        { "value": "eg", "label": "Egypt" },
+        { "value": "gcc", "label": "Saudi Arabia / UAE / GCC" },
+        { "value": "jo", "label": "Jordan / Regional" }
+      ]
+    },
+    "startOptions": [
+      {
+        "value": "audit",
+        "label": "Full 4-Pillar Business Audit",
+        "tag": "Recommended",
+        "hint": "Diagnosis first: leaks named, then a scoped proposal."
+      },
+      {
+        "value": "direct",
+        "label": "Direct Specific Service Request",
+        "tag": "Fast-track",
+        "hint": "You know the deliverable. Tell us which."
+      }
+    ],
+    "servicesHint": "Select all that apply.",
+    "serviceOptions": [
+      { "id": "brand", "label": "Brand Identity / Corporate Profile" },
+      { "id": "website", "label": "Conversion Website / Landing Page" },
+      { "id": "content", "label": "Content & Video Storytelling / Social Media" },
+      { "id": "paid", "label": "Paid Media Management" },
+      { "id": "automation", "label": "WhatsApp / CRM Lead Automation" },
+      { "id": "process", "label": "Process Improvement, SOPs & Quoting Redesign" },
+      { "id": "analytics", "label": "GA4 / Meta CAPI & Executive BI Dashboard" },
+      { "id": "custom", "label": "Custom Operational System" }
+    ],
+    "pulseLabel": "Leak Pulse attached",
+    "pulseRemove": "Remove",
+    "submit": "Submit Brief",
+    "sending": "Submitting…",
+    "alt": "Prefer to talk first?",
+    "note": "Every proposal is custom-scoped post-audit — no generic packages or public price lists. Delivered under one unified WIZNUX invoice.",
+    "privacy": "Your brief stays with the founders. No lists, no resale.",
+    "step": "Step 01 of 01 · Executive intake",
+    "errors": {
+      "required": "Required.",
+      "short": "Too short — add a little more.",
+      "long": "Keep this under 1,000 characters.",
+      "phone": "Enter a reachable WhatsApp number.",
+      "services": "Select at least one deliverable.",
+      "rate": "Too many attempts. Try again in 15 minutes, or message us on WhatsApp.",
+      "server": "We could not save that. Try again, or message us on WhatsApp.",
+      "summary": "Check the highlighted fields."
+    },
+    "success": {
+      "title": "Brief received.",
+      "body": "A founder reviews it personally and replies on WhatsApp with the next step — usually within one business day.",
+      "again": "Send another brief"
+    },
+    "marketsLabel": "Where we operate",
+    "waTitle": "Prefer to talk first?",
+    "waBody": "Message the founders directly on WhatsApp — the same people who read every brief."
+  },
+  "diag": {
+    "kicker": "07 // Executive Intake",
+    "h1": "Start a Business Brief",
+    "intro": "Tell us where the business stands. If the leak is unclear, take the audit path — it exists for exactly that."
+  },
+  "foot": {
+    "blurb": "A service-first business solutions partner for growth, operations and data. One diagnosis, one invoice, one accountable team.",
+    "sections": "Sections",
+    "engage": "Engage",
+    "contact": "Contact",
+    "legal": "WIZNUX Business Solutions",
+    "legal2": "Sustain · Optimize · Grow Revenue",
+    "locale": "EN · عربي"
+  },
+  "cta": {
+    "rights": "© {year} WIZNUX Business Solutions. All rights reserved."
+  },
+  "notfound": {
+    "code": "404 // Off the plan",
+    "h1": "This page was never in the sequence.",
+    "body": "The link is gone or was never built. Start at the diagnosis, or take the audit path from the homepage.",
+    "back": "Back to the homepage"
   }
 }

@@ -1,0 +1,211 @@
+/* WIZNUX v5.0 Flagship Styles — Architectural Monochrome & 60fps Motion */
+:root {
+  --wz-obsidian: #09090B;
+  --wz-surface-dark: #141418;
+  --wz-surface-elevated: #18181D;
+  --wz-paper: #FFFFFF;
+  --wz-paper-alt: #FAFAFA;
+  --wz-hairline-dark: #27272A;
+  --wz-hairline-bright: #3F3F46;
+  --wz-hairline-light: #E4E4E7;
+}
+
+html,
+body {
+  background-color: #09090B;
+  color: #FFFFFF;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+/* Strict RTL Arabic Typography Lock — Zero Disconnected Cursive Letters */
+[dir="rtl"],
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] {
+  --font-mono: var(--font-cairo), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-cairo), sans-serif;
+}
+
+[dir="rtl"] .wz-ltr-mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Faint 48px Architectural Grid on Obsidian Bands */
+.wz-obsidian-grid {
+  background-color: #09090B;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Pointer-Tracking Spotlight Sheen */
+.wz-sheen-dark {
+  position: relative;
+  isolation: isolate;
+  transition: border-color 260ms ease, transform 260ms ease, background-color 260ms ease;
+}
+
+.wz-sheen-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.085),
+    transparent 70%
+  );
+}
+
+.wz-sheen-dark:hover::before {
+  opacity: 1;
+}
+
+.wz-sheen-light {
+  position: relative;
+  isolation: isolate;
+  transition: border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease;
+}
+
+.wz-sheen-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(9, 9, 11, 0.055),
+    transparent 70%
+  );
+}
+
+.wz-sheen-light:hover::before {
+  opacity: 1;
+}
+
+/* Animated 3-Track SVG Signal Conduit Pulses */
+@keyframes wzSignalPulse {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.wz-signal-pulse {
+  stroke-dasharray: 42 200;
+  animation: wzSignalPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.wz-signal-pulse-delay-1 {
+  animation-delay: 0.45s;
+}
+
+.wz-signal-pulse-delay-2 {
+  animation-delay: 0.9s;
+}
+
+/* Subtle Hero Logo Shadow Float */
+@keyframes wzGentleFloat {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(-14px, -16px, 0) rotate(-1.4deg) scale(1.015);
+  }
+  50% {
+    transform: translate3d(10px, -24px, 0) rotate(1.1deg) scale(1.02);
+  }
+  75% {
+    transform: translate3d(16px, -8px, 0) rotate(0.6deg) scale(1.01);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes wzGentleFloatMobile {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(-8px, -10px, 0) rotate(-1.2deg) scale(1.015);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(1deg) scale(1.02);
+  }
+  75% {
+    transform: translate3d(8px, -5px, 0) rotate(0.5deg) scale(1.01);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+}
+
+.wz-hero-watermark {
+  animation: wzGentleFloat 11s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.08));
+}
+
+.wz-hero-watermark-mobile {
+  animation: wzGentleFloatMobile 10s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.07));
+}
+
+/* Market Marquee */
+@keyframes wzMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.wz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wzMarquee 26s linear infinite;
+}
+
+[dir="rtl"] .wz-marquee-track {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wz-signal-pulse,
+  .wz-hero-watermark,
+  .wz-hero-watermark-mobile,
+  .wz-marquee-track {
+    animation: none !important;
+  }
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}

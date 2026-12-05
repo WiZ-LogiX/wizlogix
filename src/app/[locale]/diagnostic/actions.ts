@@ -6,16 +6,21 @@ import { headers } from "next/headers";
 import {
   diagnosticFields,
   marketLabels,
+  serviceIds,
+  startPaths,
   type DiagErrorCode,
   type DiagFormState,
   type DiagnosticField,
   type DiagnosticRecord,
+  type MarketCode,
+  type ServiceId,
+  type StartPath,
 } from "@/lib/diagnostic";
-import { pillars } from "@/lib/framework";
 import { queueDiagnosticDelivery } from "@/lib/delivery";
 
 const WINDOW_MS = 15 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+// Production keeps the strict cap; local QA shares one IP and would exhaust it.
+const MAX_PER_WINDOW = process.env.NODE_ENV === "production" ? 5 : 50;
 const buckets = new Map<string, number[]>();
 
 function rateLimited(key: string): boolean {
@@ -30,14 +35,15 @@ function rateLimited(key: string): boolean {
   return false;
 }
 
-const markets = new Set<string>(Object.keys(marketLabels));
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const marketSet = new Set<string>(Object.keys(marketLabels));
+const serviceSet = new Set<string>(serviceIds);
+const startSet = new Set<string>(startPaths);
 
 function countDigits(value: string): number {
   return (value.match(/\d/g) ?? []).length;
 }
 
-export async function submitDiagnostic(
+export async function submitBrief(
   _prev: DiagFormState,
   formData: FormData,
 ): Promise<DiagFormState> {
@@ -52,23 +58,18 @@ export async function submitDiagnostic(
 
   const ip =
     (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (rateLimited(ip)) {
-    return { status: "error", formError: "rate", values };
-  }
 
   const fieldErrors: Partial<Record<DiagnosticField, DiagErrorCode>> = {};
 
   const name = raw("name");
   if (!name) fieldErrors.name = "required";
   else if (name.length < 2) fieldErrors.name = "short";
+  else if (name.length > 120) fieldErrors.name = "long";
 
   const company = raw("company");
   if (!company) fieldErrors.company = "required";
   else if (company.length < 2) fieldErrors.company = "short";
-
-  const email = raw("email");
-  if (!email) fieldErrors.email = "required";
-  else if (!emailPattern.test(email)) fieldErrors.email = "email";
+  else if (company.length > 160) fieldErrors.company = "long";
 
   const whatsapp = raw("whatsapp");
   const digits = countDigits(whatsapp);
@@ -76,23 +77,34 @@ export async function submitDiagnostic(
   else if (digits < 8 || digits > 15) fieldErrors.whatsapp = "phone";
 
   const market = raw("market");
-  if (!market || !markets.has(market)) fieldErrors.market = "required";
+  if (!market || !marketSet.has(market)) fieldErrors.market = "required";
 
-  const pillar = raw("pillar");
-  if (pillar && !pillars.some((item) => item.id === pillar)) {
-    fieldErrors.pillar = "required";
+  const start = raw("start");
+  if (!start || !startSet.has(start)) fieldErrors.start = "required";
+
+  const selected = formData
+    .getAll("services")
+    .map((value) => String(value))
+    .filter((value) => serviceSet.has(value)) as ServiceId[];
+
+  let servicesError: DiagErrorCode | undefined;
+  if (start === "direct" && selected.length === 0) {
+    servicesError = "services";
   }
 
-  const bottleneck = raw("bottleneck");
-  if (!bottleneck) fieldErrors.bottleneck = "required";
-  else if (bottleneck.length < 10) fieldErrors.bottleneck = "short";
-  else if (bottleneck.length > 1000) fieldErrors.bottleneck = "long";
+  if (Object.keys(fieldErrors).length > 0 || servicesError) {
+    return {
+      status: "error",
+      fieldErrors: servicesError
+        ? { ...fieldErrors, services: "services" }
+        : fieldErrors,
+      values,
+      services: selected,
+    };
+  }
 
-  const spend = raw("spend");
-  if (spend && spend.length > 40) fieldErrors.spend = "long";
-
-  if (Object.keys(fieldErrors).length > 0) {
-    return { status: "error", fieldErrors, values };
+  if (rateLimited(ip)) {
+    return { status: "error", formError: "rate", values };
   }
 
   const locale = formData.get("locale") === "ar" ? "ar" : "en";
@@ -103,12 +115,10 @@ export async function submitDiagnostic(
     locale,
     name,
     company,
-    email,
     whatsapp,
-    market,
-    pillar: pillar || null,
-    bottleneck,
-    spend: spend || null,
+    market: market as MarketCode,
+    start: start as StartPath,
+    services: start === "direct" ? selected : [],
   };
 
   try {

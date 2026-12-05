@@ -1,4 +1,6 @@
-import { type Local } from "./platforms";
+import { type Locale } from "@/i18n/config";
+
+type Local = Record<Locale, string>;
 
 export type Pillar = {
   id: string;

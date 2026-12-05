@@ -1,45 +1,50 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Space_Grotesk } from "next/font/google";
+import { Cairo, IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "../globals.css";
+import "@/styles/flagship.css";
 
 import { dirFor, isLocale, locales } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
-import { Nav } from "@/components/sections/Nav";
-import { SiteFooter } from "@/components/sections/SiteFooter";
-import { MobileCtaBar } from "@/components/sections/MobileCtaBar";
-import { SheenLayer } from "@/components/islands/SheenLayer";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-space-grotesk",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
+const body = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-cairo",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-ibm-plex-mono",
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
-const arabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-ibm-plex-sans-arabic",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-});
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#09090B",
-  colorScheme: "dark",
+  themeColor: "#09090b",
+  colorScheme: "light dark",
 };
 
 export function generateStaticParams() {
@@ -70,28 +75,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${display.variable} ${mono.variable} ${arabic.variable}`}
+      className={`${display.variable} ${body.variable} ${cairo.variable} ${mono.variable}`}
     >
-      <body>
-        <noscript>
-          <style>{`.wz-reveal-item{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
+      <body className="font-sans" suppressHydrationWarning>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[200] focus:rounded-card focus:bg-ink focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-obsidian"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[200] focus:rounded-card focus:bg-obsidian focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-white"
         >
           {t.a11y.skip}
         </a>
 
-        <Nav locale={locale} t={t} />
-
-        <main id="main" className="pb-24 lg:pb-0">
-          {children}
-        </main>
-
-        <SiteFooter locale={locale} t={t} />
-        <MobileCtaBar t={t} />
-        <SheenLayer />
+        {children}
 
         <script
           type="application/ld+json"

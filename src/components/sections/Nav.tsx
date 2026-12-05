@@ -3,13 +3,12 @@ import type { Locale } from "@/i18n/config";
 import { otherLocale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { waHref } from "@/lib/site";
-import { platforms } from "@/lib/platforms";
+import { SectionAnchor } from "@/components/islands/SectionAnchor";
 import { WolfEmblem } from "@/components/wz/WolfEmblem";
 import { LocaleSwitch } from "@/components/islands/LocaleSwitch";
 import { MobileNav } from "@/components/islands/MobileNav";
+import { ScrollProgress } from "@/components/islands/ScrollProgress";
 import { CommandPalette, type PaletteItem } from "@/components/islands/CommandPalette";
-import { NavScroll } from "@/components/islands/NavScroll";
-import { PaletteTrigger } from "@/components/islands/PaletteTrigger";
 
 type Props = { locale: Locale; t: Messages };
 
@@ -18,18 +17,19 @@ export function Nav({ locale, t }: Props) {
   const base = `/${locale}`;
 
   const navLinks = [
-    { href: "#platforms", label: t.nav.platforms },
-    { href: "#framework", label: t.nav.framework },
-    { href: "#engagement", label: t.nav.engagement },
-    { href: "#faq", label: t.nav.faq },
+    { href: "#problem", label: t.nav.problem },
+    { href: "#tracks", label: t.nav.tracks },
+    { href: "#pulse", label: t.nav.pulse },
+    { href: "#how", label: t.nav.how },
+    { href: "#founders", label: t.nav.founders },
   ];
 
   const items: PaletteItem[] = [
     {
-      id: "diagnostic",
+      id: "audit",
       label: t.nav.cta,
       group: t.palette.groups.action,
-      href: `${base}/diagnostic`,
+      href: `${base}#intake`,
     },
     { id: "whatsapp", label: t.nav.wa, group: t.palette.groups.action, href: wa },
     ...navLinks.map((link) => ({
@@ -38,18 +38,9 @@ export function Nav({ locale, t }: Props) {
       group: t.palette.groups.section,
       href: `${base}${link.href}`,
     })),
-    ...platforms.map((platform) => ({
-      id: platform.id,
-      label: `${platform.index} // ${platform.name} — ${platform.desc[locale]}`,
-      group: t.palette.groups.platform,
-      href: `${base}#${platform.id}`,
-    })),
     {
       id: "language",
-      label:
-        locale === "ar"
-          ? "Switch to English"
-          : "التبديل إلى العربية",
+      label: locale === "ar" ? "Switch to English" : "التبديل إلى العربية",
       group: t.palette.groups.language,
       href: `/${otherLocale(locale)}`,
     },
@@ -58,55 +49,58 @@ export function Nav({ locale, t }: Props) {
   return (
     <header
       data-nav
-      data-scrolled="false"
-      className="sticky top-0 z-50 border-b border-hairline bg-obsidian transition-transform duration-300 ease-out focus-within:translate-y-0 data-[hidden=true]:-translate-y-full"
+      className="sticky top-0 z-50 h-16 border-b border-white/10 bg-obsidian/95 backdrop-blur-md supports-[backdrop-filter]:bg-obsidian/85"
     >
-      <NavScroll />
-      <div className="wz-container flex h-nav items-center justify-between gap-4">
+      <div className="wz-container flex h-full items-center justify-between gap-3">
         <Link
           href={base}
-          aria-label="WIZNUX"
-          className="flex shrink-0 items-center gap-3"
+          aria-label={t.meta.name}
+          className="group flex shrink-0 items-center gap-2.5"
         >
-          <WolfEmblem className="h-7 w-auto sm:h-8" />
-          <span className="font-display text-[15px] font-semibold tracking-[0.22em] -me-[0.22em] sm:text-base">
+          <WolfEmblem
+            tone="onDark"
+            className="h-7 w-auto object-contain transition-opacity duration-200 group-hover:opacity-80 md:h-8"
+          />
+          <span className="font-display text-[14px] font-semibold tracking-[0.2em] -me-[0.2em] text-white sm:text-[15px]">
             WIZNUX
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={t.nav.menu}>
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label={t.nav.menu}>
           {navLinks.map((link) => (
-            <a
+            <SectionAnchor
               key={link.href}
-              href={`${base}${link.href}`}
-              className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-3 transition-colors duration-150 hover:text-ink"
+              locale={locale}
+              href={link.href as `#${string}`}
+              className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 transition-colors duration-150 hover:text-white rtl:text-[12.5px] rtl:tracking-[0.01em]"
             >
               {link.label}
-            </a>
+            </SectionAnchor>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <PaletteTrigger label={t.a11y.palette} text={t.nav.palette} />
-
           <div className="hidden sm:block">
             <LocaleSwitch
               locale={locale}
+              tone="dark"
               labels={{ en: t.lang.en, ar: t.lang.ar, label: t.a11y.lang }}
             />
           </div>
 
-          <Link
-            href={`${base}/diagnostic`}
-            className="wz-btn wz-btn--primary px-3 text-[10px] tracking-[0.08em] sm:px-5 sm:text-xs sm:tracking-[0.1em]"
+          <SectionAnchor
+            locale={locale}
+            href="#intake"
+            data-intake-preset="audit"
+            className="wz-btn wz-btn--inverse px-3 text-[10px] tracking-[0.08em] sm:px-4"
           >
             {t.nav.ctaShort}
-          </Link>
+          </SectionAnchor>
 
           <MobileNav
             locale={locale}
             links={navLinks}
-            cta={{ href: "/diagnostic", label: t.nav.cta }}
+            cta={{ href: "#intake", label: t.nav.cta }}
             wa={{ href: wa, label: t.nav.wa }}
             labels={{
               menu: t.a11y.menu,
@@ -119,6 +113,8 @@ export function Nav({ locale, t }: Props) {
           />
         </div>
       </div>
+
+      <ScrollProgress />
 
       <CommandPalette
         items={items}

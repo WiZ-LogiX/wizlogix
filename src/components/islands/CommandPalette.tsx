@@ -101,17 +101,20 @@ export function CommandPalette({ items, labels }: Props) {
       onClick={close}
       role="presentation"
     >
-      <div
-        role="dialog"
+      <dialog
+        open
         aria-modal="true"
         aria-label={labels.label}
-        className="wz-card w-full max-w-xl overflow-hidden"
+        className="wz-card static m-0 w-full max-w-xl overflow-hidden"
         onClick={(event) => event.stopPropagation()}
       >
+        <p className="wz-label border-b border-hairline px-4 py-2.5">{labels.label}</p>
+
         <div className="flex items-center gap-3 border-b border-hairline px-4">
           <SearchGlyph className="h-4 w-4 shrink-0 text-ink-3" />
           <input
             ref={inputRef}
+            id="wz-palette-input"
             role="combobox"
             aria-expanded="true"
             aria-controls="wz-palette-list"
@@ -137,9 +140,7 @@ export function CommandPalette({ items, labels }: Props) {
           aria-label={labels.label}
           className="max-h-[52vh] overflow-y-auto py-2"
         >
-          {filtered.length === 0 ? (
-            <li className="px-4 py-6 text-center text-[13px] text-ink-3">{labels.empty}</li>
-          ) : (
+          {filtered.length ? (
             filtered.map((item, index) => {
               const selected = index === activeIndex;
               return (
@@ -163,13 +164,15 @@ export function CommandPalette({ items, labels }: Props) {
                 </li>
               );
             })
+          ) : (
+            <li className="px-4 py-6 text-[13px] text-ink-2">{labels.empty}</li>
           )}
         </ul>
 
         <p className="border-t border-hairline px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">
           {labels.hint}
         </p>
-      </div>
+      </dialog>
     </div>
   );
 }

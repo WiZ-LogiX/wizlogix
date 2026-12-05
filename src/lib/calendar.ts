@@ -1,7 +1,6 @@
-import { pillars } from "./framework";
 import { site } from "./site";
 import type { DiagnosticRecord } from "./diagnostic";
-import { marketLabels, type MarketCode } from "./diagnostic";
+import { marketLabels, serviceLabels, type MarketCode } from "./diagnostic";
 
 export type DiagnosticSlot = {
   start: Date;
@@ -121,9 +120,18 @@ export function marketName(code: string): string {
   return marketLabels[code as MarketCode] ?? "Not stated";
 }
 
-export function pillarName(id: string | null): string {
-  if (!id) return "Not sure yet";
-  return pillars.find((pillar) => pillar.id === id)?.name.en ?? id;
+export function startName(record: DiagnosticRecord): string {
+  return record.start === "direct" ? "Direct service brief" : "4-Pillar Business Audit";
+}
+
+function serviceList(record: DiagnosticRecord): string {
+  const services = record.services ?? [];
+  if (services.length === 0) return "None selected — diagnose first";
+  return services.map((id) => serviceLabels[id] ?? id).join(" · ");
+}
+
+export function briefTitle(record: DiagnosticRecord): string {
+  return `${startName(record)} — ${record.company}`;
 }
 
 function organizer(): string {
@@ -150,37 +158,31 @@ export function slotLines(slot: DiagnosticSlot): string {
 
 export function icsFor(record: DiagnosticRecord, slot: DiagnosticSlot): string {
   const description = [
-    `Operational diagnostic — ${record.company}`,
-    `Contact: ${record.name} <${record.email}>`,
+    briefTitle(record),
+    `Contact: ${record.name}`,
     `WhatsApp: ${record.whatsapp}`,
     `Market: ${marketName(record.market)}`,
-    `Pillar: ${pillarName(record.pillar)}`,
-    record.spend ? `Monthly ad spend: ${record.spend}` : null,
-    "",
-    "Bottleneck:",
-    record.bottleneck,
+    `Entry door: ${startName(record)}`,
+    `Requested deliverables: ${serviceList(record)}`,
     "",
     `Lead reference: ${record.id}`,
-  ]
-    .filter((line): line is string => line !== null)
-    .join("\n");
+  ].join("\n");
 
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//WIZNUX//Operational Diagnostic//EN",
+    "PRODID:-//WIZNUX//Business Solutions//EN",
     "CALSCALE:GREGORIAN",
-    "METHOD:REQUEST",
+    "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:diagnostic-${record.id}@wiznux.xyz`,
+    `UID:brief-${record.id}@wiznux.xyz`,
     `DTSTAMP:${utcStamp(new Date())}`,
     `DTSTART:${utcStamp(slot.start)}`,
     `DTEND:${utcStamp(slot.end)}`,
-    `SUMMARY:${escapeText(`Operational diagnostic — ${record.company}`)}`,
+    `SUMMARY:${escapeText(briefTitle(record))}`,
     `DESCRIPTION:${escapeText(description)}`,
     `LOCATION:${escapeText("Google Meet / call")}`,
     `ORGANIZER;CN=WIZNUX:mailto:${organizer()}`,
-    `ATTENDEE;CN=${escapeText(record.name)};RSVP=TRUE:mailto:${record.email}`,
     "STATUS:CONFIRMED",
     "SEQUENCE:0",
     "TRANSP:OPAQUE",
@@ -197,14 +199,14 @@ export function googleCalendarUrl(
 ): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: `Operational diagnostic — ${record.company}`,
+    text: briefTitle(record),
     dates: `${utcStamp(slot.start)}/${utcStamp(slot.end)}`,
     details: [
-      `Contact: ${record.name} <${record.email}>`,
+      `Contact: ${record.name}`,
       `WhatsApp: ${record.whatsapp}`,
       `Market: ${marketName(record.market)}`,
-      `Pillar: ${pillarName(record.pillar)}`,
-      `Bottleneck: ${record.bottleneck}`,
+      `Entry door: ${startName(record)}`,
+      `Requested deliverables: ${serviceList(record)}`,
       `Lead reference: ${record.id}`,
     ].join("\n"),
     ctz: slot.timeZone,

@@ -9,9 +9,24 @@ export function buildMetadata(locale: Locale, t: Messages) {
     description: t.meta.description,
     applicationName: site.name,
     icons: {
-      icon: [{ url: "/brand/White%20Version%20symbol.png", type: "image/png", sizes: "937x490" }],
+      icon: [
+        {
+          url: "/brand/icon-dark-32.png?v=6",
+          sizes: "32x32",
+          type: "image/png",
+          media: "(prefers-color-scheme: light)",
+        },
+        {
+          url: "/brand/icon-light-32.png?v=6",
+          sizes: "32x32",
+          type: "image/png",
+          media: "(prefers-color-scheme: dark)",
+        },
+        { url: "/brand/favicon.ico?v=6", type: "image/x-icon", sizes: "any" },
+      ],
+      shortcut: "/brand/favicon.ico?v=6",
       apple: [
-        { url: "/brand/White%20Version%20symbol.png", type: "image/png", sizes: "937x490" },
+        { url: "/brand/icon-light-192.png?v=6", sizes: "192x192", type: "image/png" },
       ],
     },
     alternates: {
@@ -42,6 +57,7 @@ export function buildMetadata(locale: Locale, t: Messages) {
       card: "summary_large_image" as const,
       title: t.meta.title,
       description: t.meta.description,
+      images: [`/${locale}/opengraph-image`],
     },
     robots: { index: true, follow: true },
   };
@@ -51,26 +67,45 @@ export function organizationJsonLd(locale: Locale, t: Messages) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: t.meta.title.split(" — ")[0] ?? site.name,
+    name: site.name,
     legalName: site.legalName,
     url: `${site.url}/${locale}`,
     email: site.email,
     description: t.meta.description,
-    areaServed: ["EG", "SA", "AE", "KW", "OM"],
+    areaServed: ["EG", "SA", "AE", "KW", "OM", "JO"],
     knowsLanguage: ["en", "ar"],
-    slogan: t.hero.sub,
+    slogan: t.meta.slogan,
+    knowsAbout: t.tracks.items.map((track) => track.title),
   };
 }
 
-export function faqJsonLd(t: Messages, locale: Locale) {
+export function servicesJsonLd(locale: Locale, t: Messages) {
+  const offers = [t.tracks.entry, ...t.tracks.items].map((item) => ({
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name: item.title,
+      description: "body" in item ? item.body : "",
+    },
+  }));
+
   return {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@type": "Service",
+    name: t.tracks.title,
+    serviceType: t.meta.name,
     inLanguage: locale,
-    mainEntity: t.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
+    provider: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      email: site.email,
+    },
+    areaServed: ["EG", "SA", "AE", "KW", "OM", "JO"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: t.meta.slogan,
+      itemListElement: offers,
+    },
   };
 }

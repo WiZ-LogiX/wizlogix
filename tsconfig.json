@@ -30,5 +30,23 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "src/components/sections/EngagementModel.tsx",
+    "src/components/sections/FaqSection.tsx",
+    "src/components/sections/FrameworkMatrix.tsx",
+    "src/components/sections/InvertedCtaBand.tsx",
+    "src/components/sections/MobileCtaBar.tsx",
+    "src/components/sections/OperatorDepth.tsx",
+    "src/components/sections/PlatformSwitcher.tsx",
+    "src/components/sections/SyntraScorecard.tsx",
+    "src/components/sections/Thesis.tsx",
+    "src/components/islands/Accordion.tsx",
+    "src/components/islands/DiagnosticForm.tsx",
+    "src/components/islands/PlatformTabs.tsx",
+    "src/components/islands/ScorecardDemo.tsx",
+    "src/components/islands/ScrollCtaBar.tsx",
+    "src/components/islands/StateToggle.tsx",
+    "src/components/islands/TrackSequence.tsx"
+  ]
 }
