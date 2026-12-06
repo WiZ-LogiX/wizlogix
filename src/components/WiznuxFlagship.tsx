@@ -426,8 +426,8 @@ const COPY = {
       sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدوياً على Excel. تقارير تصل بعد أن يكون المال قد خرج. تقيس WIZNUX التسرب أولاً، ثم تعالج هذه المواضع فقط.",
       ctaPrimary: "احصل على تشخيص التسرب",
       ctaSecondary: "افحص تسرباتك في 30 ثانية",
-      icp: "للشركات التي كبرت على WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة.",
-      icpGeo: "في مصر والخليج والأردن.",
+      icp: "للشركات التي كبرت على WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة. مصر والخليج والأردن.",
+      icpGeo: "",
       services: [
         "التشخيص الرباعي للأعمال",
         "استراتيجية العرض وتطوير الأعمال",
@@ -1228,7 +1228,9 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   <p className="text-xs sm:text-sm text-zinc-100 font-medium leading-relaxed">
                     {renderFormattedText(t.hero.icp)}
                   </p>
-                  <p className="text-xs text-zinc-400 mt-1 tracking-wide">{t.hero.icpGeo}</p>
+                  {t.hero.icpGeo ? (
+                    <p className="text-xs text-zinc-400 mt-1 tracking-wide">{t.hero.icpGeo}</p>
+                  ) : null}
                 </div>
               </div>
 
