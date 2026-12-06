@@ -1922,15 +1922,6 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                       <span>{t.intake.callBtn}</span>
                     </a>
                   </div>
-                  <p className="wz-ltr-mono text-xs text-zinc-600 text-center" dir="ltr">
-                    <a href="mailto:hello@wiznux.xyz" className="hover:text-[#09090B] transition-colors">
-                      hello@wiznux.xyz
-                    </a>
-                    <span>{" · "}</span>
-                    <a href="tel:+201119854494" dir="ltr" className="hover:text-[#09090B] transition-colors">
-                      +20 111 985 4494
-                    </a>
-                  </p>
                 </div>
               </div>
 
