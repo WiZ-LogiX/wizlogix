@@ -75,7 +75,7 @@ const COPY = {
     ],
     bookAudit: "Get the leak audit",
     hero: {
-      eyebrow: "01 // GROWTH, OPERATIONS AND DATA FOR OWNER-RUN BUSINESSES",
+      eyebrow: "GROWTH, OPERATIONS AND DATA FOR OWNER-RUN BUSINESSES",
       h1Line1: "Agencies sell clicks. Developers sell code.",
       h1Line2: "Neither owns your margin.",
       sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX measures the leaks first, then fixes only those.",
@@ -92,7 +92,7 @@ const COPY = {
       readDiag: "Read the diagnosis",
     },
     problem: {
-      eyebrow: "02 // THE PROBLEM WE SOLVE",
+      eyebrow: "THE PROBLEM WE SOLVE",
       title: "Three things fail quietly.",
       sub: "They fail inside most owner-run businesses, and each one is billed monthly by a different supplier who never sees the other two.",
       cards: [
@@ -121,7 +121,7 @@ const COPY = {
       cta: "See how the three connect",
     },
     tracks: {
-      eyebrow: "03 // CORE SERVICES",
+      eyebrow: "CORE SERVICES",
       title: "One sequence. Start with the diagnosis.",
       sub: "Every engagement begins by measuring where you leak. Then we build only the tracks you need, under one WIZNUX invoice.",
       step00: {
@@ -188,7 +188,7 @@ const COPY = {
       ],
     },
     pulse: {
-      eyebrow: "04 // 30-SECOND LEAK CHECK",
+      eyebrow: "30-SECOND LEAK CHECK",
       title: "Where Is Revenue Leaking Right Now?",
       sub: "Toggle every symptom you recognize from your week. Your selection attaches straight to your brief with nothing stored on this site.",
       selectHint: "Select every symptom that sounds like your week.",
@@ -239,7 +239,7 @@ const COPY = {
       ],
     },
     sectors: {
-      eyebrow: "04B // SECTORS WE DIAGNOSE",
+      eyebrow: "SECTORS WE DIAGNOSE",
       title: "Where These Leaks Show Up Across MENA.",
       sub: "Same 4-pillar diagnosis, different operational leak. Here is what we uncover and fix most often.",
       leakLbl: "LEAKS WE FIND",
@@ -279,7 +279,7 @@ const COPY = {
       ],
     },
     how: {
-      eyebrow: "05 // TWO WAYS IN",
+      eyebrow: "TWO WAYS IN",
       title: "Start with the diagnosis, or go straight to what you need.",
       sub: "Two ways in. Both end in a custom scope delivered under one WIZNUX invoice.",
       pathA: {
@@ -308,11 +308,11 @@ const COPY = {
       },
     },
     founders: {
-      eyebrow: "06 // DIRECT FOUNDER EXECUTION",
+      eyebrow: "DIRECT FOUNDER EXECUTION",
       title: "Two founders. No juniors, no handoffs.",
       sub: "You work directly with both founders across growth, operations, and data. Every brief is read by the people who do the work, under one unified invoice.",
       wiz: {
-        badge: "W // SYSTEMS & DATA",
+        badge: "Systems & Data",
         archetype: "FOUNDER",
         name: "Wiz",
         role: "Systems, operations and data",
@@ -326,7 +326,7 @@ const COPY = {
         ],
       },
       nux: {
-        badge: "N // GROWTH & BRAND",
+        badge: "Growth & Brand",
         archetype: "FOUNDER",
         name: "Nux",
         role: "Growth, brand and demand",
@@ -341,7 +341,7 @@ const COPY = {
       },
     },
     intake: {
-      eyebrow: "07 // START YOUR BRIEF",
+      eyebrow: "START YOUR BRIEF",
       title: "Ready to see where your business is losing cash?",
       sub: "Two minutes now can save a lot of spending in the dark. Every brief goes straight to the founders who will do the work.",
       talkTitle: "Prefer to reach out directly?",
@@ -402,7 +402,7 @@ const COPY = {
     ],
     bookAudit: "احصل على تشخيص التسرب",
     hero: {
-      eyebrow: "01 // النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
+      eyebrow: "النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
       h1Line1: "وكالات التسويق تبيع النقرات. المبرمجون يبيعون الكود.",
       h1Line2: "ولا أحد يحمي هامش ربحك.",
       sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدوياً على Excel. تقارير تصل بعد أن يكون المال قد خرج. تقيس WIZNUX التسرب أولاً، ثم تعالج هذه المواضع فقط.",
@@ -419,7 +419,7 @@ const COPY = {
       readDiag: "اقرأ التشخيص",
     },
     problem: {
-      eyebrow: "02 // المشكلة التي نحلها",
+      eyebrow: "المشكلة التي نحلها",
       title: "ثلاثة أنظمة تتعطل بصمت.",
       sub: "تتعطل داخل أغلب الشركات التي يديرها أصحابها، ولكل منها مورد مختلف يحاسبك شهرياً ولا يرى ما يفعله الآخران.",
       cards: [
@@ -448,7 +448,7 @@ const COPY = {
       cta: "شاهد كيف تترابط الثلاثة",
     },
     tracks: {
-      eyebrow: "03 // الخدمات الأساسية",
+      eyebrow: "الخدمات الأساسية",
       title: "تسلسل واحد. نبدأ بالتشخيص.",
       sub: "كل تعاون يبدأ بقياس مواضع التسرب. بعدها نبني المسارات التي تحتاجها فقط، تحت فاتورة WIZNUX واحدة.",
       step00: {
@@ -515,7 +515,7 @@ const COPY = {
       ],
     },
     pulse: {
-      eyebrow: "04 // فحص التسرب في 30 ثانية",
+      eyebrow: "فحص التسرب في 30 ثانية",
       title: "أين يتسرب الإيراد الآن؟",
       sub: "اختر كل عرض تلمسه في أسبوعك. يُرفق اختيارك بملخصك مباشرة، ولا يُحفظ شيء على هذا الموقع.",
       selectHint: "اختر كل عرض يشبه أسبوع عملك.",
@@ -566,7 +566,7 @@ const COPY = {
       ],
     },
     sectors: {
-      eyebrow: "04 ب // القطاعات التي نشخصها",
+      eyebrow: "القطاعات التي نشخصها",
       title: "أين تظهر هذه التسريبات في أسواق المنطقة.",
       sub: "التشخيص الرباعي واحد، والتسريب يختلف باختلاف القطاع. إليك أكثر ما نكشفه ونعالجه.",
       leakLbl: "التسربات التي نجدها",
@@ -606,7 +606,7 @@ const COPY = {
       ],
     },
     how: {
-      eyebrow: "05 // بابان للدخول",
+      eyebrow: "بابان للدخول",
       title: "ابدأ بالتشخيص، أو انتقل مباشرة إلى ما تحتاجه.",
       sub: "بابان للدخول. كلاهما ينتهي بنطاق عمل مخصص تحت فاتورة WIZNUX واحدة.",
       pathA: {
@@ -635,11 +635,11 @@ const COPY = {
       },
     },
     founders: {
-      eyebrow: "06 // تنفيذ مباشر من المؤسسين",
+      eyebrow: "تنفيذ مباشر من المؤسسين",
       title: "مؤسسان. بلا مبتدئين وبلا حلقات وسيطة.",
       sub: "تعمل معنا مباشرة عبر النمو والتشغيل والبيانات. كل ملخص يقرؤه من سينفذ العمل بنفسه، وتحت فاتورة واحدة.",
       wiz: {
-        badge: "W // الأنظمة والبيانات",
+        badge: "الأنظمة والبيانات",
         archetype: "مؤسس شريك",
         name: "Wiz",
         role: "الأنظمة والعمليات والبيانات",
@@ -653,7 +653,7 @@ const COPY = {
         ],
       },
       nux: {
-        badge: "N // النمو والهوية",
+        badge: "النمو والهوية",
         archetype: "مؤسس شريك",
         name: "Nux",
         role: "النمو والهوية وبناء الطلب",
@@ -668,7 +668,7 @@ const COPY = {
       },
     },
     intake: {
-      eyebrow: "07 // ابدأ ملخصك",
+      eyebrow: "ابدأ ملخصك",
       title: "جاهز لترى أين تفقد شركتك سيولتها؟",
       sub: "دقيقتان الآن قد توفران الكثير من الإنفاق في الظلام. كل ملخص يصل مباشرة إلى المؤسسين اللذين سينفذان العمل.",
       talkTitle: "تفضل التواصل مباشرة؟",
@@ -777,6 +777,11 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const t = COPY[locale];
   const DirArrow = isAr ? ArrowLeft : ArrowRight;
 
+  // The route owns the locale: back/forward and direct links re-sync the copy
+  useEffect(() => {
+    setLocale(initialLocale);
+  }, [initialLocale]);
+
   // Sync HTML dir/lang + localStorage
   useEffect(() => {
     document.documentElement.dir = isAr ? "rtl" : "ltr";
@@ -848,13 +853,16 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
   const switchLocale = (next: Locale) => {
     if (next === locale) return;
+    setMobileMenuOpen(false);
+    setCmdOpen(false);
     setLocale(next);
     try {
       window.localStorage.setItem("wiznux_locale", next);
     } catch {
       // ignore
     }
-    router.push(`/${next}`);
+    const hash = typeof window === "undefined" ? "" : window.location.hash;
+    router.push(`/${next}${hash}`, { scroll: false });
   };
 
   const scrollToSection = (id: string) => {
