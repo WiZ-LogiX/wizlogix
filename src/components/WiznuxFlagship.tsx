@@ -139,7 +139,7 @@ const COPY = {
           num: 1 as const,
           code: "TRACK 01",
           stage: "ATTRACT & CONVERT",
-          lead: "Nux · Growth & Brand",
+          lead: "Growth & Brand",
           title: "Growth, Brand & Demand",
           summary: "Turn ad spend and positioning into qualified, boardroom-ready conversations.",
           bullets: [
@@ -155,7 +155,7 @@ const COPY = {
           num: 2 as const,
           code: "TRACK 02",
           stage: "CAPTURE & OPERATE",
-          lead: "Wiz · Systems & Data",
+          lead: "Systems & Data",
           title: "Systems, Automation & Operations",
           summary: "Close the gap between a lead arriving, quoting accurately, and collecting cash.",
           bullets: [
@@ -171,7 +171,7 @@ const COPY = {
           num: 3 as const,
           code: "TRACK 03",
           stage: "MEASURE & SCALE",
-          lead: "Wiz · Systems & Data",
+          lead: "Systems & Data",
           title: "Data, Attribution & Executive Visibility",
           summary: "See true cost per qualified lead, rep accountability, and live margin in one view.",
           bullets: [
@@ -464,7 +464,7 @@ const COPY = {
           num: 1 as const,
           code: "المسار 01",
           stage: "جذب وتحويل",
-          lead: "Nux · النمو والهوية",
+          lead: "النمو والهوية",
           title: "النمو، الهوية وبناء الطلب",
           summary: "حوّل الإنفاق الإعلاني والتموضع إلى محادثات مؤهلة بمستوى صناع القرار.",
           bullets: [
@@ -480,7 +480,7 @@ const COPY = {
           num: 2 as const,
           code: "المسار 02",
           stage: "التقاط وتشغيل",
-          lead: "Wiz · الأنظمة والبيانات",
+          lead: "الأنظمة والبيانات",
           title: "الأنظمة، الأتمتة والتشغيل",
           summary: "أغلق الفجوة بين وصول العميل المحتمل ودقة التسعير وتحصيل السيولة.",
           bullets: [
@@ -496,7 +496,7 @@ const COPY = {
           num: 3 as const,
           code: "المسار 03",
           stage: "قياس وتوسّع",
-          lead: "Wiz · الأنظمة والبيانات",
+          lead: "الأنظمة والبيانات",
           title: "البيانات، التتبع والرؤية التنفيذية",
           summary: "اعرف التكلفة الحقيقية للعميل المؤهل وأداء كل مندوب وهامش الربح لحظياً.",
           bullets: [
