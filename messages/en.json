@@ -319,31 +319,6 @@
       }
     ]
   },
-  "founders": {
-    "kicker": "06 // Dual-Founder Authority",
-    "title": "The Wolf & The Butterfly — Direct Founder Execution.",
-    "sub": "Zero junior handoffs. Strategy, systems and vetted specialist delivery unified under one partner and one invoice.",
-    "items": [
-      {
-        "name": "Wiz",
-        "badge": "W // WOLF",
-        "mark": "THE WOLF",
-        "role": "Systems, Ops & Data Engine",
-        "lead": "Track 02 & 03 Lead",
-        "body": "Enterprise workforce-management operational rigor applied to owner-run businesses: process engineering, WhatsApp and CRM automation, server-side attribution and executive BI architecture that survives an audit.",
-        "facts": ["Enterprise WFM rigor", "Process engineering", "WhatsApp & CRM automation", "Executive BI dashboards"]
-      },
-      {
-        "name": "Nux",
-        "badge": "N // BUTTERFLY",
-        "mark": "THE BUTTERFLY",
-        "role": "Growth, Brand & Demand Engine",
-        "lead": "Track 01 Lead",
-        "body": "54+ documented projects across 5 MENA markets — Egypt, KSA, UAE, Kuwait and Oman. 40x–90x video storytelling frameworks, commercial positioning and demand systems built for boardroom buyers rather than vanity impressions.",
-        "facts": ["54+ documented projects", "5 MENA markets", "40x–90x video storytelling", "B2B commercial positioning"]
-      }
-    ]
-  },
   "intake": {
     "kicker": "07 // Conversion Gate",
     "title": "Ready to See Where Your Business Leaks Cash?",

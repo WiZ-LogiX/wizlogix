@@ -139,7 +139,7 @@ const COPY = {
           num: 1 as const,
           code: "TRACK 01",
           stage: "ATTRACT & CONVERT",
-          lead: "Nux · The Butterfly",
+          lead: "Nux · Growth & Brand",
           title: "Growth, Brand & Demand",
           summary: "Turn ad spend and positioning into qualified, boardroom-ready conversations.",
           bullets: [
@@ -155,7 +155,7 @@ const COPY = {
           num: 2 as const,
           code: "TRACK 02",
           stage: "CAPTURE & OPERATE",
-          lead: "Wiz · The Wolf",
+          lead: "Wiz · Systems & Data",
           title: "Systems, Automation & Operations",
           summary: "Close the gap between a lead arriving, quoting accurately, and collecting cash.",
           bullets: [
@@ -171,7 +171,7 @@ const COPY = {
           num: 3 as const,
           code: "TRACK 03",
           stage: "MEASURE & SCALE",
-          lead: "Wiz · The Wolf",
+          lead: "Wiz · Systems & Data",
           title: "Data, Attribution & Executive Visibility",
           summary: "See true cost per qualified lead, rep accountability, and live margin in one view.",
           bullets: [
@@ -308,11 +308,11 @@ const COPY = {
     },
     founders: {
       eyebrow: "06 // DUAL-FOUNDER AUTHORITY",
-      title: "The Wolf & The Butterfly — Direct Founder Execution.",
-      sub: "Zero junior handoffs. Strategy, systems, and vetted specialist delivery unified under one partner and one invoice.",
+      title: "Two Forces Behind the Mark. Direct Founder Execution.",
+      sub: "The WIZNUX mark fuses two forces that rarely live under one roof: the Wolf — operational rigor, systems control, and margin defense — and the Butterfly — brand metamorphosis, storytelling, and market demand. Both founders execute directly across those disciplines, with zero junior handoffs and one unified invoice.",
       wiz: {
-        badge: "W // WOLF",
-        archetype: "THE WOLF",
+        badge: "W // SYSTEMS & DATA",
+        archetype: "FOUNDER",
         name: "Wiz",
         role: "Systems, Ops & Data Engine",
         track: "TRACK 02 & 03 LEAD",
@@ -325,8 +325,8 @@ const COPY = {
         ],
       },
       nux: {
-        badge: "N // BUTTERFLY",
-        archetype: "THE BUTTERFLY",
+        badge: "N // GROWTH & BRAND",
+        archetype: "FOUNDER",
         name: "Nux",
         role: "Growth, Brand & Demand Engine",
         track: "TRACK 01 LEAD",
@@ -464,7 +464,7 @@ const COPY = {
           num: 1 as const,
           code: "المسار 01",
           stage: "جذب وتحويل",
-          lead: "Nux · الفراشة",
+          lead: "Nux · النمو والهوية",
           title: "النمو، الهوية وبناء الطلب",
           summary: "حوّل الإنفاق الإعلاني والتموضع إلى محادثات مؤهلة بمستوى صناع القرار.",
           bullets: [
@@ -480,7 +480,7 @@ const COPY = {
           num: 2 as const,
           code: "المسار 02",
           stage: "التقاط وتشغيل",
-          lead: "Wiz · الذئب",
+          lead: "Wiz · الأنظمة والبيانات",
           title: "الأنظمة، الأتمتة والتشغيل",
           summary: "أغلق الفجوة بين وصول العميل المحتمل ودقة التسعير وتحصيل السيولة.",
           bullets: [
@@ -496,7 +496,7 @@ const COPY = {
           num: 3 as const,
           code: "المسار 03",
           stage: "قياس وتوسّع",
-          lead: "Wiz · الذئب",
+          lead: "Wiz · الأنظمة والبيانات",
           title: "البيانات، التتبع والرؤية التنفيذية",
           summary: "اعرف التكلفة الحقيقية للعميل المؤهل وأداء كل مندوب وهامش الربح لحظياً.",
           bullets: [
@@ -633,11 +633,11 @@ const COPY = {
     },
     founders: {
       eyebrow: "06 // مرجعية المؤسسين",
-      title: "الذئب والفراشة — تنفيذ مباشر بقيادة المؤسسين.",
-      sub: "لا تسليم لفرق مبتدئة. استراتيجية، أنظمة، وتنفيذ متخصص عبر شركاء معتمدين، كلها موحّدة تحت شريك واحد وفاتورة واحدة.",
+      title: "قوّتان خلف العلامة. تنفيذ مباشر من المؤسسين.",
+      sub: "تجمع علامة WIZNUX بين قوّتين نادراً ما تجتمعان تحت سقف واحد: الذئب — رمز الانضباط التشغيلي، هندسة الأنظمة وحماية الهوامش — والفراشة — رمز التحوّل الإبداعي، وضوح الهوية وبناء الطلب. يقود المؤسسان التنفيذ مباشرة عبر هذين المحورين، دون تسليم لفرق مبتدئة وتحت فاتورة واحدة.",
       wiz: {
-        badge: "W // الذئب",
-        archetype: "الذئب",
+        badge: "W // الأنظمة والبيانات",
+        archetype: "مؤسس شريك",
         name: "Wiz",
         role: "محرّك الأنظمة، التشغيل والبيانات",
         track: "قائد المسارين 02 و 03",
@@ -650,8 +650,8 @@ const COPY = {
         ],
       },
       nux: {
-        badge: "N // الفراشة",
-        archetype: "الفراشة",
+        badge: "N // النمو والهوية",
+        archetype: "مؤسس شريك",
         name: "Nux",
         role: "محرّك النمو، الهوية وبناء الطلب",
         track: "قائد المسار 01",
@@ -715,7 +715,10 @@ const COPY = {
 } as const;
 
 function renderFormattedText(text: string) {
-  const regex = /(40x–90x|54\+|GA4 \/ Meta CAPI|Meta CAPI|GA4|Enterprise WFM|WhatsApp و CRM|WhatsApp|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side)/g;
+  // Longest / multi-word phrases first: "Power BI" must win over a bare "BI",
+  // and parenthesised tokens stay whole so bidi never splits the brackets
+  // from their Latin term (which flipped "Power BI" into "BI Power" in /ar).
+  const regex = /(\(40x–90x\)|\(CPQL\)|\(SOPs\)|\(Enterprise WFM\)|\(D2C\)|Power BI|Looker|40x–90x|54\+|GA4 \/ Meta CAPI|Meta CAPI|GA4|Enterprise WFM|WhatsApp و CRM|WhatsApp|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|WIZNUX|Wiz|Nux|\bBI\b)/g;
   const parts = text.split(regex);
   return parts.map((part, i) => {
     if (regex.test(part)) {
@@ -1004,7 +1007,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       className="min-h-screen bg-[#09090B] text-white selection:bg-white selection:text-[#09090B]"
     >
       {/* FROZEN TOPBAR (FIXED) + 2PX SCROLL PROGRESS */}
-      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90">
+      <header className="fixed print:static top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
         <div
           className="absolute top-0 start-0 h-[2px] bg-white z-[60] transition-[width] duration-75"
           style={{ width: `${scrollPct}%` }}
@@ -1029,20 +1032,20 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               >
                 WIZNUX
               </span>
-              <span className="text-[10px] text-zinc-400 uppercase tracking-[0.16em] mt-1">
+              <span className="text-[10px] text-zinc-400 uppercase tracking-[0.16em] mt-1 whitespace-nowrap">
                 {t.brandSub}
               </span>
             </span>
           </button>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm text-zinc-300">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm text-zinc-300">
             {t.nav.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className="hover:text-white transition-colors cursor-pointer"
+                className="whitespace-nowrap hover:text-white transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
@@ -1087,7 +1090,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
             <button
               type="button"
               onClick={() => goToIntake("audit")}
-              className="hidden sm:inline-flex items-center px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               {t.bookAudit}
             </button>
@@ -1417,7 +1420,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                       </span>
                     </div>
 
-                    <p className="mt-3 text-xs text-zinc-400">{trk.lead}</p>
+                    <p className="mt-3 text-xs text-zinc-400">{renderFormattedText(trk.lead)}</p>
                     <h3 className="mt-1.5 text-xl font-bold text-white">{trk.title}</h3>
                     <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed">{trk.summary}</p>
 
@@ -1806,7 +1809,9 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                 {t.founders.title}
               </h2>
-              <p className="mt-4 text-base text-zinc-300 leading-relaxed">{t.founders.sub}</p>
+              <p className="mt-4 text-base text-zinc-300 leading-relaxed">
+                {renderFormattedText(t.founders.sub)}
+              </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
