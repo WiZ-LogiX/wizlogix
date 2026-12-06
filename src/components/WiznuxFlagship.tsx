@@ -8,8 +8,10 @@ import {
   ArrowRight,
   Check,
   Command,
+  Mail,
   Menu,
   MessageCircle,
+  Phone,
   RotateCcw,
   Search,
   X,
@@ -343,9 +345,11 @@ const COPY = {
       eyebrow: "07 // CONVERSION GATE",
       title: "Ready to See Where Your Business Leaks Cash?",
       sub: "Two minutes now saves a quarter of spending in the dark. Every brief is read directly by a founder, never a queue.",
-      talkTitle: "Prefer to talk first?",
-      talkBody: "Message the founders directly on WhatsApp — the same people who read every brief.",
-      waBtn: "Message on WhatsApp",
+      talkTitle: "Prefer to reach out directly?",
+      talkBody: "Connect with the founders via WhatsApp, email, or phone — the same people who read every brief.",
+      waBtn: "WhatsApp",
+      emailBtn: "Email",
+      callBtn: "Call",
       stepTag: "STEP 01 OF 01 · EXECUTIVE INTAKE",
       nameLbl: "Full Name",
       namePh: "Your full name",
@@ -367,7 +371,7 @@ const COPY = {
       pulseAttached: "Leak Pulse attached:",
       submit: "Submit Brief",
       submittedTitle: "Executive Brief Prepared",
-      submittedBody: "Continue on WhatsApp to send your structured brief directly to Wiz & Nux.",
+      submittedBody: "Send your structured brief directly to Wiz & Nux via WhatsApp or email, or call us now.",
       openWa: "Send Brief via WhatsApp",
       privacy: "Your brief stays with the founders. No lists, no resale.",
       policy: "Every proposal is custom-scoped post-audit — no generic packages or public price lists. Delivered under one unified WIZNUX invoice.",
@@ -668,9 +672,11 @@ const COPY = {
       eyebrow: "07 // بوابة التحويل",
       title: "جاهز لترى أين تسرّب شركتك السيولة؟",
       sub: "دقيقتان الآن توفّران ربع سنة من الإنفاق في العتمة. كل ملخص يقرأه أحد المؤسسين مباشرة، لا قائمة انتظار.",
-      talkTitle: "تفضّل التحدث أولاً؟",
-      talkBody: "راسل المؤسسين مباشرة على WhatsApp — نفس الأشخاص الذين يقرأون كل ملخص.",
-      waBtn: "تواصل عبر WhatsApp",
+      talkTitle: "تفضّل التواصل مباشرة؟",
+      talkBody: "تواصل مع المؤسسين مباشرة عبر واتساب أو البريد الإلكتروني أو الهاتف — نفس الأشخاص الذين يقرأون كل ملخص.",
+      waBtn: "واتساب",
+      emailBtn: "إيميل",
+      callBtn: "اتصال",
       stepTag: "الخطوة 01 من 01 · استقبال تنفيذي",
       nameLbl: "الاسم الكامل",
       namePh: "اكتب اسمك الكامل",
@@ -692,7 +698,7 @@ const COPY = {
       pulseAttached: "نتائج فحص التسرب المرفقة:",
       submit: "إرسال الملخص",
       submittedTitle: "تم تجهيز الملخص التنفيذي",
-      submittedBody: "أكمل عبر WhatsApp لإرسال ملخصك المنظّم مباشرة إلى Wiz و Nux.",
+      submittedBody: "أرسل ملخصك المنظّم مباشرة إلى Wiz و Nux عبر واتساب أو البريد الإلكتروني، أو اتصل بنا مباشرة.",
       openWa: "إرسال الملخص عبر WhatsApp",
       privacy: "ملخصك يبقى مع المؤسسين. لا قوائم بريدية ولا إعادة بيع.",
       policy: "كل عرض فني ومالي يُصمّم خصيصاً بعد التشخيص — لا باقات جاهزة ولا قوائم أسعار عامة. التنفيذ بالكامل تحت فاتورة WIZNUX موحّدة.",
@@ -766,7 +772,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const [company, setCompany] = useState("");
   const [market, setMarket] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [submittedLinks, setSubmittedLinks] = useState<{ wa: string; email: string } | null>(null);
 
   const isAr = locale === "ar";
   const t = COPY[locale];
@@ -861,7 +867,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
   const goToIntake = (mode: "audit" | "direct", trackNum?: number) => {
     setEntryMode(mode);
-    setSubmittedUrl(null);
+    setSubmittedLinks(null);
     if (mode === "direct" && trackNum) {
       const ids = DELIVERABLES[locale].filter((d) => d.track === trackNum).map((d) => d.id);
       setSelectedDeliverables(ids);
@@ -947,8 +953,12 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       attachedPulse.length > 0 ? `Leak Pulse (${healthScore}%): ${attachedPulse.join(" | ")}` : "",
     ].filter(Boolean);
 
-    const url = `https://wa.me/201119854494?text=${encodeURIComponent(lines.join("\n"))}`;
-    setSubmittedUrl(url);
+    const body = lines.join("\n");
+    const subject = `WIZNUX Executive Brief — ${company || fullName || "New Inquiry"}`;
+    setSubmittedLinks({
+      wa: `https://wa.me/201119854494?text=${encodeURIComponent(body)}`,
+      email: `mailto:hello@wiznux.xyz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    });
   };
 
   const cmdActions = useMemo(() => {
@@ -1886,23 +1896,41 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               <div className="rounded-xl border border-zinc-200 bg-[#FAFAFA] p-6 space-y-3">
                 <h3 className="text-sm font-bold text-[#09090B]">{t.intake.talkTitle}</h3>
                 <p className="text-sm text-zinc-600 leading-relaxed">{t.intake.talkBody}</p>
-                <div className="pt-2 flex flex-col gap-2">
-                  <a
-                    href="https://wa.me/201119854494"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#09090B] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>{t.intake.waBtn}</span>
-                  </a>
-                  <a
-                    href="mailto:hello@wiznux.xyz"
-                    dir="ltr"
-                    className="wz-ltr-mono text-xs text-zinc-600 hover:text-[#09090B] text-center pt-1"
-                  >
-                    hello@wiznux.xyz · +20 111 985 4494
-                  </a>
+                <div className="pt-2 space-y-2">
+                  <div className="grid grid-cols-3 gap-2">
+                    <a
+                      href="https://wa.me/201119854494"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors bg-[#09090B] text-white hover:bg-zinc-800"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.intake.waBtn}</span>
+                    </a>
+                    <a
+                      href="mailto:hello@wiznux.xyz?subject=WIZNUX%20Inquiry"
+                      className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors border border-zinc-300 bg-white text-[#09090B] hover:border-[#09090B] hover:bg-[#09090B] hover:text-white"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.intake.emailBtn}</span>
+                    </a>
+                    <a
+                      href="tel:+201119854494"
+                      className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors border border-zinc-300 bg-white text-[#09090B] hover:border-[#09090B] hover:bg-[#09090B] hover:text-white"
+                    >
+                      <Phone className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.intake.callBtn}</span>
+                    </a>
+                  </div>
+                  <p className="wz-ltr-mono text-xs text-zinc-600 text-center" dir="ltr">
+                    <a href="mailto:hello@wiznux.xyz" className="hover:text-[#09090B] transition-colors">
+                      hello@wiznux.xyz
+                    </a>
+                    <span>{" · "}</span>
+                    <a href="tel:+201119854494" dir="ltr" className="hover:text-[#09090B] transition-colors">
+                      +20 111 985 4494
+                    </a>
+                  </p>
                 </div>
               </div>
 
@@ -2122,19 +2150,35 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </div>
                 )}
 
-                {submittedUrl ? (
+                {submittedLinks ? (
                   <div className="p-5 rounded-lg bg-[#09090B] text-white space-y-3">
                     <h4 className="text-sm font-bold">{t.intake.submittedTitle}</h4>
                     <p className="text-xs text-zinc-300">{t.intake.submittedBody}</p>
-                    <a
-                      href={submittedUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>{t.intake.openWa}</span>
-                    </a>
+                    <div className="grid grid-cols-3 gap-2">
+                      <a
+                        href={submittedLinks.wa}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors bg-white text-[#09090B] hover:bg-zinc-200"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t.intake.waBtn}</span>
+                      </a>
+                      <a
+                        href={submittedLinks.email}
+                        className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors border border-zinc-600 bg-transparent text-white hover:bg-white hover:text-[#09090B] hover:border-white"
+                      >
+                        <Mail className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t.intake.emailBtn}</span>
+                      </a>
+                      <a
+                        href="tel:+201119854494"
+                        className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors border border-zinc-600 bg-transparent text-white hover:bg-white hover:text-[#09090B] hover:border-white"
+                      >
+                        <Phone className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t.intake.callBtn}</span>
+                      </a>
+                    </div>
                   </div>
                 ) : (
                   <button
