@@ -1585,8 +1585,11 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                     <span className="block text-[10px] uppercase tracking-[0.14em] text-zinc-500">
                       {t.pulse.healthLabel}
                     </span>
-                    <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded border border-zinc-700 bg-[#141418] text-white">
-                      {pulseStatus.badge}
+                    <span
+                      dir="ltr"
+                      className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded border border-zinc-700 bg-[#141418] text-white"
+                    >
+                      {healthScore}% · {pulseStatus.badge}
                     </span>
                     <p className="text-xs text-zinc-400">
                       <span>{t.pulse.selectedLabel} </span>
