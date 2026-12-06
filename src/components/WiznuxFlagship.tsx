@@ -1032,14 +1032,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               >
                 WIZNUX
               </span>
-              <span className="text-[10px] text-zinc-400 uppercase tracking-[0.16em] mt-1 whitespace-nowrap">
+              <span className="text-[11px] text-zinc-300 uppercase tracking-[0.16em] mt-1 whitespace-nowrap">
                 {t.brandSub}
               </span>
             </span>
           </button>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm text-zinc-300">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm text-zinc-200">
             {t.nav.map((item) => (
               <button
                 key={item.id}
@@ -1058,7 +1058,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               type="button"
               onClick={() => setCmdOpen(true)}
               aria-label="Command Palette"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-900 text-xs text-zinc-300 hover:border-zinc-500 hover:text-white transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-900 text-xs text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span dir="ltr" className="wz-ltr-mono text-[11px]">
@@ -1066,12 +1066,12 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               </span>
             </button>
 
-            <div className="inline-flex items-center rounded-md border border-zinc-800 bg-zinc-900 p-0.5 text-xs">
+            <div className="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => switchLocale("en")}
                 className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                  locale === "en" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-400 hover:text-white"
+                  locale === "en" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
                 }`}
               >
                 EN
@@ -1080,7 +1080,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 type="button"
                 onClick={() => switchLocale("ar")}
                 className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                  locale === "ar" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-400 hover:text-white"
+                  locale === "ar" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
                 }`}
               >
                 عربي
