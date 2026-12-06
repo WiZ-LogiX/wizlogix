@@ -38,7 +38,7 @@ type LeakId =
   | "blind_profit"
   | "manual_reports";
 
-const DEFAULT_LEAKS: LeakId[] = ["wa_replies", "inbox_followup", "ad_to_revenue"];
+const DEFAULT_LEAKS: LeakId[] = [];
 
 const DELIVERABLES = {
   en: [
@@ -69,143 +69,142 @@ const COPY = {
     nav: [
       { id: "problem", label: "The Problem" },
       { id: "tracks", label: "3-Track System" },
-      { id: "pulse", label: "Leak Pulse" },
+      { id: "pulse", label: "Leak Check" },
       { id: "how", label: "How We Work" },
       { id: "founders", label: "Founders" },
     ],
-    bookAudit: "Book Audit",
+    bookAudit: "Get the leak audit",
     hero: {
-      eyebrow: "01 // SERVICE-FIRST BUSINESS SOLUTIONS PARTNER",
-      h1Line1: "Stop Revenue Leaks Across",
-      h1Line2: "Growth, Operations & Data.",
-      sub: "WIZNUX is your Growth & Operations Systems Partner — combining business development, branding, digital marketing, process automation, and executive BI under one roof and one invoice. We diagnose first, then deploy the exact fix.",
-      ctaPrimary: "Book Your 4-Pillar Business Audit",
-      ctaSecondary: "Request a Specific Service",
+      eyebrow: "01 // GROWTH, OPERATIONS AND DATA FOR OWNER-RUN BUSINESSES",
+      h1Line1: "Agencies sell clicks. Developers sell code.",
+      h1Line2: "Neither owns your margin.",
+      sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX measures the leaks first, then fixes only those.",
+      ctaPrimary: "Get the leak audit",
+      ctaSecondary: "Check your leaks in 30 seconds",
+      icp: "For owner-run businesses of 5 to 50 people in Egypt, the GCC, and Jordan.",
       markets: ["EGYPT", "SAUDI ARABIA", "UAE", "KUWAIT", "OMAN", "JORDAN"],
       kpis: [
-        { val: "45", unit: "MIN", desc: "Executive audit, live" },
-        { val: "35", unit: "CHECKS", desc: "10 async + 25 operating" },
+        { val: "45", unit: "MIN", desc: "Audit with both founders" },
+        { val: "35", unit: "CHECKS", desc: "10 async, 25 live" },
         { val: "02", unit: "PAGES", desc: "Cash Leak Scorecard" },
         { val: "01", unit: "INVOICE", desc: "One partner, one scope" },
       ],
-      slogan: "SUSTAIN · OPTIMIZE · GROW REVENUE",
       readDiag: "Read the diagnosis",
     },
     problem: {
       eyebrow: "02 // THE PROBLEM WE SOLVE",
-      title: "Agencies Sell Clicks. Developers Sell Code. Neither Owns Your Margin.",
-      sub: "Three systems fail quietly inside most owner-run businesses, and each one is invoiced monthly by a different supplier who never sees the other two.",
+      title: "Three things fail quietly.",
+      sub: "They fail inside most owner-run businesses, and each one is billed monthly by a different supplier who never sees the other two.",
       cards: [
         {
           idx: "01",
           tag: "TRACK 01 · ACQUISITION",
-          title: "Marketing Without Conversion Systems",
-          body: "Ad budgets driving traffic into slow response times, generic offers, and high-friction landing paths. Spend rises, qualified conversations do not.",
-          punch: "TRAFFIC IS BOUGHT. MARGIN IS NOT MEASURED.",
+          title: "Marketing that does not convert",
+          body: "You pay for traffic. It lands on a slow page, a generic offer, and a high-friction path. Spend goes up. Serious conversations do not.",
+          punch: "YOU BUY TRAFFIC. NOBODY MEASURES MARGIN.",
         },
         {
           idx: "02",
           tag: "TRACK 02 · OPERATIONS",
-          title: "WhatsApp & Excel Operational Chaos",
-          body: "Sales and delivery teams losing leads after hours, revising quotes manually, and stalling across broken handoffs. Every revision is a margin leak.",
+          title: "WhatsApp and Excel doing the job of a system",
+          body: "Enquiries wait overnight. Quotes are rebuilt by hand after every change. Work stalls between sales and delivery. Every revision costs margin.",
           punch: "THE BUSINESS RUNS ON THE FOUNDER'S MEMORY.",
         },
         {
           idx: "03",
           tag: "TRACK 03 · DATA",
-          title: "Blind Executive Decisions",
-          body: "Owners staring at vanity CPL metrics with no server-side attribution, true cost per qualified lead, or live margin visibility. Decisions are made on instinct.",
-          punch: "REPORTS ARRIVE WEEKS AFTER THE MONEY LEFT.",
+          title: "Decisions made blind",
+          body: "Cost per message looks good. Cost per paying client is unknown. Nobody can say what a project actually earned.",
+          punch: "THE REPORT ARRIVES WEEKS AFTER THE MONEY LEFT.",
         },
       ],
-      cta: "See how our 3-Track System connects",
+      cta: "See how the three connect",
     },
     tracks: {
       eyebrow: "03 // CORE SERVICES",
-      title: "One Connected Operating Sequence. Zero Silos.",
-      sub: "Every engagement starts by diagnosing exact revenue leaks, then deploys only the tracks your business needs — unified under one WIZNUX invoice.",
+      title: "One sequence. Start with the diagnosis.",
+      sub: "Every engagement begins by measuring where you leak. Then we build only the tracks you need, under one WIZNUX invoice.",
       step00: {
-        eyebrow: "STEP 00 // ENTRY DOOR",
-        title: "4-Pillar Business Audit & Diagnosis",
-        body: "Before we propose anything, we measure exact leaks across growth, operations, data, and brand — then build your custom scope against hard evidence.",
+        eyebrow: "STEP 00 · ENTRY",
+        title: "4-Pillar Business Audit",
+        body: "Before we propose anything, we measure the leaks across growth, operations, data, and brand. The scope is written against hard evidence.",
         checks: [
-          { idx: "01", text: "45-Min Executive Audit" },
-          { idx: "02", text: "10 Async Pre-Checks" },
-          { idx: "03", text: "25 Live Operating Checks" },
-          { idx: "04", text: "2-Page Cash Leak Scorecard & Roadmap" },
+          { idx: "01", text: "45-minute audit with both founders" },
+          { idx: "02", text: "10 async pre-checks" },
+          { idx: "03", text: "25 live operating checks" },
+          { idx: "04", text: "2-page Cash Leak Scorecard and roadmap" },
         ],
-        cta: "Start With Step 00",
+        cta: "Get the leak audit",
       },
       items: [
         {
           num: 1 as const,
           code: "TRACK 01",
-          stage: "ATTRACT & CONVERT",
-          lead: "Growth & Brand",
-          title: "Growth, Brand & Demand",
-          summary: "Turn ad spend and positioning into qualified, boardroom-ready conversations.",
+          stage: "ATTRACT AND CONVERT",
+          lead: "Nux · Growth & Brand",
+          title: "Growth, Brand and Demand",
+          summary: "Turn ad spend and positioning into conversations with serious buyers.",
           bullets: [
-            "BD Strategy & Offer Architecture",
-            "Brand Identity & B2B Corporate Profiles",
-            "Conversion Websites & Digital Showrooms",
-            "Content & Video Storytelling (40x–90x)",
-            "Social Media & Paid Media",
+            "Offer and business-development strategy",
+            "Brand identity and B2B company profiles",
+            "Websites built to convert",
+            "Bilingual video and content",
+            "Social and paid media",
           ],
           cta: "Scope Track 01",
         },
         {
           num: 2 as const,
           code: "TRACK 02",
-          stage: "CAPTURE & OPERATE",
-          lead: "Systems & Data",
-          title: "Systems, Automation & Operations",
-          summary: "Close the gap between a lead arriving, quoting accurately, and collecting cash.",
+          stage: "CAPTURE AND OPERATE",
+          lead: "Wiz · Systems & Data",
+          title: "Systems, Automation and Operations",
+          summary: "Close the gap between an enquiry arriving, an accurate quote going out, and cash coming in.",
           bullets: [
-            "WhatsApp & CRM Lead-Capture Automation",
-            "Sales Pipeline & Follow-Up Workflows",
-            "Process Improvement & Handoff SOPs",
-            "Quote-to-Delivery Redesign",
-            "Custom Operational Software",
+            "WhatsApp and CRM lead-capture automation",
+            "Sales pipeline and follow-up workflows",
+            "Process and handoff procedures (SOPs)",
+            "Quote-to-delivery redesign",
+            "Custom operational software",
           ],
           cta: "Scope Track 02",
         },
         {
           num: 3 as const,
           code: "TRACK 03",
-          stage: "MEASURE & SCALE",
-          lead: "Systems & Data",
-          title: "Data, Attribution & Executive Visibility",
-          summary: "See true cost per qualified lead, rep accountability, and live margin in one view.",
+          stage: "MEASURE AND SCALE",
+          lead: "Wiz · Systems & Data",
+          title: "Data, Attribution and Owner Visibility",
+          summary: "See your true cost per qualified lead, each rep's results, and live margin in one view.",
           bullets: [
-            "GA4 & GTM Conversion Architecture",
-            "Server-Side Meta CAPI Attribution",
-            "True Cost Per Qualified Lead (CPQL)",
-            "Per-Rep Sales Scorecards",
-            "Power BI / Looker Owner Dashboards",
+            "GA4 and GTM conversion tracking",
+            "Server-side Meta CAPI attribution",
+            "True cost per qualified lead (CPQL)",
+            "Per-rep sales scorecards",
+            "Power BI and Looker owner dashboards",
           ],
           cta: "Scope Track 03",
         },
       ],
     },
     pulse: {
-      eyebrow: "04 // 30-SECOND LEAK PULSE",
-      title: "How Much Revenue Is Leaking Right Now?",
-      sub: "Toggle the symptoms you recognize from your week. The Operating Health Ring scores the pattern live and carries your selection straight into Executive Intake.",
+      eyebrow: "04 // 30-SECOND LEAK CHECK",
+      title: "Where Is Revenue Leaking Right Now?",
+      sub: "Toggle every symptom you recognize from your week. Your selection attaches straight to your brief with nothing stored on this site.",
       selectHint: "Select every symptom that sounds like your week.",
       reset: "Reset",
-      healthLabel: "OPERATING HEALTH",
-      selectedLabel: "SYMPTOMS SELECTED",
-      statusHealthy: "HEALTHY",
-      statusLeaking: "LEAKING",
-      statusCritical: "CRITICAL",
-      msgHealthy: "No symptoms selected. Start with Step 00 to confirm your margins hold under audit.",
-      msgGrowth: "Sharpen positioning & conversion paths first — better follow-up cannot fix a weak offer.",
-      msgOps: "Fix capture & operations first — scaling ads into a leaking inbox burns spend.",
-      msgData: "Restore number visibility first — scaling without knowing which campaigns drive real profit is guesswork.",
-      msgMixed: "Revenue is leaking across connected systems — Step 00 isolates where to act first.",
+      countLabel: "SYMPTOMS NAMED",
+      notChecked: "NOT CHECKED",
+      trackOf: "/ 4",
+      countOf: "/ 12",
+      msgNone: "Select any symptoms you recognize from your week. We will attach them to your brief.",
+      msgGrowth: "Start with offer positioning and conversion paths. Better follow-up cannot fix a weak offer.",
+      msgOps: "Start with operations and capture. Scaling ads into a leaking inbox burns spend.",
+      msgData: "Start with number visibility. Scaling without knowing which campaigns bring profit is guesswork.",
+      msgMixed: "Leaks span connected tracks. Step 00 isolates which one to fix first.",
       recPrefix: "Recommended start:",
-      cta: "Send This Leak Pulse to Executive Intake",
-      note: "Attaches your selected symptoms to the brief. Nothing is sent until you submit.",
+      cta: "Attach Selection to Brief",
+      note: "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send.",
       groups: [
         {
           track: 1,
@@ -241,8 +240,8 @@ const COPY = {
     },
     sectors: {
       eyebrow: "04B // SECTORS WE DIAGNOSE",
-      title: "Proven Across High-Growth MENA Sectors.",
-      sub: "Same 4-pillar diagnosis, different operational leak. Here is what we uncover and install most often.",
+      title: "Where These Leaks Show Up Across MENA.",
+      sub: "Same 4-pillar diagnosis, different operational leak. Here is what we uncover and fix most often.",
       leakLbl: "LEAKS WE FIND",
       fixLbl: "THE WIZNUX FIX",
       cta: "Scope Your Sector",
@@ -280,47 +279,47 @@ const COPY = {
       ],
     },
     how: {
-      eyebrow: "05 // HYBRID ENTRY DOOR",
-      title: "Diagnose Before Prescribing — Or Start With What You Need Today.",
-      sub: "Two ways in. Both end in a custom scope delivered under one unified WIZNUX invoice.",
+      eyebrow: "05 // TWO WAYS IN",
+      title: "Start with the diagnosis, or go straight to what you need.",
+      sub: "Two ways in. Both end in a custom scope delivered under one WIZNUX invoice.",
       pathA: {
         eyebrow: "PATH A",
         badge: "RECOMMENDED",
-        title: "Start With the 4-Pillar Business Audit",
-        body: "For owners who feel the leak but cannot yet quantify it. Step 00 measures it first, then the scope is written against evidence.",
+        title: "Start with the business audit",
+        body: "For owners who feel the leak but cannot yet put a number on it. We measure first, then write the scope against evidence.",
         steps: [
-          "45-minute executive audit with both founders",
-          "10 async pre-checks + 25 live operating checks",
-          "2-page Cash Leak Scorecard and custom one-invoice proposal",
+          "01 45-minute audit with both founders",
+          "02 10 async pre-checks and 25 live operating checks",
+          "03 2-page Cash Leak Scorecard and one-invoice proposal",
         ],
-        cta: "Start Business Audit",
+        cta: "Get the leak audit",
       },
       pathB: {
         eyebrow: "PATH B",
         badge: "FAST-TRACK",
-        title: "Direct Specific Service",
-        body: "Already know the exact deliverable you need across Growth, Systems, or Data? Submit our Service Brief to scope it directly.",
+        title: "Go straight to a specific service",
+        body: "Already know the deliverable you need across growth, systems, or data? Tell us what you need and we scope it directly.",
         steps: [
-          "Name the exact deliverables you need",
-          "Receive a custom-scoped brief under one WIZNUX invoice",
-          "Execution starts directly without a discovery detour",
+          "01 Name the exact deliverables you need",
+          "02 Receive a custom scope under one WIZNUX invoice",
+          "03 Work starts directly without a discovery detour",
         ],
-        cta: "Submit Service Brief",
+        cta: "Request a specific service",
       },
     },
     founders: {
-      eyebrow: "06 // DUAL-FOUNDER AUTHORITY",
-      title: "Two Forces Behind the Mark. Direct Founder Execution.",
-      sub: "The WIZNUX mark fuses two forces that rarely live under one roof: the Wolf — operational rigor, systems control, and margin defense — and the Butterfly — brand metamorphosis, storytelling, and market demand. Both founders execute directly across those disciplines, with zero junior handoffs and one unified invoice.",
+      eyebrow: "06 // DIRECT FOUNDER EXECUTION",
+      title: "Two founders. No juniors, no handoffs.",
+      sub: "You work directly with both founders across growth, operations, and data. Every brief is read by the people who do the work, under one unified invoice.",
       wiz: {
         badge: "W // SYSTEMS & DATA",
         archetype: "FOUNDER",
         name: "Wiz",
-        role: "Systems, Ops & Data Engine",
+        role: "Systems, operations and data",
         track: "TRACK 02 & 03 LEAD",
-        bio: "Enterprise workforce-management operational rigor applied to owner-run businesses: process engineering, WhatsApp and CRM automation, server-side attribution, and executive BI architecture that survives an audit.",
+        bio: "Enterprise workforce-management discipline applied to owner-run businesses: process engineering, WhatsApp and CRM automation, server-side attribution, and executive BI that holds up to an audit.",
         pills: [
-          "Enterprise WFM rigor",
+          "Enterprise WFM discipline",
           "Process engineering",
           "WhatsApp & CRM automation",
           "Executive BI dashboards",
@@ -330,27 +329,28 @@ const COPY = {
         badge: "N // GROWTH & BRAND",
         archetype: "FOUNDER",
         name: "Nux",
-        role: "Growth, Brand & Demand Engine",
+        role: "Growth, brand and demand",
         track: "TRACK 01 LEAD",
-        bio: "54+ documented projects across 5 MENA markets — Egypt, KSA, UAE, Kuwait, and Oman. 40x–90x video storytelling frameworks, commercial positioning, and demand systems built for boardroom buyers.",
+        bio: "54+ documented projects across Egypt, Saudi Arabia, the UAE, Kuwait, and Oman. Commercial positioning, bilingual video, and demand systems built for serious buyers.",
         pills: [
-          "54+ documented projects",
+          "54+ projects",
           "5 MENA markets",
-          "40x–90x video storytelling",
+          "Bilingual video",
           "B2B commercial positioning",
         ],
       },
     },
     intake: {
-      eyebrow: "07 // CONVERSION GATE",
-      title: "Ready to See Where Your Business Leaks Cash?",
-      sub: "Two minutes now saves a quarter of spending in the dark. Every brief is read directly by a founder, never a queue.",
+      eyebrow: "07 // START YOUR BRIEF",
+      title: "Ready to see where your business is losing cash?",
+      sub: "Two minutes now can save a lot of spending in the dark. Every brief goes straight to the founders who will do the work.",
       talkTitle: "Prefer to reach out directly?",
-      talkBody: "Connect with the founders via WhatsApp, email, or phone — the same people who read every brief.",
+      talkBody: "Message the founders on WhatsApp or Email, or call us directly.",
       waBtn: "WhatsApp",
       emailBtn: "Email",
       callBtn: "Call",
-      stepTag: "STEP 01 OF 01 · EXECUTIVE INTAKE",
+      stepTag: "STEP 01 OF 01 · EXECUTIVE BRIEF",
+      disclosure: "This prepares a ready-to-send message for WhatsApp or Email. Press Send there. Nothing is stored on this site.",
       nameLbl: "Full Name",
       namePh: "Your full name",
       companyLbl: "Company / Brand Name",
@@ -359,25 +359,25 @@ const COPY = {
       marketPh: "Select a market",
       markets: ["Egypt", "Saudi Arabia / UAE / GCC", "Jordan / Regional"],
       waLbl: "WhatsApp Number",
-      modeLbl: "How Would You Like to Start?",
-      auditTitle: "Full 4-Pillar Business Audit",
+      modeLbl: "How would you like to start?",
+      auditTitle: "Business audit",
       auditBadge: "RECOMMENDED",
-      auditSub: "Diagnosis first: leaks named, then a custom-scoped proposal.",
-      directTitle: "Direct Specific Service Request",
+      auditSub: "We measure the leaks first, then write the scope.",
+      directTitle: "Specific service",
       directBadge: "FAST-TRACK",
       directSub: "You know the deliverable. Tell us which.",
       delivLbl: "Select the deliverables you need",
       delivHint: "Select all that apply.",
-      pulseAttached: "Leak Pulse attached:",
-      submit: "Submit Brief",
-      submittedTitle: "Executive Brief Prepared",
-      submittedBody: "Send your structured brief directly to Wiz & Nux via WhatsApp or email, or call us now.",
+      pulseAttached: "Leak check attached:",
+      submit: "Prepare Brief to Send",
+      submittedTitle: "Your brief is ready.",
+      submittedBody: "Choose WhatsApp or Email below and press Send to deliver your brief to the founders, or call us directly.",
       openWa: "Send Brief via WhatsApp",
       privacy: "Your brief stays with the founders. No lists, no resale.",
-      policy: "Every proposal is custom-scoped post-audit — no generic packages or public price lists. Delivered under one unified WIZNUX invoice.",
+      policy: "Every proposal is scoped after diagnosis. No generic packages, no public price lists. One WIZNUX invoice.",
     },
     footer: {
-      desc: "A service-first business solutions partner for growth, operations, and data. One diagnosis, one invoice, one accountable team.",
+      desc: "Service-first growth, operations, and data partner for owner-run businesses across MENA. One diagnosis, one scope, one invoice.",
       sectionsTitle: "Sections",
       sectorsLink: "Sectors",
       contactTitle: "Contact",
@@ -395,144 +395,143 @@ const COPY = {
     brandSub: "حلول الأعمال",
     nav: [
       { id: "problem", label: "المشكلة" },
-      { id: "tracks", label: "نظام المسارات الثلاثة" },
+      { id: "tracks", label: "المسارات الثلاثة" },
       { id: "pulse", label: "فحص التسرب" },
       { id: "how", label: "كيف نعمل" },
       { id: "founders", label: "المؤسسان" },
     ],
-    bookAudit: "احجز التشخيص",
+    bookAudit: "احصل على تشخيص التسرب",
     hero: {
-      eyebrow: "01 // شريك حلول أعمال يبدأ بالخدمة",
-      h1Line1: "أوقف تسريبات الإيراد في",
-      h1Line2: "النمو والتشغيل والبيانات.",
-      sub: "WIZNUX هي شريكك في أنظمة النمو والتشغيل — نجمع بين تطوير الأعمال، الهوية، التسويق الرقمي، أتمتة العمليات، ولوحات الـ BI التنفيذية تحت سقف واحد وبفاتورة واحدة. نشخّص أولاً، ثم ننفّذ الحل الدقيق.",
-      ctaPrimary: "احجز التشخيص الرباعي للأعمال",
-      ctaSecondary: "اطلب خدمة محددة",
+      eyebrow: "01 // النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
+      h1Line1: "وكالات التسويق تبيع النقرات. المبرمجون يبيعون الكود.",
+      h1Line2: "ولا أحد يحمي هامش ربحك.",
+      sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدوياً على Excel. تقارير تصل بعد أن يكون المال قد خرج. تقيس WIZNUX التسرب أولاً، ثم تعالج هذه المواضع فقط.",
+      ctaPrimary: "احصل على تشخيص التسرب",
+      ctaSecondary: "افحص تسرباتك في 30 ثانية",
+      icp: "للشركات التي يديرها أصحابها (من 5 إلى 50 موظفاً) في مصر والخليج والأردن.",
       markets: ["مصر", "السعودية", "الإمارات", "الكويت", "عُمان", "الأردن"],
       kpis: [
-        { val: "45", unit: "دقيقة", desc: "تشخيص تنفيذي مباشر" },
-        { val: "35", unit: "فحصاً", desc: "10 مسبقة + 25 تشغيلية" },
-        { val: "02", unit: "صفحتان", desc: "بطاقة تسريب السيولة" },
-        { val: "01", unit: "فاتورة", desc: "شريك واحد ونطاق واحد" },
+        { val: "45", unit: "دقيقة", desc: "جلسة تشخيص مع المؤسسين" },
+        { val: "35", unit: "فحصاً", desc: "10 مسبقة و25 مباشرة" },
+        { val: "02", unit: "صفحتان", desc: "بطاقة تسرب الإيراد" },
+        { val: "01", unit: "فاتورة", desc: "شريك واحد، نطاق واحد" },
       ],
-      slogan: "استدامة · تحسين · نمو الإيرادات",
       readDiag: "اقرأ التشخيص",
     },
     problem: {
       eyebrow: "02 // المشكلة التي نحلها",
-      title: "وكالات التسويق تبيع نقرات. المبرمجون يبيعون كوداً. لا أحد يملك هامش ربحك.",
-      sub: "ثلاثة أنظمة تتعطّل بهدوء داخل معظم الشركات التي يديرها مُلّاكها، وكل نظام يُفوتر شهرياً من مورّد مختلف لا يرى النظامين الآخرين.",
+      title: "ثلاثة أنظمة تتعطل بصمت.",
+      sub: "تتعطل داخل أغلب الشركات التي يديرها أصحابها، ولكل منها مورد مختلف يحاسبك شهرياً ولا يرى ما يفعله الآخران.",
       cards: [
         {
           idx: "01",
           tag: "المسار 01 · الاكتساب",
-          title: "تسويق بلا منظومة تحويل",
-          body: "ميزانيات إعلانية تجلب زيارات تصطدم ببطء الرد، وعروض عامة، ومسارات هبوط عالية الاحتكاك. الإنفاق يرتفع والمحادثات المؤهلة لا.",
-          punch: "الزيارات تُشترى. هامش الربح لا يُقاس.",
+          title: "تسويق لا يتحول إلى مبيعات",
+          body: "تدفع مقابل الزيارات فتصل إلى صفحة بطيئة، وعرض عام، ومسار مليء بالاحتكاك. يرتفع الإنفاق، ولا ترتفع المحادثات الجادة.",
+          punch: "تشتري الزيارات، ولا أحد يقيس الهامش.",
         },
         {
           idx: "02",
           tag: "المسار 02 · التشغيل",
-          title: "فوضى التشغيل بين WhatsApp و Excel",
-          body: "فرق مبيعات وتنفيذ تخسر العملاء بعد ساعات العمل، وتُعدّل عروض الأسعار يدوياً، وتتعثر في تسليم المهام. كل تعديل هو تسريب هامش.",
-          punch: "الشركة تُدار بذاكرة المؤسس.",
+          title: "WhatsApp و Excel يؤديان عمل نظام كامل",
+          body: "استفسارات تنتظر حتى الصباح. عروض أسعار تعاد كتابتها يدوياً مع كل تعديل. وعمل يتعثر بين المبيعات والتنفيذ. كل تعديل يأكل من الهامش.",
+          punch: "الشركة تعمل بذاكرة المؤسس.",
         },
         {
           idx: "03",
           tag: "المسار 03 · البيانات",
-          title: "قرارات تنفيذية بلا رؤية",
-          body: "مُلّاك يراقبون أرقام CPL سطحية بلا تتبع من جهة الخادم، ولا تكلفة حقيقية للعميل المؤهل، ولا رؤية لحظية لهامش الربح.",
-          punch: "التقارير تصل بعد خروج السيولة بأسابيع.",
+          title: "قرارات بلا رؤية",
+          body: "تكلفة الرسالة تبدو جيدة، لكن تكلفة العميل الذي يدفع فعلياً مجهولة. ولا أحد يعرف بدقة كم ربح كل مشروع.",
+          punch: "التقرير يصل بعد أسابيع من خروج المال.",
         },
       ],
-      cta: "استعرض كيف تترابط مساراتنا الثلاثة",
+      cta: "شاهد كيف تترابط الثلاثة",
     },
     tracks: {
       eyebrow: "03 // الخدمات الأساسية",
-      title: "تسلسل تشغيلي واحد متصل. صفر جُزر معزولة.",
-      sub: "كل ارتباط يبدأ بقياس التسريب بدقة، ثم ينفّذ المسارات التي تحتاجها شركتك فعلاً — كلها تحت فاتورة WIZNUX موحّدة.",
+      title: "تسلسل واحد. نبدأ بالتشخيص.",
+      sub: "كل تعاون يبدأ بقياس مواضع التسرب. بعدها نبني المسارات التي تحتاجها فقط، تحت فاتورة WIZNUX واحدة.",
       step00: {
-        eyebrow: "الخطوة 00 // بوابة البداية",
+        eyebrow: "الخطوة 00 · البداية",
         title: "التشخيص الرباعي للأعمال",
-        body: "قبل أن نقترح أي مخرج، نشخّص التسريبات الدقيقة في النمو والتشغيل والبيانات والهوية — ثم نُصمّم النطاق بناءً على الأدلة.",
+        body: "قبل أن نقترح أي مخرج، نقيس التسرب في النمو والتشغيل والبيانات والهوية. ثم نكتب النطاق بناءً على الأدلة.",
         checks: [
-          { idx: "01", text: "تشخيص تنفيذي مدته 45 دقيقة" },
+          { idx: "01", text: "جلسة تشخيص من 45 دقيقة مع المؤسسين" },
           { idx: "02", text: "10 فحوصات مسبقة غير متزامنة" },
           { idx: "03", text: "25 فحصاً تشغيلياً مباشراً" },
-          { idx: "04", text: "بطاقة تسريب السيولة من صفحتين وخارطة طريق" },
+          { idx: "04", text: "بطاقة تسرب الإيراد من صفحتين وخارطة طريق" },
         ],
-        cta: "ابدأ بالخطوة 00",
+        cta: "احصل على تشخيص التسرب",
       },
       items: [
         {
           num: 1 as const,
           code: "المسار 01",
           stage: "جذب وتحويل",
-          lead: "النمو والهوية",
-          title: "النمو، الهوية وبناء الطلب",
-          summary: "حوّل الإنفاق الإعلاني والتموضع إلى محادثات مؤهلة بمستوى صناع القرار.",
+          lead: "Nux · النمو والهوية",
+          title: "النمو والهوية وبناء الطلب",
+          summary: "نحول الإنفاق الإعلاني والتموضع إلى محادثات مع مشترين جادين.",
           bullets: [
-            "استراتيجية تطوير الأعمال وهندسة العروض",
-            "الهوية التجارية وملفات الشركات B2B",
-            "موقع تحويلي / نظام صفحات هبوط",
-            "صناعة المحتوى والسرد المرئي (40x–90x)",
-            "إدارة السوشيال ميديا والإعلانات المدفوعة",
+            "استراتيجية العرض وتطوير الأعمال",
+            "هوية العلامة وملفات الشركات B2B",
+            "مواقع مبنية لتحقيق التحويل",
+            "محتوى وفيديو بلغتين",
+            "السوشيال ميديا والإعلانات المدفوعة",
           ],
-          cta: "حدّد نطاق المسار 01",
+          cta: "حدد نطاق المسار 01",
         },
         {
           num: 2 as const,
           code: "المسار 02",
           stage: "التقاط وتشغيل",
-          lead: "الأنظمة والبيانات",
-          title: "الأنظمة، الأتمتة والتشغيل",
-          summary: "أغلق الفجوة بين وصول العميل المحتمل ودقة التسعير وتحصيل السيولة.",
+          lead: "Wiz · الأنظمة والبيانات",
+          title: "الأنظمة والأتمتة والتشغيل",
+          summary: "نسد الفجوة بين وصول الاستفسار وخروج عرض سعر دقيق وتحصيل المال.",
           bullets: [
-            "أتمتة التقاط العملاء عبر WhatsApp و CRM",
-            "مسارات المبيعات والمتابعة الآلية",
-            "تحسين العمليات وأدلة التشغيل (SOPs)",
-            "إعادة هندسة رحلة التسعير حتى التسليم",
-            "الأنظمة التشغيلية المخصصة",
+            "أتمتة التقاط العملاء والرد عليهم عبر WhatsApp و CRM",
+            "مسار المبيعات وسير المتابعة الآلي",
+            "تحسين العمليات وإجراءات التسليم (SOPs)",
+            "إعادة تصميم المسار من التسعير إلى التسليم",
+            "برمجيات تشغيل مخصصة",
           ],
-          cta: "حدّد نطاق المسار 02",
+          cta: "حدد نطاق المسار 02",
         },
         {
           num: 3 as const,
           code: "المسار 03",
-          stage: "قياس وتوسّع",
-          lead: "الأنظمة والبيانات",
-          title: "البيانات، التتبع والرؤية التنفيذية",
-          summary: "اعرف التكلفة الحقيقية للعميل المؤهل وأداء كل مندوب وهامش الربح لحظياً.",
+          stage: "قياس وتوسع",
+          lead: "Wiz · الأنظمة والبيانات",
+          title: "البيانات والتتبع ورؤية المالك",
+          summary: "ترى تكلفة العميل المؤهل الحقيقية، ونتائج كل مندوب، وهامشك الحالي في شاشة واحدة.",
           bullets: [
-            "تتبع GA4 و Meta CAPI من جهة الخادم",
-            "نمذجة التكلفة الحقيقية للعميل المؤهل (CPQL)",
-            "بطاقات أداء مندوبي المبيعات",
+            "تتبع التحويلات عبر GA4 و GTM",
+            "إسناد Meta CAPI من جهة الخادم",
+            "التكلفة الحقيقية للعميل المؤهل (CPQL)",
+            "بطاقات أداء لكل مندوب مبيعات",
             "لوحات تحكم تنفيذية عبر Power BI و Looker",
-            "إيقاع تقارير تنفيذية أسبوعية للمُلّاك",
           ],
-          cta: "حدّد نطاق المسار 03",
+          cta: "حدد نطاق المسار 03",
         },
       ],
     },
     pulse: {
       eyebrow: "04 // فحص التسرب في 30 ثانية",
-      title: "كم من الإيراد يتسرّب الآن؟",
-      sub: "فعّل الأعراض التي تلمسها في أسبوع عملك. تحسب حلقة صحة التشغيل النمط مباشرة وتنقل اختيارك إلى بوابة الاستقبال.",
+      title: "أين يتسرب الإيراد الآن؟",
+      sub: "اختر كل عرض تلمسه في أسبوعك. يُرفق اختيارك بملخصك مباشرة، ولا يُحفظ شيء على هذا الموقع.",
       selectHint: "اختر كل عرض يشبه أسبوع عملك.",
       reset: "إعادة ضبط",
-      healthLabel: "صحة التشغيل",
-      selectedLabel: "أعراض مختارة",
-      statusHealthy: "سليم",
-      statusLeaking: "تسريب",
-      statusCritical: "حرج",
-      msgHealthy: "لا أعراض مختارة. ابدأ بالخطوة 00 للتأكد من سلامة هوامشك بالأرقام.",
-      msgGrowth: "قوِّ التموضع ومسار التحويل أولاً — أفضل نظام متابعة لا يعوّض عرضاً ضعيفاً.",
-      msgOps: "أغلق تسريب الاستقبال والتشغيل أولاً — زيادة الإعلانات على مسار متسرّب تحرق الميزانية.",
-      msgData: "أعد وضوح الأرقام أولاً — التوسع بدون معرفة الحملات التي تحقق ربحاً فعلياً هو مخاطرة عمياء.",
-      msgMixed: "الإيراد يتسرّب عبر عدة مسارات مترابطة — الخطوة 00 تحدد نقطة البداية الأعلى عائداً.",
+      countLabel: "أعراض محددة",
+      notChecked: "لم يُفحص",
+      trackOf: "من 4",
+      countOf: "من 12",
+      msgNone: "اختر أي أعراض تلمسها في أسبوع عملك، وسنرفقها بملخصك تلقائياً.",
+      msgGrowth: "ابدأ بالتموضع ومسار التحويل أولاً. أفضل نظام متابعة لا يعوض عرضاً ضعيفاً.",
+      msgOps: "ابدأ بالتشغيل والاستقبال أولاً. زيادة الإعلانات على مسار متسرب تحرق الميزانية.",
+      msgData: "ابدأ بوضوح الأرقام أولاً. التوسع دون معرفة الحملات التي تحقق ربحاً فعلياً هو مخاطرة عمياء.",
+      msgMixed: "التسرب يمتد عبر عدة مسارات مترابطة. الخطوة 00 تحدد أين نبدأ أولاً.",
       recPrefix: "نقطة البداية الموصى بها:",
-      cta: "أرسل نتائج الفحص إلى بوابة الاستقبال",
-      note: "تُرفق أعراضك المختارة بالملخص تلقائياً. لا يُرسل شيء قبل أن تضغط إرسال.",
+      cta: "أرفق اختيارك بالملخص",
+      note: "تُرفق أعراضك المختارة بالملخص أدناه. لا يُرسل أو يُحفظ شيء قبل أن تضغط إرسال بنفسك.",
       groups: [
         {
           track: 1,
@@ -567,8 +566,8 @@ const COPY = {
       ],
     },
     sectors: {
-      eyebrow: "04ب // القطاعات التي نشخّصها",
-      title: "نتائج مثبتة في أسرع قطاعات منطقة الشرق الأوسط نمواً.",
+      eyebrow: "04 ب // القطاعات التي نشخصها",
+      title: "أين تظهر هذه التسريبات في أسواق المنطقة.",
       sub: "التشخيص الرباعي واحد، والتسريب يختلف باختلاف القطاع. إليك أكثر ما نكشفه ونعالجه.",
       leakLbl: "التسربات التي نجدها",
       fixLbl: "حل WIZNUX",
@@ -607,45 +606,45 @@ const COPY = {
       ],
     },
     how: {
-      eyebrow: "05 // بوابة الدخول الهجينة",
-      title: "نشخّص قبل أن نصف الحل — أو نبدأ فوراً بما تحتاجه اليوم.",
-      sub: "طريقان للدخول. كلاهما ينتهي بنطاق مخصص وتنفيذ تحت فاتورة WIZNUX موحّدة.",
+      eyebrow: "05 // بابان للدخول",
+      title: "ابدأ بالتشخيص، أو انتقل مباشرة إلى ما تحتاجه.",
+      sub: "بابان للدخول. كلاهما ينتهي بنطاق عمل مخصص تحت فاتورة WIZNUX واحدة.",
       pathA: {
         eyebrow: "المسار أ",
         badge: "موصى به",
-        title: "ابدأ بالتشخيص الرباعي للأعمال",
-        body: "لأصحاب الأعمال الذين يلمسون التسرّب ولا يستطيعون قياسه بدقة بعد. الخطوة 00 تقيسه أولاً، ثم يُبنى النطاق على الأدلة.",
+        title: "ابدأ بتشخيص الأعمال",
+        body: "لأصحاب الشركات الذين يشعرون بالتسرب ولا يستطيعون قياسه بعد. نقيس أولاً، ثم نكتب النطاق بناءً على الأدلة.",
         steps: [
-          "تشخيص تنفيذي مدته 45 دقيقة مع المؤسسين",
-          "10 فحوصات مسبقة غير متزامنة + 25 فحصاً تشغيلياً مباشراً",
-          "بطاقة تسريب السيولة من صفحتين وعرض مخصص بفاتورة واحدة",
+          "01 جلسة تشخيص من 45 دقيقة مع المؤسسين",
+          "02 10 فحوصات مسبقة و25 فحصاً تشغيلياً مباشراً",
+          "03 بطاقة تسرب الإيراد من صفحتين وعرض بفاتورة واحدة",
         ],
-        cta: "ابدأ التشخيص الرباعي",
+        cta: "احصل على تشخيص التسرب",
       },
       pathB: {
         eyebrow: "المسار ب",
         badge: "مسار سريع",
-        title: "طلب خدمة محددة مباشرة",
-        body: "تعرف بالفعل المخرج المحدد الذي تحتاجه في النمو أو الأنظمة أو البيانات؟ أرسل ملخص الخدمة لنحدّد النطاق مباشرة.",
+        title: "انتقل مباشرة إلى خدمة محددة",
+        body: "تعرف المخرج الذي تحتاجه في النمو أو الأنظمة أو البيانات؟ أخبرنا به وسنحدد نطاقه مباشرة.",
         steps: [
-          "حدّد المخرجات التي تحتاجها بدقة",
-          "استلم ملخصاً محدد النطاق تحت فاتورة WIZNUX واحدة",
-          "يبدأ التنفيذ مباشرة دون جولة استكشاف مطوّلة",
+          "01 حدد المخرجات التي تحتاجها بدقة",
+          "02 استلم نطاقاً مخصصاً تحت فاتورة WIZNUX واحدة",
+          "03 يبدأ التنفيذ مباشرة دون مرحلة استكشاف إضافية",
         ],
-        cta: "أرسل ملخص الخدمة",
+        cta: "اطلب خدمة محددة",
       },
     },
     founders: {
-      eyebrow: "06 // مرجعية المؤسسين",
-      title: "قوّتان خلف العلامة. تنفيذ مباشر من المؤسسين.",
-      sub: "تجمع علامة WIZNUX بين قوّتين نادراً ما تجتمعان تحت سقف واحد: الذئب — رمز الانضباط التشغيلي، هندسة الأنظمة وحماية الهوامش — والفراشة — رمز التحوّل الإبداعي، وضوح الهوية وبناء الطلب. يقود المؤسسان التنفيذ مباشرة عبر هذين المحورين، دون تسليم لفرق مبتدئة وتحت فاتورة واحدة.",
+      eyebrow: "06 // تنفيذ مباشر من المؤسسين",
+      title: "مؤسسان. بلا مبتدئين وبلا حلقات وسيطة.",
+      sub: "تعمل معنا مباشرة عبر النمو والتشغيل والبيانات. كل ملخص يقرؤه من سينفذ العمل بنفسه، وتحت فاتورة واحدة.",
       wiz: {
         badge: "W // الأنظمة والبيانات",
         archetype: "مؤسس شريك",
         name: "Wiz",
-        role: "محرّك الأنظمة، التشغيل والبيانات",
+        role: "الأنظمة والعمليات والبيانات",
         track: "قائد المسارين 02 و 03",
-        bio: "صرامة تشغيلية بمستوى إدارة القوى العاملة المؤسسية (Enterprise WFM) مطبّقة على الشركات التي يديرها مُلّاكها: هندسة العمليات، أتمتة WhatsApp و CRM، التتبع الخادمي، ومعمارية لوحات BI تنفيذية تصمد أمام التدقيق.",
+        bio: "انضباط إدارة القوى العاملة المؤسسية مطبّق على الشركات التي يديرها أصحابها: هندسة العمليات، وأتمتة WhatsApp و CRM، والإسناد من جهة الخادم، ولوحات BI تنفيذية تصمد أمام التدقيق.",
         pills: [
           "صرامة Enterprise WFM",
           "هندسة العمليات",
@@ -657,27 +656,28 @@ const COPY = {
         badge: "N // النمو والهوية",
         archetype: "مؤسس شريك",
         name: "Nux",
-        role: "محرّك النمو، الهوية وبناء الطلب",
+        role: "النمو والهوية وبناء الطلب",
         track: "قائد المسار 01",
-        bio: "أكثر من 54 مشروعاً موثقاً عبر 5 أسواق عربية — مصر والسعودية والإمارات والكويت وعُمان. أطر سرد مرئي بمضاعفات وصول 40x–90x، وتموضع تجاري، وأنظمة طلب مبنية لصناع القرار.",
+        bio: "أكثر من 54 مشروعاً موثقاً في مصر والسعودية والإمارات والكويت وعُمان. تموضع تجاري، وفيديو بلغتين، وأنظمة طلب مبنية لصناع القرار.",
         pills: [
           "54+ مشروعاً موثقاً",
           "5 أسواق في المنطقة",
-          "مضاعفات وصول 40x–90x",
+          "فيديو بلغتين",
           "تموضع تجاري B2B",
         ],
       },
     },
     intake: {
-      eyebrow: "07 // بوابة التحويل",
-      title: "جاهز لترى أين تسرّب شركتك السيولة؟",
-      sub: "دقيقتان الآن توفّران ربع سنة من الإنفاق في العتمة. كل ملخص يقرأه أحد المؤسسين مباشرة، لا قائمة انتظار.",
-      talkTitle: "تفضّل التواصل مباشرة؟",
-      talkBody: "تواصل مع المؤسسين مباشرة عبر واتساب أو البريد الإلكتروني أو الهاتف — نفس الأشخاص الذين يقرأون كل ملخص.",
+      eyebrow: "07 // ابدأ ملخصك",
+      title: "جاهز لترى أين تفقد شركتك سيولتها؟",
+      sub: "دقيقتان الآن قد توفران الكثير من الإنفاق في الظلام. كل ملخص يصل مباشرة إلى المؤسسين اللذين سينفذان العمل.",
+      talkTitle: "تفضل التواصل مباشرة؟",
+      talkBody: "تواصل مع المؤسسين عبر WhatsApp أو البريد الإلكتروني، أو اتصل بنا مباشرة.",
       waBtn: "واتساب",
       emailBtn: "إيميل",
       callBtn: "اتصال",
-      stepTag: "الخطوة 01 من 01 · استقبال تنفيذي",
+      stepTag: "الخطوة 01 من 01 · ملخص تنفيذي",
+      disclosure: "يجهّز النموذج رسالة جاهزة للإرسال عبر WhatsApp أو البريد الإلكتروني. اضغط إرسال هناك. لا يُحفظ شيء على هذا الموقع.",
       nameLbl: "الاسم الكامل",
       namePh: "اكتب اسمك الكامل",
       companyLbl: "اسم الشركة / العلامة التجارية",
@@ -687,24 +687,24 @@ const COPY = {
       markets: ["مصر", "السعودية / الإمارات / الخليج", "الأردن / إقليمي"],
       waLbl: "رقم الواتساب (WhatsApp)",
       modeLbl: "كيف تفضّل أن تبدأ؟",
-      auditTitle: "التشخيص الرباعي الكامل للأعمال",
+      auditTitle: "تشخيص الأعمال",
       auditBadge: "موصى به",
-      auditSub: "نُسمّي التسربات أولاً، ثم عرض محدد النطاق.",
-      directTitle: "طلب خدمة محددة مباشرة",
+      auditSub: "نقيس التسرب أولاً، ثم نكتب النطاق بناءً على الأدلة.",
+      directTitle: "خدمة محددة",
       directBadge: "مسار سريع",
-      directSub: "تعرف المخرج المحدد. أخبرنا به.",
+      directSub: "تعرف المخرج المطلوب. أخبرنا به.",
       delivLbl: "حدّد المخرجات التي تحتاجها",
       delivHint: "اختر كل ما ينطبق.",
-      pulseAttached: "نتائج فحص التسرب المرفقة:",
-      submit: "إرسال الملخص",
-      submittedTitle: "تم تجهيز الملخص التنفيذي",
-      submittedBody: "أرسل ملخصك المنظّم مباشرة إلى Wiz و Nux عبر واتساب أو البريد الإلكتروني، أو اتصل بنا مباشرة.",
+      pulseAttached: "فحص التسرب المرفق:",
+      submit: "تجهيز الملخص للإرسال",
+      submittedTitle: "ملخصك جاهز.",
+      submittedBody: "اختر WhatsApp أو البريد الإلكتروني أدناه واضغط إرسال ليصل ملخصك إلى المؤسسين، أو اتصل بنا مباشرة.",
       openWa: "إرسال الملخص عبر WhatsApp",
       privacy: "ملخصك يبقى مع المؤسسين. لا قوائم بريدية ولا إعادة بيع.",
-      policy: "كل عرض فني ومالي يُصمّم خصيصاً بعد التشخيص — لا باقات جاهزة ولا قوائم أسعار عامة. التنفيذ بالكامل تحت فاتورة WIZNUX موحّدة.",
+      policy: "كل عرض يُكتب لشركتك بعد التشخيص. لا باقات جاهزة ولا قوائم أسعار معلنة. فاتورة WIZNUX واحدة.",
     },
     footer: {
-      desc: "شريك حلول أعمال يبدأ بالخدمة عبر النمو والتشغيل والبيانات. تشخيص واحد، فاتورة واحدة، وفريق واحد مسؤول.",
+      desc: "شريك يبدأ بالخدمة في النمو والتشغيل والبيانات للشركات التي يديرها أصحابها في المنطقة. تشخيص واحد، نطاق واحد، فاتورة واحدة.",
       sectionsTitle: "الأقسام",
       sectorsLink: "القطاعات",
       contactTitle: "تواصل",
@@ -722,21 +722,20 @@ const COPY = {
 
 function renderFormattedText(text: string) {
   // Longest / multi-word phrases first: "Power BI" must win over a bare "BI",
-  // and parenthesised tokens stay whole so bidi never splits the brackets
-  // from their Latin term (which flipped "Power BI" into "BI Power" in /ar).
-  const regex = /(\(40x–90x\)|\(CPQL\)|\(SOPs\)|\(Enterprise WFM\)|\(D2C\)|Power BI|Looker|40x–90x|54\+|GA4 \/ Meta CAPI|Meta CAPI|GA4|Enterprise WFM|WhatsApp و CRM|WhatsApp|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|WIZNUX|Wiz|Nux|\bBI\b)/g;
+  // and Arabic-joined pairs stay whole so bidi never splits them
+  // (which flipped "Power BI" into "BI Power" in /ar).
+  const regex =
+    /(\(CPQL\)|\(SOPs\)|\(Enterprise WFM\)|WhatsApp و CRM|Power BI و Looker|GA4 و GTM|Enterprise WFM|Power BI|Looker|Meta CAPI|CAPI|WhatsApp|GA4|GTM|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|54\+|WIZNUX|Wiz|Nux|\bBI\b)/g;
   const parts = text.split(regex);
-  return parts.map((part, i) => {
-    if (regex.test(part)) {
-      regex.lastIndex = 0;
-      return (
-        <span key={i} dir="ltr" className="inline-block whitespace-nowrap">
-          {part}
-        </span>
-      );
-    }
-    return <React.Fragment key={i}>{part}</React.Fragment>;
-  });
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} dir="ltr" className="inline-block whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
 }
 
 function renderPulseText(text: string) {
@@ -761,7 +760,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const [cmdQuery, setCmdQuery] = useState("");
   const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
 
-  // Leak Pulse: opens live at 67% · LEAKING (2 of 6)
+  // Leak check: starts empty, nothing preselected before the visitor clicks
   const [selectedLeaks, setSelectedLeaks] = useState<LeakId[]>(DEFAULT_LEAKS);
 
   // Conversion Gate: defaults to Full 4-Pillar Business Audit
@@ -887,19 +886,12 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
     );
   };
 
-  // Leak Pulse Score Calculation
+  // Leak check: factual counts only, no health score or grade
   const leakCount = selectedLeaks.length;
-  const healthScore = Math.round(((12 - leakCount) / 12) * 100);
-  const pulseStatus =
-    leakCount === 0
-      ? { badge: t.pulse.statusHealthy }
-      : leakCount <= 4
-      ? { badge: t.pulse.statusLeaking }
-      : { badge: t.pulse.statusCritical };
 
   const trackScores = t.pulse.groups.map((group) => {
     const count = group.items.filter((item) => selectedLeaks.includes(item.id)).length;
-    return { track: group.track, count, score: Math.round(((4 - count) / 4) * 100) };
+    return { track: group.track, count };
   });
 
   const trackNames: Record<number, string> = isAr
@@ -907,18 +899,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
     : { 1: "Track 01 (Growth)", 2: "Track 02 (Operations)", 3: "Track 03 (Visibility)" };
 
   const recommendedSequence =
-    leakCount === 0
-      ? isAr
-        ? "الخطوة 00 · التشخيص الرباعي"
-        : "Step 00 · 4-Pillar Audit"
-      : trackScores
-          .filter((track) => track.count > 0)
-          .sort((a, b) => b.count - a.count || a.track - b.track)
-          .map((track) => trackNames[track.track])
-          .join(" → ");
+    trackScores
+      .filter((track) => track.count > 0)
+      .sort((a, b) => b.count - a.count || a.track - b.track)
+      .map((track) => trackNames[track.track])
+      .join(" → ");
 
   const diagnosis = (() => {
-    if (leakCount === 0) return t.pulse.msgHealthy;
+    if (leakCount === 0) return t.pulse.msgNone;
     const maxCount = Math.max(...trackScores.map((track) => track.count));
     const leaders = trackScores.filter((track) => track.count === maxCount);
     if (leaders.length !== 1) return t.pulse.msgMixed;
@@ -948,13 +936,15 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       `Company: ${company || "-"}`,
       `Market: ${market || "-"}`,
       `WhatsApp: ${whatsapp || "-"}`,
-      `Path: ${entryMode === "audit" ? "Full 4-Pillar Business Audit" : "Direct Specific Service"}`,
+      `Path: ${entryMode === "audit" ? "Business audit" : "Specific service"}`,
       chosenDeliverables.length > 0 ? `Deliverables: ${chosenDeliverables.join(", ")}` : "",
-      attachedPulse.length > 0 ? `Leak Pulse (${healthScore}%): ${attachedPulse.join(" | ")}` : "",
+      attachedPulse.length > 0
+        ? `Leak check (${attachedPulse.length} of 12): ${attachedPulse.join(" | ")}`
+        : "",
     ].filter(Boolean);
 
     const body = lines.join("\n");
-    const subject = `WIZNUX Executive Brief — ${company || fullName || "New Inquiry"}`;
+    const subject = `WIZNUX Executive Brief | ${company || fullName || "New Inquiry"}`;
     setSubmittedLinks({
       wa: `https://wa.me/201119854494?text=${encodeURIComponent(body)}`,
       email: `mailto:hello@wiznux.xyz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
@@ -1007,9 +997,9 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
     );
   }, [t, cmdQuery, isAr]);
 
-  // SVG Ring Math (radius = 42 -> circumference = 263.89)
+  // SVG Ring Math (radius = 42 -> circumference = 263.89). Arc fills as symptoms are named.
   const ringCircumference = 2 * Math.PI * 42;
-  const ringOffset = ringCircumference * (1 - healthScore / 100);
+  const ringOffset = ringCircumference * (1 - leakCount / 12);
 
   return (
     <div
@@ -1183,12 +1173,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </button>
                   <button
                     type="button"
-                    onClick={() => goToIntake("direct")}
+                    onClick={() => scrollToSection("pulse")}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-zinc-700 bg-[#141418] text-white text-sm font-medium hover:border-white transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaSecondary}</span>
                   </button>
                 </div>
+
+                <p className="mt-4 text-xs text-zinc-400">{t.hero.icp}</p>
               </div>
 
               {/* Desktop logo stage — fills the open space beside the headline */}
@@ -1234,11 +1226,8 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               ))}
             </div>
 
-            {/* Single Hero Slogan Strip + Read Diagnosis */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400">
-              <span className="uppercase tracking-[0.2em] font-medium text-zinc-300">
-                {t.hero.slogan}
-              </span>
+            {/* Read Diagnosis */}
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-4 text-xs text-zinc-400">
               <button
                 type="button"
                 onClick={() => scrollToSection("problem")}
@@ -1492,8 +1481,8 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
             {/* Tier 1: 3 dedicated track cards, 4 pinpoints each */}
             <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-5">
               {t.pulse.groups.map((grp) => {
-                const trackScore = trackScores.find((score) => score.track === grp.track)?.score ?? 100;
-                const leaking = trackScore < 100;
+                const trackCount = trackScores.find((score) => score.track === grp.track)?.count ?? 0;
+                const leaking = trackCount > 0;
                 return (
                   <div
                     key={grp.track}
@@ -1507,18 +1496,18 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                           {grp.label}
                         </p>
                         <span
-                          dir="ltr"
-                          className={`wz-ltr-mono text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${
-                            leaking ? "bg-[#09090B] text-white" : "bg-zinc-100 text-zinc-600"
-                          }`}
+                          dir={isAr ? "rtl" : "ltr"}
+                          className={`text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${
+                            isAr ? "" : "wz-ltr-mono"
+                          } ${leaking ? "bg-[#09090B] text-white" : "bg-zinc-100 text-zinc-600"}`}
                         >
-                          {trackScore}%
+                          {trackCount} {t.pulse.trackOf}
                         </span>
                       </div>
                       <div className="mt-3 h-[3px] w-full rounded-full bg-zinc-200 overflow-hidden">
                         <div
                           className="h-full bg-[#09090B] transition-all duration-500 ease-out"
-                          style={{ width: `${trackScore}%` }}
+                          style={{ width: `${(trackCount / 4) * 100}%` }}
                         />
                       </div>
                     </div>
@@ -1585,47 +1574,43 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                       />
                     </svg>
                     <span
-                      dir="ltr"
-                      className="wz-ltr-mono absolute inset-0 flex items-center justify-center text-lg font-bold text-white"
+                      dir={isAr ? "rtl" : "ltr"}
+                      className={`absolute inset-0 flex items-center justify-center text-base font-bold text-white ${
+                        isAr ? "" : "wz-ltr-mono"
+                      }`}
                     >
-                      {healthScore}%
+                      {isAr ? (
+                        <span className="inline-flex items-center gap-1">
+                          <span>{leakCount}</span>
+                          <span>{t.pulse.countOf}</span>
+                        </span>
+                      ) : (
+                        <span>
+                          {leakCount} {t.pulse.countOf}
+                        </span>
+                      )}
                     </span>
                   </div>
                   <div className="space-y-1.5 min-w-0">
                     <span className="block text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-                      {t.pulse.healthLabel}
+                      {t.pulse.countLabel}
                     </span>
-                    <span
-                      dir="ltr"
-                      className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded border border-zinc-700 bg-[#141418] text-white"
-                    >
-                      {healthScore}% · {pulseStatus.badge}
-                    </span>
-                    <p className="text-xs text-zinc-400">
-                      <span>{t.pulse.selectedLabel} </span>
-                      <span className="font-semibold text-white">
-                        {isAr ? (
-                          <span className="inline-flex items-center gap-1">
-                            <span>{leakCount}</span>
-                            <span>من</span>
-                            <span>12</span>
-                          </span>
-                        ) : (
-                          <span dir="ltr" className="wz-ltr-mono">
-                            {leakCount} / 12
-                          </span>
-                        )}
+                    {leakCount === 0 && (
+                      <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded border border-zinc-700 bg-[#141418] text-white">
+                        {t.pulse.notChecked}
                       </span>
-                    </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="lg:col-span-5 space-y-1.5">
                   <p className="text-sm text-zinc-200 leading-relaxed">{diagnosis}</p>
-                  <p className="text-xs text-zinc-400">
-                    <span>{t.pulse.recPrefix} </span>
-                    <span className="text-white font-medium">{recommendedSequence}</span>
-                  </p>
+                  {leakCount > 0 && (
+                    <p className="text-xs text-zinc-400">
+                      <span>{t.pulse.recPrefix} </span>
+                      <span className="text-white font-medium">{recommendedSequence}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-center gap-2.5">
@@ -1952,7 +1937,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 <div className="mt-5 p-4 rounded-lg border border-zinc-200 bg-[#FAFAFA] text-xs space-y-1.5">
                   <div className="flex items-center justify-between font-semibold text-[#09090B]">
                     <span>
-                      {t.intake.pulseAttached} ({healthScore}%)
+                      {t.intake.pulseAttached} ({attachedPulse.length} {t.pulse.countOf})
                     </span>
                     <button
                       type="button"
@@ -2181,6 +2166,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </button>
                 )}
 
+                <p className="text-xs text-zinc-500 text-center leading-relaxed">{t.intake.disclosure}</p>
                 <p className="text-xs text-zinc-500 text-center">{t.intake.privacy}</p>
               </form>
             </div>
@@ -2210,9 +2196,6 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 </span>
               </div>
               <p className="text-sm text-zinc-400 leading-relaxed max-w-md">{t.footer.desc}</p>
-              <p className="text-xs uppercase tracking-[0.2em] text-zinc-300 font-medium pt-1">
-                {t.hero.slogan}
-              </p>
             </div>
 
             <div className="md:col-span-3 space-y-2.5">

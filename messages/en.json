@@ -1,16 +1,16 @@
 {
   "meta": {
     "name": "WIZNUX Business Solutions",
-    "title": "WIZNUX Business Solutions — Growth, Operations & Data Systems Partner (Egypt · GCC · Jordan)",
-    "description": "WIZNUX is a service-first business solutions partner for Egypt, the GCC and Jordan. A 45-minute executive audit names your revenue leaks across growth, operations and data, then one scoped team fixes them under one invoice.",
-    "ogAlt": "WIZNUX Business Solutions — Stop Revenue Leaks Across Growth, Operations & Data",
+    "title": "WIZNUX Business Solutions | Growth, Operations and Data for Owner-Run Businesses (Egypt · GCC · Jordan)",
+    "description": "WIZNUX measures where owner-run businesses in Egypt, the GCC and Jordan lose cash across growth, operations and data, then fixes only those leaks under one invoice. Start with a 45-minute audit with both founders.",
+    "ogAlt": "WIZNUX Business Solutions | Growth, operations and data for owner-run businesses",
     "slogan": "Sustain · Optimize · Grow Revenue",
     "markets": "Egypt · GCC · Jordan"
   },
   "nav": {
     "problem": "The Problem",
     "tracks": "3-Track System",
-    "pulse": "Leak Pulse",
+    "pulse": "Leak Check",
     "sectors": "Sectors",
     "how": "How We Work",
     "founders": "Founders",
@@ -122,13 +122,13 @@
         "code": "Track 01",
         "tag": "Acquisition",
         "title": "Acquisition & Demand Systems",
-        "lead": "The Butterfly · Nux",
+        "lead": "Nux · Growth & Brand",
         "sub": "Turn ad spend into qualified, boardroom-ready conversations.",
         "body": "Brand, demand and paid media engineered as one funnel — so the first conversation a buyer has with you is already the right one.",
         "services": [
           "Brand identity & commercial positioning",
           "Conversion website / landing system",
-          "Content & video storytelling (40x–90x)",
+          "Content and video storytelling",
           "Paid media & full-funnel demand"
         ],
         "scope": "Scope Track"
@@ -139,7 +139,7 @@
         "code": "Track 02",
         "tag": "Operations",
         "title": "Operations & Automation Systems",
-        "lead": "The Wolf · Wiz",
+        "lead": "Wiz · Systems & Data",
         "sub": "Close the gap between a lead arriving and money collected.",
         "body": "WhatsApp, CRM and quoting rebuilt around how the business actually runs — without adding headcount to absorb the chaos.",
         "services": [
@@ -156,7 +156,7 @@
         "code": "Track 03",
         "tag": "Data",
         "title": "Attribution & Executive BI",
-        "lead": "The Wolf · Wiz",
+        "lead": "Wiz · Systems & Data",
         "sub": "See true cost per qualified lead and live margin.",
         "body": "Server-side attribution and executive dashboards that survive an audit — one number the founders and the finance lead both trust.",
         "services": [
@@ -170,24 +170,24 @@
     ]
   },
   "pulse": {
-    "kicker": "04 // 30-Second Leak Pulse",
-    "title": "How Much Revenue Is Leaking Right Now?",
-    "sub": "Toggle the symptoms you recognise. The Operating Health Ring scores the pattern live, then carries your selection straight into Executive Intake.",
+    "kicker": "04 // 30-Second Leak Check",
+    "title": "Where Is Revenue Leaking Right Now?",
+    "sub": "Select every symptom you recognise from your week. Your selection attaches straight to your brief, with nothing stored on this site.",
     "hint": "Select every symptom that sounds like your week.",
-    "selectedLabel": "Symptoms selected",
+    "selectedLabel": "Symptoms named",
     "of": "of",
-    "ringLabel": "Operating Health",
-    "ringUnit": "%",
-    "statusLabel": "Status",
+    "ringLabel": "Symptoms named",
+    "ringUnit": "/ 12",
+    "statusLabel": "Symptoms named",
     "status": {
-      "healthy": "HEALTHY",
-      "leaking": "LEAKING",
-      "critical": "CRITICAL"
+      "healthy": "NOT CHECKED",
+      "leaking": "SYMPTOMS NAMED",
+      "critical": "SYMPTOMS NAMED"
     },
     "statusNote": {
-      "healthy": "No symptoms selected. Start with the audit to confirm it holds.",
-      "leaking": "Revenue is escaping between systems. Step 00 will price the fix.",
-      "critical": "Multiple systems are failing together. This is a margin emergency, not a marketing problem."
+      "healthy": "No symptoms selected yet. Select any that sound like your week.",
+      "leaking": "Leaks span connected tracks. Step 00 isolates which one to fix first.",
+      "critical": "Leaks span several tracks. Step 00 isolates which one to fix first."
     },
     "groups": {
       "track-01": "Track 01 · Acquisition",
@@ -226,10 +226,10 @@
         "label": "CRM and sales data in separate silos"
       }
     ],
-    "defaultIds": ["capi", "after-hours"],
+    "defaultIds": [],
     "reset": "Reset",
-    "cta": "Send This Leak Pulse to Executive Intake",
-    "note": "Attaches your selected symptoms to the brief. Nothing is sent until you submit."
+    "cta": "Attach Selection to Brief",
+    "note": "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send."
   },
   "sectors": {
     "kicker": "04 // Sectors We Diagnose",
@@ -363,14 +363,14 @@
       { "id": "analytics", "label": "GA4 / Meta CAPI & Executive BI Dashboard" },
       { "id": "custom", "label": "Custom Operational System" }
     ],
-    "pulseLabel": "Leak Pulse attached",
+    "pulseLabel": "Leak check attached",
     "pulseRemove": "Remove",
-    "submit": "Submit Brief",
-    "sending": "Submitting…",
+    "submit": "Prepare Brief to Send",
+    "sending": "Preparing…",
     "alt": "Prefer to talk first?",
-    "note": "Every proposal is custom-scoped post-audit — no generic packages or public price lists. Delivered under one unified WIZNUX invoice.",
+    "note": "Every proposal is scoped after diagnosis. No generic packages, no public price lists. One WIZNUX invoice.",
     "privacy": "Your brief stays with the founders. No lists, no resale.",
-    "step": "Step 01 of 01 · Executive intake",
+    "step": "Step 01 of 01 · Executive brief",
     "errors": {
       "required": "Required.",
       "short": "Too short — add a little more.",

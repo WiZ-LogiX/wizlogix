@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "WIZNUX Business Solutions — Growth, Operations & Data Systems Partner";
+  "WIZNUX Business Solutions | Growth, operations and data for owner-run businesses";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -77,17 +77,17 @@ export default function OpengraphImage() {
               color: "#A1A1AA",
             }}
           >
-            Service-First Business Solutions Partner
+            Growth, Operations and Data for Owner-Run Businesses
           </div>
           <div
             style={{
-              fontSize: 66,
-              lineHeight: 1.04,
-              letterSpacing: -2.4,
+              fontSize: 54,
+              lineHeight: 1.06,
+              letterSpacing: -1.8,
               maxWidth: 940,
             }}
           >
-            Stop Revenue Leaks Across Growth, Operations & Data.
+            Agencies sell clicks. Developers sell code. Neither owns your margin.
           </div>
         </div>
 
