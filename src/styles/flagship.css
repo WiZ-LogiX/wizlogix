@@ -190,7 +190,7 @@ body {
 .wz-marquee-track {
   display: flex;
   width: max-content;
-  animation: wzMarquee 26s linear infinite;
+  animation: wzMarquee 150s linear infinite;
 }
 
 [dir="rtl"] .wz-marquee-track {

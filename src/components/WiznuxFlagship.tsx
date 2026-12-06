@@ -81,8 +81,26 @@ const COPY = {
       sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX measures the leaks first, then fixes only those.",
       ctaPrimary: "Get the leak audit",
       ctaSecondary: "Check your leaks in 30 seconds",
-      icp: "For owner-run businesses of 5 to 50 people in Egypt, the GCC, and Jordan.",
-      markets: ["EGYPT", "SAUDI ARABIA", "UAE", "KUWAIT", "OMAN", "JORDAN"],
+      icp: "For businesses that outgrew WhatsApp and Excel, and have no patience for slow, complex systems.",
+      icpGeo: "In Egypt, the GCC, and Jordan.",
+      services: [
+        "4-Pillar Business Audit",
+        "Offer & BD Strategy",
+        "Brand Identity & B2B Profiles",
+        "Conversion Websites",
+        "Bilingual Video & Content",
+        "Paid Media & Social",
+        "WhatsApp & CRM Automation",
+        "Sales Pipeline & Follow-Up",
+        "Operations & SOPs",
+        "Quote-to-Delivery Systems",
+        "Custom Operational Software",
+        "GA4 & GTM Tracking",
+        "Server-Side Meta CAPI",
+        "CPQL & Margin Attribution",
+        "Sales Rep Scorecards",
+        "Power BI & Looker Dashboards",
+      ],
       kpis: [
         { val: "45", unit: "MIN", desc: "Audit with both founders" },
         { val: "35", unit: "CHECKS", desc: "10 async, 25 live" },
@@ -408,8 +426,26 @@ const COPY = {
       sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدوياً على Excel. تقارير تصل بعد أن يكون المال قد خرج. تقيس WIZNUX التسرب أولاً، ثم تعالج هذه المواضع فقط.",
       ctaPrimary: "احصل على تشخيص التسرب",
       ctaSecondary: "افحص تسرباتك في 30 ثانية",
-      icp: "للشركات التي يديرها أصحابها (من 5 إلى 50 موظفاً) في مصر والخليج والأردن.",
-      markets: ["مصر", "السعودية", "الإمارات", "الكويت", "عُمان", "الأردن"],
+      icp: "للشركات التي كبرت على WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة.",
+      icpGeo: "في مصر والخليج والأردن.",
+      services: [
+        "التشخيص الرباعي للأعمال",
+        "استراتيجية العرض وتطوير الأعمال",
+        "هوية العلامة وملفات B2B",
+        "مواقع مبنية للتحويل",
+        "محتوى وفيديو بلغتين",
+        "الإعلانات المدفوعة والسوشيال",
+        "أتمتة WhatsApp و CRM",
+        "مسار المبيعات والمتابعة",
+        "تحسين العمليات وإجراءات SOPs",
+        "أنظمة التسعير للتسليم",
+        "برمجيات تشغيل مخصصة",
+        "تتبع GA4 و GTM",
+        "إسناد Meta CAPI من الخادم",
+        "قياس تكلفة العميل والهامش",
+        "بطاقات أداء المناديب",
+        "لوحات Power BI و Looker",
+      ],
       kpis: [
         { val: "45", unit: "دقيقة", desc: "جلسة تشخيص مع المؤسسين" },
         { val: "35", unit: "فحصاً", desc: "10 مسبقة و25 مباشرة" },
@@ -725,7 +761,7 @@ function renderFormattedText(text: string) {
   // and Arabic-joined pairs stay whole so bidi never splits them
   // (which flipped "Power BI" into "BI Power" in /ar).
   const regex =
-    /(\(CPQL\)|\(SOPs\)|\(Enterprise WFM\)|WhatsApp و CRM|Power BI و Looker|GA4 و GTM|Enterprise WFM|Power BI|Looker|Meta CAPI|CAPI|WhatsApp|GA4|GTM|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|54\+|WIZNUX|Wiz|Nux|\bBI\b)/g;
+    /(\(CPQL\)|\(SOPs\)|\(Enterprise WFM\)|WhatsApp و Excel|WhatsApp و CRM|Power BI و Looker|GA4 و GTM|Enterprise WFM|Power BI|Looker|Meta CAPI|CAPI|WhatsApp|GA4|GTM|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|54\+|WIZNUX|Wiz|Nux|\bBI\b)/g;
   const parts = text.split(regex);
   return parts.map((part, i) =>
     i % 2 === 1 ? (
@@ -1188,7 +1224,12 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </button>
                 </div>
 
-                <p className="mt-4 text-xs text-zinc-400">{t.hero.icp}</p>
+                <div className="mt-4 max-w-2xl">
+                  <p className="text-xs sm:text-sm text-zinc-100 font-medium leading-relaxed">
+                    {renderFormattedText(t.hero.icp)}
+                  </p>
+                  <p className="text-xs text-zinc-400 mt-1 tracking-wide">{t.hero.icpGeo}</p>
+                </div>
               </div>
 
               {/* Desktop logo stage — fills the open space beside the headline */}
@@ -1203,17 +1244,20 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               </div>
             </div>
 
-            {/* Regional Market Strip */}
+            {/* Services Marquee Strip */}
             <div className="mt-12 border-y border-zinc-800/90 py-3 overflow-hidden">
               <div className="wz-marquee-track gap-8 text-xs text-zinc-400 uppercase tracking-[0.18em]">
-                {[...t.hero.markets, ...t.hero.markets, ...t.hero.markets, ...t.hero.markets].map(
-                  (m, idx) => (
-                    <span key={idx} className="inline-flex items-center gap-8">
-                      <span>{m}</span>
-                      <span className="text-zinc-700">/</span>
-                    </span>
-                  )
-                )}
+                {[
+                  ...t.hero.services,
+                  ...t.hero.services,
+                  ...t.hero.services,
+                  ...t.hero.services,
+                ].map((s, idx) => (
+                  <span key={idx} className="inline-flex items-center gap-8 whitespace-nowrap">
+                    <span className="whitespace-nowrap">{renderFormattedText(s)}</span>
+                    <span className="text-zinc-700">/</span>
+                  </span>
+                ))}
               </div>
             </div>
 
