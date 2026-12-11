@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowDown,
@@ -933,6 +932,22 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
     scrollToSection("intake");
   };
 
+  // The audit page hands off with ?intent=audit: open the brief in audit mode once,
+  // after the first paint so #intake is laid out, then drop the param so a refresh or a
+  // back-navigation does not re-trigger it.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("intent") !== "audit") return;
+    url.searchParams.delete("intent");
+    const cleaned = `${url.pathname}${url.search}${url.hash}`;
+    const frame = window.requestAnimationFrame(() => {
+      goToIntake("audit");
+      window.history.replaceState(null, "", cleaned);
+    });
+    return () => window.cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount only: the intent is consumed here
+  }, []);
+
   const toggleLeak = (id: LeakId) => {
     setSelectedLeaks((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -1147,12 +1162,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
             </div>
 
             {wideHeader ? (
-              <Link
-                href={`/${locale}/audit`}
-                className="inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
+              <button
+                type="button"
+                onClick={() => goToIntake("audit")}
+                className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
               >
                 {t.bookAudit}
-              </Link>
+              </button>
             ) : null}
 
             <button
@@ -1179,13 +1195,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 {item.label}
               </button>
             ))}
-            <Link
-              href={`/${locale}/audit`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold text-center block"
+            <button
+              type="button"
+              onClick={() => goToIntake("audit")}
+              className="w-full mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
             >
               {t.hero.ctaPrimary}
-            </Link>
+            </button>
           </div>
         )}
       </header>
@@ -1223,13 +1239,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href={`/${locale}/audit`}
+                  <button
+                    type="button"
+                    onClick={() => goToIntake("audit")}
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaPrimary}</span>
                     <DirArrow className="w-4 h-4" />
-                  </Link>
+                  </button>
                   <button
                     type="button"
                     onClick={() => scrollToSection("pulse")}
@@ -1416,13 +1433,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                     ))}
                   </div>
 
-                  <Link
-                    href={`/${locale}/audit`}
+                  <button
+                    type="button"
+                    onClick={() => goToIntake("audit")}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
                   >
                     <span>{t.tracks.step00.cta}</span>
                     <DirArrow className="w-4 h-4" />
-                  </Link>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1811,13 +1829,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </ol>
                 </div>
 
-                <Link
-                  href={`/${locale}/audit`}
+                <button
+                  type="button"
+                  onClick={() => goToIntake("audit")}
                   className="relative z-10 mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-[#09090B] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors cursor-pointer"
                 >
                   <span>{t.how.pathA.cta}</span>
                   <DirArrow className="w-4 h-4" />
-                </Link>
+                </button>
               </article>
 
               {/* Path B: Obsidian Bordered Card */}

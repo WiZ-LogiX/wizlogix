@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AuditForm } from "@/components/islands/AuditForm";
 import { isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { site } from "@/lib/site";
@@ -103,7 +102,7 @@ export default async function AuditPage({ params }: PageProps) {
       </header>
 
       <main id="main">
-        {/* Hero: one focal point — the URL field, above the fold on both sizes */}
+        {/* Hero: the offer and its one action. The brief itself lives at #intake on the main site. */}
         <section
           data-tone="dark"
           className="bg-[#09090B] text-white border-b border-zinc-800"
@@ -123,8 +122,13 @@ export default async function AuditPage({ params }: PageProps) {
               </p>
             </div>
 
-            <div className="mt-7 lg:mt-8 max-w-2xl">
-              <AuditForm locale={locale} t={a} />
+            <div className="mt-7 lg:mt-8">
+              <Link
+                href={`/${locale}?intent=audit#intake`}
+                className="inline-flex min-h-12 items-center justify-center px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors"
+              >
+                {a.cta}
+              </Link>
             </div>
           </div>
         </section>
@@ -187,7 +191,7 @@ export default async function AuditPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Honesty note and closing line */}
+        {/* The honesty note */}
         <section className="bg-[#FAFAFA] text-[#09090B] py-16 lg:py-24">
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl border-s-2 border-[#09090B] ps-5 sm:ps-6">
@@ -198,24 +202,6 @@ export default async function AuditPage({ params }: PageProps) {
                 {a.honest.title}
               </h2>
               <p className="mt-3 text-base text-zinc-700 leading-relaxed">{a.honest.body}</p>
-            </div>
-
-            <div className="mt-12 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 border-t border-zinc-200 pt-6">
-              <span className="text-sm text-zinc-600">{a.closing.line}</span>
-              <a
-                href={`mailto:${site.email}`}
-                dir="ltr"
-                className="wz-ltr-mono text-sm font-medium text-[#09090B] underline underline-offset-4 decoration-zinc-300 hover:decoration-[#09090B] transition-colors"
-              >
-                {site.email}
-              </a>
-              <a
-                href={`tel:+${site.whatsapp}`}
-                dir="ltr"
-                className="wz-ltr-mono text-sm font-medium text-[#09090B] underline underline-offset-4 decoration-zinc-300 hover:decoration-[#09090B] transition-colors"
-              >
-                {a.closing.wa}
-              </a>
             </div>
           </div>
         </section>

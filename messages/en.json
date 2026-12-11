@@ -404,39 +404,8 @@
     "brandSub": "BUSINESS SOLUTIONS",
     "h1Line1": "Send one URL.",
     "h1Line2": "Get the teardown back.",
-    "intro": "Paste your website address. A founder reads the page and writes down what it leaks and what we would fix first.",
-    "form": {
-      "kicker": "The site you want read",
-      "urlLabel": "Website URL",
-      "urlPlaceholder": "yourbrand.com",
-      "urlError": "Add a website address with a domain, like yourbrand.com.",
-      "nameLabel": "Your name",
-      "nameError": "Add the name we should address the teardown to.",
-      "waLabel": "WhatsApp number",
-      "waPlaceholder": "+20 100 000 0000",
-      "waError": "Add a number we can send the teardown to on WhatsApp.",
-      "emailLabel": "Email",
-      "emailOptional": "optional",
-      "emailPlaceholder": "name@company.com",
-      "emailError": "That email address looks incomplete.",
-      "noteLabel": "What should the teardown look at first?",
-      "noteOptional": "optional",
-      "notePlaceholder": "One thing you want checked first",
-      "previewLabel": "Ready to send",
-      "disclosure": "Nothing is stored on this site. This opens WhatsApp with the message ready. You press send there.",
-      "sendWa": "Send on WhatsApp",
-      "sendMail": "Send by email instead"
-    },
-    "msg": {
-      "title": "WIZNUX Free Site Teardown",
-      "site": "Site",
-      "name": "Name",
-      "whatsapp": "WhatsApp",
-      "email": "Email",
-      "first": "First look",
-      "empty": "-",
-      "subject": "Free site teardown — {site}"
-    },
+    "intro": "Send your website address. A founder reads the page and writes down what it leaks and what we would fix first.",
+    "cta": "Start the free teardown",
     "what": {
       "eyebrow": "WHAT YOU GET",
       "title": "Three things come back.",
@@ -465,7 +434,7 @@
         {
           "num": "01",
           "title": "You send the URL",
-          "body": "Paste the address into the form on this page and send it on WhatsApp."
+          "body": "Paste the address into the brief form and send it on WhatsApp."
         },
         {
           "num": "02",
@@ -484,11 +453,7 @@
       "title": "Free is free.",
       "body": "It is free. A founder reads it, not a template. It is not a proposal and no rate card comes with it."
     },
-    "REPLY_WINDOW": "A founder reads your site and sends the teardown back to you on WhatsApp.",
-    "closing": {
-      "line": "Questions before you send?",
-      "wa": "+20 111 985 4494"
-    }
+    "REPLY_WINDOW": "A founder reads your site and sends the teardown back to you on WhatsApp."
   },
   "foot": {
     "blurb": "A service-first business solutions partner for growth, operations and data. One diagnosis, one invoice, one accountable team.",
