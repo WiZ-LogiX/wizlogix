@@ -419,13 +419,13 @@ const COPY = {
       { id: "how", label: "كيف نعمل" },
       { id: "founders", label: "المؤسسان" },
     ],
-    bookAudit: "احصل على تشخيص التسرب",
+    bookAudit: "احصل على تدقيق التسريبات",
     hero: {
       eyebrow: "النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
       h1Line1: "وكالات التسويق تبيع النقرات. المبرمجون يبيعون الكود.",
       h1Line2: "ولا أحد يحمي هامش ربحك.",
       sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدوياً على Excel. تقارير تصل بعد أن يكون المال قد خرج. تقيس WIZNUX التسرب أولاً، ثم تعالج هذه المواضع فقط.",
-      ctaPrimary: "احصل على تشخيص التسرب",
+      ctaPrimary: "احصل على تدقيق التسريبات",
       ctaSecondary: "افحص تسرباتك في 30 ثانية",
       icp: "للشركات التي تجاوزت مرحلة WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة.",
       icpGeo: "في مصر والخليج والأردن.",
@@ -498,7 +498,7 @@ const COPY = {
           { idx: "03", text: "25 فحصاً تشغيلياً مباشراً" },
           { idx: "04", text: "بطاقة تسرب الإيراد من صفحتين وخارطة طريق" },
         ],
-        cta: "احصل على تشخيص التسرب",
+        cta: "احصل على تدقيق التسريبات",
       },
       items: [
         {
@@ -656,7 +656,7 @@ const COPY = {
           "02 10 فحوصات مسبقة و25 فحصاً تشغيلياً مباشراً",
           "03 بطاقة تسرب الإيراد من صفحتين وعرض بفاتورة واحدة",
         ],
-        cta: "احصل على تشخيص التسرب",
+        cta: "احصل على تدقيق التسريبات",
       },
       pathB: {
         eyebrow: "المسار ب",
@@ -793,6 +793,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [scrollPct, setScrollPct] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [wideHeader, setWideHeader] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
@@ -815,9 +816,11 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const DirArrow = isAr ? ArrowLeft : ArrowRight;
 
   // The route owns the locale: back/forward and direct links re-sync the copy
-  useEffect(() => {
+  const [syncedLocale, setSyncedLocale] = useState<Locale>(initialLocale);
+  if (syncedLocale !== initialLocale) {
+    setSyncedLocale(initialLocale);
     setLocale(initialLocale);
-  }, [initialLocale]);
+  }
 
   // Sync HTML dir/lang + localStorage
   useEffect(() => {
@@ -871,6 +874,17 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
     };
+  }, []);
+
+  // The header CTA only exists where the header has room for it; rendering it
+  // at every width left a hidden copy of the same link in the mobile DOM, ahead
+  // of the visible hero CTA.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const apply = () => setWideHeader(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
   }, []);
 
   // Cmd+K / Ctrl+K Command Palette Shortcut
@@ -1132,12 +1146,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               </button>
             </div>
 
-            <Link
-              href={`/${locale}/audit`}
-              className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
-            >
-              {t.bookAudit}
-            </Link>
+            {wideHeader ? (
+              <Link
+                href={`/${locale}/audit`}
+                className="inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
+              >
+                {t.bookAudit}
+              </Link>
+            ) : null}
 
             <button
               type="button"
@@ -1174,7 +1190,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
         )}
       </header>
 
-      <main className="pt-16">
+      <main id="main" className="pt-16">
         {/* SECTION 01 // OBSIDIAN HERO WITH UNCLIPPED HEADLINE-ALIGNED LOGO SHADOW */}
         <section
           id="top"
@@ -2039,6 +2055,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                     </label>
                     <select
                       required
+                      aria-label={t.intake.marketLbl}
                       value={market}
                       onChange={(e) => setMarket(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"

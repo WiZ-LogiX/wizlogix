@@ -47,6 +47,7 @@ Status: built and proven end to end against a local Resend/CRM stand-in (owner e
 Goal: the site ships only what the v5.0 model sells — a diagnosis and a scoped service engagement.
 - [x] Retire every Syntra / Planum product surface, pricing table and tier framing from the live tree
 - [x] Intake captures market, start path and the eight-service checklist
+- [x] Free site teardown at `/en/audit` and `/ar/audit`, with `/` forwarding to the visitor's locale (`src/app/(root)/page.tsx`, `src/i18n/negotiate.ts`)
 - [ ] Delete the retired v4 files and `src/lib/platforms.ts` (pending approval)
 - [ ] Publish privacy and terms pages once the copy exists
 Acceptance: `grep -ri "syntra\|planum"` over `src` and `messages` returns nothing, and every route in the sitemap renders with no overflow, clipped text or placeholder copy.

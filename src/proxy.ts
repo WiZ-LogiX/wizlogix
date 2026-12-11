@@ -1,33 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
-
-function negotiate(request: NextRequest): Locale {
-  const cookie = request.cookies.get("NEXT_LOCALE")?.value;
-  if (cookie && isLocale(cookie)) return cookie;
-
-  const header = request.headers.get("accept-language") ?? "";
-  const first = header
-    .split(",")
-    .map((part) => part.trim().split(";")[0]?.toLowerCase() ?? "")
-    .find((tag) => tag.startsWith("ar") || tag.startsWith("en"));
-
-  if (first?.startsWith("ar")) return "ar";
-  if (first?.startsWith("en")) return "en";
-  return defaultLocale;
-}
+import { locales } from "@/i18n/config";
+import { negotiateLocale } from "@/i18n/negotiate";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const locale = negotiate(request);
+  const locale = negotiateLocale(
+    request.cookies.get("NEXT_LOCALE")?.value,
+    request.headers.get("accept-language"),
+  );
 
-  if (pathname === "/") {
-    const url = request.nextUrl.clone();
-    url.pathname = `/${locale}`;
-    return NextResponse.redirect(url);
-  }
-
-  const segment = pathname.split("/")[1] ?? "";
+  // `/` belongs to src/app/page.tsx, which performs the locale redirect itself.
+  const segment = pathname.split("/").filter(Boolean)[0] ?? "";
   if (!(locales as readonly string[]).includes(segment)) {
+    if (segment === "") return NextResponse.next();
+
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}${pathname}`;
     const redirect = NextResponse.redirect(url);
