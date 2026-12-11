@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowDown,
@@ -1131,13 +1132,12 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => goToIntake("audit")}
+            <Link
+              href={`/${locale}/audit`}
               className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               {t.bookAudit}
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -1163,13 +1163,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 {item.label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => goToIntake("audit")}
-              className="w-full mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
+            <Link
+              href={`/${locale}/audit`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold text-center block"
             >
               {t.hero.ctaPrimary}
-            </button>
+            </Link>
           </div>
         )}
       </header>
@@ -1207,14 +1207,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => goToIntake("audit")}
+                  <Link
+                    href={`/${locale}/audit`}
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaPrimary}</span>
                     <DirArrow className="w-4 h-4" />
-                  </button>
+                  </Link>
                   <button
                     type="button"
                     onClick={() => scrollToSection("pulse")}
@@ -1401,14 +1400,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => goToIntake("audit")}
+                  <Link
+                    href={`/${locale}/audit`}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
                   >
                     <span>{t.tracks.step00.cta}</span>
                     <DirArrow className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -1797,14 +1795,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </ol>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => goToIntake("audit")}
+                <Link
+                  href={`/${locale}/audit`}
                   className="relative z-10 mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-[#09090B] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors cursor-pointer"
                 >
                   <span>{t.how.pathA.cta}</span>
                   <DirArrow className="w-4 h-4" />
-                </button>
+                </Link>
               </article>
 
               {/* Path B: Obsidian Bordered Card */}

@@ -395,6 +395,101 @@
     "h1": "Start a Business Brief",
     "intro": "Tell us where the business stands. If the leak is unclear, take the audit path — it exists for exactly that."
   },
+  "audit": {
+    "meta": {
+      "title": "Free Site Teardown — WIZNUX Business Solutions",
+      "description": "Send one website address. A founder reads the page and sends back a written teardown: what it leaks, and what we would fix first. Free, no call required."
+    },
+    "eyebrow": "AUDIT // FREE SITE TEARDOWN",
+    "brandSub": "BUSINESS SOLUTIONS",
+    "h1Line1": "Send one URL.",
+    "h1Line2": "Get the teardown back.",
+    "intro": "Paste your website address. A founder reads the page and writes down what it leaks and what we would fix first.",
+    "form": {
+      "kicker": "The site you want read",
+      "urlLabel": "Website URL",
+      "urlPlaceholder": "yourbrand.com",
+      "urlError": "Add a website address with a domain, like yourbrand.com.",
+      "nameLabel": "Your name",
+      "nameError": "Add the name we should address the teardown to.",
+      "waLabel": "WhatsApp number",
+      "waPlaceholder": "+20 100 000 0000",
+      "waError": "Add a number we can send the teardown to on WhatsApp.",
+      "emailLabel": "Email",
+      "emailOptional": "optional",
+      "emailPlaceholder": "name@company.com",
+      "emailError": "That email address looks incomplete.",
+      "noteLabel": "What should the teardown look at first?",
+      "noteOptional": "optional",
+      "notePlaceholder": "One thing you want checked first",
+      "previewLabel": "Ready to send",
+      "disclosure": "Nothing is stored on this site. This opens WhatsApp with the message ready. You press send there.",
+      "sendWa": "Send on WhatsApp",
+      "sendMail": "Send by email instead"
+    },
+    "msg": {
+      "title": "WIZNUX Free Site Teardown",
+      "site": "Site",
+      "name": "Name",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "first": "First look",
+      "empty": "-",
+      "subject": "Free site teardown — {site}"
+    },
+    "what": {
+      "eyebrow": "WHAT YOU GET",
+      "title": "Three things come back.",
+      "items": [
+        {
+          "num": "01",
+          "title": "A written teardown",
+          "body": "Of the page you sent: what it says, what it leaves out, and where a visitor stops."
+        },
+        {
+          "num": "02",
+          "title": "The leaks we would fix first",
+          "body": "In order, each one with the reason it sits where it does."
+        },
+        {
+          "num": "03",
+          "title": "No call required",
+          "body": "The teardown arrives as text. Read it when you want, reply if you want."
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "HOW IT WORKS",
+      "title": "Three steps, no account.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "You send the URL",
+          "body": "Paste the address into the form on this page and send it on WhatsApp."
+        },
+        {
+          "num": "02",
+          "title": "We read the site ourselves",
+          "body": "Both founders go through the page you sent, the way a first-time visitor does."
+        },
+        {
+          "num": "03",
+          "title": "The teardown reaches you",
+          "body": "It arrives on WhatsApp as text. No link to chase, no call to book."
+        }
+      ]
+    },
+    "honest": {
+      "eyebrow": "THE HONEST PART",
+      "title": "Free is free.",
+      "body": "It is free. A founder reads it, not a template. It is not a proposal and no rate card comes with it."
+    },
+    "REPLY_WINDOW": "A founder reads your site and sends the teardown back to you on WhatsApp.",
+    "closing": {
+      "line": "Questions before you send?",
+      "wa": "+20 111 985 4494"
+    }
+  },
   "foot": {
     "blurb": "A service-first business solutions partner for growth, operations and data. One diagnosis, one invoice, one accountable team.",
     "sections": "Sections",

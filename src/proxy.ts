@@ -39,6 +39,14 @@ export function proxy(request: NextRequest) {
     return redirect;
   }
 
+  const diagnostic = pathname.match(/^\/(en|ar)\/diagnostic\/?$/);
+  if (diagnostic) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${diagnostic[1]}/audit`;
+    url.search = "";
+    return NextResponse.redirect(url, 308);
+  }
+
   const response = NextResponse.next();
   if (request.cookies.get("NEXT_LOCALE")?.value !== segment) {
     response.cookies.set("NEXT_LOCALE", segment, {
