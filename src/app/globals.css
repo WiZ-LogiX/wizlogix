@@ -26,8 +26,7 @@
   --color-surface-1: #ffffff;
   --color-on-dark: #ffffff;
 
-  --text-2xs: 0.6875rem;
-  --text-2xs--line-height: 1.5;
+  --text-2xs: 0.6875rem;  --text-2xs--line-height: 1.5;
   --text-lg: 1.0625rem;
   --text-lg--line-height: 1.65;
   --text-xl: 1.25rem;
@@ -72,6 +71,14 @@
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --nav-h: 4rem;
   color-scheme: light;
+
+  /* Same values as Tailwind's zinc-100…500, declared as hex so the computed
+     colour is a plain RGB value rather than a lab() front-end. */
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
 }
 
 @layer base {

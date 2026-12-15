@@ -35,7 +35,7 @@ export function InvertedCtaBand({ locale, t }: Props) {
               <WhatsAppGlyph />
               {t.cta.primary}
             </a>
-            <Link href={`/${locale}/diagnostic`} className="wz-btn wz-btn--dark-outline">
+            <Link href={`/${locale}/audit`} className="wz-btn wz-btn--dark-outline">
               {t.cta.secondary}
               <ArrowUpRight />
             </Link>

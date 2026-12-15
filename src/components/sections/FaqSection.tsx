@@ -27,7 +27,7 @@ export function FaqSection({ locale, t }: Props) {
             {t.diag.intro}
           </p>
           <Link
-            href={`/${locale}/diagnostic`}
+            href={`/${locale}/audit`}
             className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink underline decoration-line underline-offset-8 transition-colors hover:decoration-ink"
           >
             {t.nav.ctaShort}
