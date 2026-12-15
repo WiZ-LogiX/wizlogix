@@ -7,12 +7,12 @@ export const BASE_URL = (
 
 /**
  * Locale-relative public paths. Each one must resolve to a 200 page built from
- * `src/app/[locale]/page.tsx` or `src/app/[locale]/diagnostic/page.tsx`.
+ * `src/app/[locale]/page.tsx` or `src/app/[locale]/audit/page.tsx`.
  * The bare `/` is excluded: `src/proxy.ts` 307-redirects it to `/[locale]`, and a
  * sitemap should list canonical final URLs. `/[locale]/[...rest]` is the no-index
  * 404 page and `/api/*` is not crawlable content.
  */
-const localizedPaths = ["", "/diagnostic"] as const;
+const localizedPaths = ["", "/audit"] as const;
 
 /**
  * Metadata route served at `/sitemap.xml`. Next.js serialises the returned array

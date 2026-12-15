@@ -17,16 +17,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ...base,
     title,
     alternates: {
-      canonical: `/${locale}/diagnostic`,
+      canonical: `/${locale}/audit`,
       languages: {
-        en: "/en/diagnostic",
-        ar: "/ar/diagnostic",
-        "x-default": "/en/diagnostic",
+        en: "/en/audit",
+        ar: "/ar/audit",
+        "x-default": "/en/audit",
       },
     },
     openGraph: {
       ...base.openGraph,
-      url: `/${locale}/diagnostic`,
+      url: `/${locale}/audit`,
       title,
       description: t.diag.intro,
     },

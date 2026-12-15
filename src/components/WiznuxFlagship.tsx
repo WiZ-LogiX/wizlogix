@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowDown,
@@ -73,14 +74,15 @@ const COPY = {
       { id: "how", label: "How We Work" },
       { id: "founders", label: "Founders" },
     ],
-    bookAudit: "Get the leak audit",
+    bookAudit: "Book the 45-minute audit",
     hero: {
       eyebrow: "GROWTH, OPERATIONS AND DATA FOR OWNER-RUN BUSINESSES",
       h1Line1: "Agencies sell clicks. Developers sell code.",
       h1Line2: "Neither owns your margin.",
-      sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX measures the leaks first, then fixes only those.",
-      ctaPrimary: "Get the leak audit",
-      ctaSecondary: "Check your leaks in 30 seconds",
+      sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX puts a number on what those leaks cost you a month, then fixes only what the number justifies.",
+      ctaPrimary: "Get the free teardown",
+      ctaSecondary: "Book the 45-minute audit",
+      replyTime: "We answer within four working hours, Sunday to Thursday, 9am to 6pm Cairo. Anything that arrives outside those hours is answered the next working morning.",
       icp: "For businesses that outgrew WhatsApp and Excel, and have no patience for slow, complex systems.",
       icpGeo: "In Egypt, the GCC, and Jordan.",
       services: [
@@ -145,14 +147,14 @@ const COPY = {
       step00: {
         eyebrow: "STEP 00 · ENTRY",
         title: "4-Pillar Business Audit",
-        body: "Before we propose anything, we measure the leaks across growth, operations, data, and brand. The scope is written against hard evidence.",
+        body: "Before we propose anything we measure, and the measurement ends in one number: what the leaks cost you a month, with the arithmetic behind it. The scope is written against that number.",
         checks: [
           { idx: "01", text: "45-minute audit with both founders" },
           { idx: "02", text: "10 async pre-checks" },
           { idx: "03", text: "25 live operating checks" },
           { idx: "04", text: "2-page Cash Leak Scorecard and roadmap" },
         ],
-        cta: "Get the leak audit",
+        cta: "Book the 45-minute audit",
       },
       items: [
         {
@@ -168,6 +170,7 @@ const COPY = {
             "Websites built to convert",
             "Bilingual video and content",
             "Social and paid media",
+            "Search, answer and AI-engine visibility (SEO, GEO, AEO)",
           ],
           cta: "Scope Track 01",
         },
@@ -266,64 +269,67 @@ const COPY = {
       items: [
         {
           idx: "01",
-          name: "Clinics & Medical Centers",
-          leaks: ["After-hours inquiry drop-off", "Reception bottlenecks", "Ad-to-booking attribution"],
-          fix: "Automated first response, clear booking ownership, and appointment-level attribution from campaign to attended visit.",
+          name: "Medical clinics",
+          leaks: ["After-hours enquiry drop-off", "Reception bottlenecks", "No line from ad to attended visit"],
+          fix: "Automated first response, one owner for the booking path, and attribution from campaign to attended visit.",
         },
         {
           idx: "02",
-          name: "D2C E-Commerce Brands",
-          leaks: ["Low-intent lead waste", "Creative-to-landing friction", "True ROAS & repeat flow"],
-          fix: "Angle-matched landing paths, contribution margin per SKU, and a repeat-purchase flow measured in real numbers.",
+          name: "Contracting and interior design",
+          leaks: ["Quotes rebuilt by hand", "Margin lost after the quote is signed", "Handoffs between sales and site"],
+          fix: "One quoting system, a margin floor at approval, and a signed handoff before work starts.",
         },
         {
           idx: "03",
-          name: "Interior Fit-Out & Manufacturing",
-          leaks: ["Manual Excel quoting errors", "Margin leaks after delivery", "Sales-to-workshop delays"],
-          fix: "One standardized quoting system, margin guardrails at approval, and signed handoffs before production begins.",
+          name: "Furniture and kitchens",
+          leaks: ["More WhatsApp enquiries than anyone can answer", "Measurements and revisions lost in chat", "No tracking from deposit to delivery"],
+          fix: "Every enquiry captured with an owner, revisions kept on one record, and deposit to delivery tracked in one place.",
         },
         {
           idx: "04",
-          name: "Construction & Architecture",
-          leaks: ["B2B corporate positioning", "Tender profiles", "Pipeline & delivery visibility"],
-          fix: "Positioning that wins institutional buyers, tender-ready corporate profiles, and a weekly board-ready pipeline.",
+          name: "Travel and tourism",
+          leaks: ["Enquiries spread across channels", "Follow-up left to memory", "No live view of bookings per campaign"],
+          fix: "One demand ledger across channels, follow-up that does not depend on memory, and bookings read against the campaign that produced them.",
         },
         {
           idx: "05",
-          name: "Hospitality, Travel & Education",
-          leaks: ["Multi-channel demand capture", "Follow-up discipline", "Live owner scorecards"],
-          fix: "One unified demand ledger across channels, disciplined commercial follow-up, and daily executive scorecards.",
+          name: "Fitness and nutrition",
+          leaks: ["Trial enquiries that never convert", "Renewals nobody chases", "No view of revenue per member"],
+          fix: "A trial path with an owner and a response time, renewals chased by the system, and revenue per member on one page.",
         },
       ],
     },
     how: {
-      eyebrow: "TWO WAYS IN",
-      title: "Start with the diagnosis, or go straight to what you need.",
-      sub: "Two ways in. Both end in a custom scope delivered under one WIZNUX invoice.",
-      pathA: {
-        eyebrow: "PATH A",
-        badge: "RECOMMENDED",
-        title: "Start with the business audit",
-        body: "For owners who feel the leak but cannot yet put a number on it. We measure first, then write the scope against evidence.",
-        steps: [
-          "01 45-minute audit with both founders",
-          "02 10 async pre-checks and 25 live operating checks",
-          "03 2-page Cash Leak Scorecard and one-invoice proposal",
-        ],
-        cta: "Get the leak audit",
-      },
-      pathB: {
-        eyebrow: "PATH B",
-        badge: "FAST-TRACK",
-        title: "Go straight to a specific service",
-        body: "Already know the deliverable you need across growth, systems, or data? Tell us what you need and we scope it directly.",
-        steps: [
-          "01 Name the exact deliverables you need",
-          "02 Receive a custom scope under one WIZNUX invoice",
-          "03 Work starts directly without a discovery detour",
-        ],
-        cta: "Request a specific service",
-      },
+      title: "One sequence. Five steps. It starts with a number.",
+      sub: "Every engagement starts by putting a number on the leak. Nothing is built until the number justifies it, and everything after the teardown is paid before work starts.",
+      steps: [
+        {
+          tag: "STEP 0 · TEARDOWN",
+          title: "The free teardown",
+          body: "Send one URL. We read the page the way a first-time visitor does, and send back what it leaks and what we would fix first. Free, three minutes of our time, no call.",
+          cta: "Send one URL",
+        },
+        {
+          tag: "STEP 1 · AUDIT",
+          title: "The 45-minute audit, 7,500 EGP",
+          body: "Both founders, 35 checks across demand, response, operations and data, and one number at the end: what the leaks cost you a month, and the arithmetic behind it. 7,500 EGP, credited in full against a sprint booked within 14 days.",
+        },
+        {
+          tag: "STEP 2 · SPRINT",
+          title: "The sprint, 25,000 to 35,000 EGP",
+          body: "The first leak, fixed and running, in ten working days. We fix the first leak the audit ranked, hand it over working, and wire the monthly scorecard that proves it moved.",
+        },
+        {
+          tag: "STEP 3 · BUILD",
+          title: "The rest, one track at a time",
+          body: "Only the tracks the number justifies: growth and demand, systems and operations, data and attribution. Scoped after the audit, never before.",
+        },
+        {
+          tag: "STEP 4 · MONTHLY",
+          title: "The monthly number",
+          body: "One monthly line keeps it running and puts one page of numbers in front of you on the first business day.",
+        },
+      ],
     },
     founders: {
       eyebrow: "DIRECT FOUNDER EXECUTION",
@@ -349,9 +355,8 @@ const COPY = {
         name: "Nux",
         role: "Growth, brand and demand",
         track: "TRACK 01 LEAD",
-        bio: "54+ documented projects across Egypt, Saudi Arabia, the UAE, Kuwait, and Oman. Commercial positioning, bilingual video, and demand systems built for serious buyers.",
+        bio: "Marketing and business-development strategist. Commercial positioning, bilingual video, and demand systems built for serious buyers.",
         pills: [
-          "54+ projects",
           "5 MENA markets",
           "Bilingual video",
           "B2B commercial positioning",
@@ -377,6 +382,8 @@ const COPY = {
       marketPh: "Select a market",
       markets: ["Egypt", "Saudi Arabia / UAE / GCC", "Jordan / Regional"],
       waLbl: "WhatsApp Number",
+      siteLbl: "Website",
+      sitePh: "yourdomain.com",
       modeLbl: "How would you like to start?",
       auditTitle: "Business audit",
       auditBadge: "RECOMMENDED",
@@ -384,6 +391,9 @@ const COPY = {
       directTitle: "Specific service",
       directBadge: "FAST-TRACK",
       directSub: "You know the deliverable. Tell us which.",
+      teardownTitle: "Free teardown",
+      teardownBadge: "STEP 0",
+      teardownSub: "It is free. A founder reads it, not a template. It is not a proposal, and no price comes with it. What comes after it does have a price: the 45-minute audit is 7,500 EGP, credited in full against a sprint booked within 14 days.",
       delivLbl: "Select the deliverables you need",
       delivHint: "Select all that apply.",
       pulseAttached: "Leak check attached:",
@@ -392,7 +402,8 @@ const COPY = {
       submittedBody: "Choose WhatsApp or Email below and press Send to deliver your brief to the founders, or call us directly.",
       openWa: "Send Brief via WhatsApp",
       privacy: "Your brief stays with the founders. No lists, no resale.",
-      policy: "Every proposal is scoped after diagnosis. No generic packages, no public price lists. One WIZNUX invoice.",
+      replyTime: "We answer within four working hours, Sunday to Thursday, 9am to 6pm Cairo. Anything that arrives outside those hours is answered the next working morning.",
+      policy: "Every proposal is scoped after diagnosis. Two entry prices are fixed and published: the audit at 7,500 EGP, credited in full against a sprint booked within 14 days, and the sprint at 25,000 to 35,000 EGP. Everything after that is scoped from what the audit found. One WIZNUX invoice. Work in the GCC is quoted here in Egyptian pounds and invoiced in local currency at the rate on the day the proposal is dated.",
     },
     footer: {
       desc: "Service-first growth, operations, and data partner for owner-run businesses across MENA. One diagnosis, one scope, one invoice.",
@@ -418,14 +429,15 @@ const COPY = {
       { id: "how", label: "كيف نعمل" },
       { id: "founders", label: "المؤسسان" },
     ],
-    bookAudit: "احصل على تشخيص التسرب",
+    bookAudit: "احجز جلسة الـ45 دقيقة",
     hero: {
       eyebrow: "النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
       h1Line1: "وكالات التسويق تبيع النقرات. المبرمجون يبيعون الكود.",
       h1Line2: "ولا أحد يحمي هامش ربحك.",
-      sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدوياً على Excel. تقارير تصل بعد أن يكون المال قد خرج. تقيس WIZNUX التسرب أولاً، ثم تعالج هذه المواضع فقط.",
-      ctaPrimary: "احصل على تشخيص التسرب",
-      ctaSecondary: "افحص تسرباتك في 30 ثانية",
+      sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدويًا على Excel. تقارير تصل بعد أن يكون المال قد خرج. تضع WIZNUX رقمًا لما تكلفك إياه هذه التسريبات شهريًا، ثم تعالج فقط ما يبرره الرقم.",
+      ctaPrimary: "احصل على التشخيص المجاني",
+      ctaSecondary: "احجز جلسة الـ45 دقيقة",
+      replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحاً إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
       icp: "للشركات التي تجاوزت مرحلة WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة.",
       icpGeo: "في مصر والخليج والأردن.",
       services: [
@@ -490,14 +502,14 @@ const COPY = {
       step00: {
         eyebrow: "الخطوة 00 · البداية",
         title: "التشخيص الرباعي للأعمال",
-        body: "قبل أن نقترح أي مخرج، نقيس التسرب في النمو والتشغيل والبيانات والهوية. ثم نكتب النطاق بناءً على الأدلة.",
+        body: "قبل أن نقترح أي شيء نقيس، وينتهي القياس برقم واحد: كم تكلفك التسريبات شهريًا، مع الحساب الذي وراءه. ويُكتب النطاق على أساس هذا الرقم.",
         checks: [
           { idx: "01", text: "جلسة تشخيص من 45 دقيقة مع المؤسسين" },
           { idx: "02", text: "10 فحوصات مسبقة غير متزامنة" },
           { idx: "03", text: "25 فحصاً تشغيلياً مباشراً" },
           { idx: "04", text: "بطاقة تسرب الإيراد من صفحتين وخارطة طريق" },
         ],
-        cta: "احصل على تشخيص التسرب",
+        cta: "احجز جلسة الـ45 دقيقة",
       },
       items: [
         {
@@ -513,6 +525,7 @@ const COPY = {
             "مواقع مبنية لتحقيق التحويل",
             "محتوى وفيديو بلغتين",
             "السوشيال ميديا والإعلانات المدفوعة",
+            "الظهور في البحث والإجابات ومحركات الذكاء الاصطناعي (SEO, GEO, AEO)",
           ],
           cta: "حدد نطاق المسار 01",
         },
@@ -612,63 +625,66 @@ const COPY = {
         {
           idx: "01",
           name: "العيادات والمراكز الطبية",
-          leaks: ["تسرّب الاستفسارات ليلاً", "اختناقات الاستقبال", "ربط الإعلان بالحجز"],
-          fix: "استجابة أولى مؤتمتة، ملكية واضحة لمسار الحجز، وربط مباشر من الحملة الإعلانية حتى الحضور الفعلي للعيادة.",
+          leaks: ["تسرّب الاستفسارات بعد ساعات العمل", "اختناق الاستقبال", "لا خط يربط الإعلان بالزيارة الفعلية"],
+          fix: "استجابة أولى مؤتمتة، ومالك واحد لمسار الحجز، وربط من الحملة حتى الزيارة الفعلية.",
         },
         {
           idx: "02",
-          name: "العلامات التجارية والتجارة الإلكترونية (D2C)",
-          leaks: ["هدر العملاء غير المؤهلين", "احتكاك صفحات الهبوط", "ROAS غير مقاس"],
-          fix: "مسارات هبوط متطابقة مع زاوية الإعلان، قياس هامش المساهمة لكل منتج، وتدفق إعادة شراء مقاس بالأرقام.",
+          name: "المقاولات والتصميم الداخلي",
+          leaks: ["عروض أسعار تعاد كتابتها يدويًا", "هامش يُفقد بعد توقيع العرض", "تسليم غير موثّق بين المبيعات والموقع"],
+          fix: "منظومة تسعير واحدة، وحد أدنى للهامش عند الاعتماد، وتسليم موقّع قبل بدء التنفيذ.",
         },
         {
           idx: "03",
-          name: "التشطيبات الداخلية والتصنيع",
-          leaks: ["تسعير يدوي على Excel", "تسرّب الهوامش", "بطء التسليم للمصنع"],
-          fix: "منظومة تسعير موحّدة، ضوابط حماية الهامش عند الاعتماد، وتسليم موثّق بين المبيعات والمصنع قبل بدء التنفيذ.",
+          name: "الأثاث والمطابخ",
+          leaks: ["استفسارات WhatsApp أكثر مما يستطيع أحد الرد عليه", "مقاسات وتعديلات تضيع في المحادثات", "لا تتبع من العربون حتى التسليم"],
+          fix: "كل استفسار يُلتقط وله مالك، والتعديلات على سجل واحد، والعربون حتى التسليم متتبع في مكان واحد.",
         },
         {
           idx: "04",
-          name: "المقاولات والهندسة المعمارية",
-          leaks: ["تموضع B2B", "ملفات المناقصات", "رؤية مسار المبيعات"],
-          fix: "تموضع مؤسسي يُقنع عملاء الـ B2B، ملفات عطاءات جاهزة للمناقصات، ومسار مبيعات وتنفيذ واضح للإدارة أسبوعياً.",
+          name: "السفر والسياحة",
+          leaks: ["استفسارات موزعة على قنوات", "متابعة متروكة للذاكرة", "لا رؤية حية للحجوزات لكل حملة"],
+          fix: "سجل طلب واحد عبر القنوات، ومتابعة لا تعتمد على الذاكرة، وحجوزات تُقرأ مقابل الحملة التي أنتجتها.",
         },
         {
           idx: "05",
-          name: "الضيافة، السفر والتعليم",
-          leaks: ["طلب متعدد القنوات", "انضباط المتابعة", "لوحات أداء لحظية"],
-          fix: "سجل طلب موحّد عبر جميع القنوات، متابعة تجارية منضبطة، ولوحات أداء تنفيذية تتحدّث يومياً.",
+          name: "اللياقة والتغذية",
+          leaks: ["استفسارات تجربة لا تتحول", "تجديدات لا يتابعها أحد", "لا رؤية للإيراد لكل مشترك"],
+          fix: "مسار تجربة له مالك ووقت استجابة، وتجديدات يتابعها النظام، وإيراد لكل مشترك في صفحة واحدة.",
         },
       ],
     },
     how: {
-      eyebrow: "بابان للدخول",
-      title: "ابدأ بالتشخيص، أو انتقل مباشرة إلى ما تحتاجه.",
-      sub: "بابان للدخول. كلاهما ينتهي بنطاق عمل مخصص تحت فاتورة WIZNUX واحدة.",
-      pathA: {
-        eyebrow: "المسار أ",
-        badge: "موصى به",
-        title: "ابدأ بتشخيص الأعمال",
-        body: "لأصحاب الشركات الذين يشعرون بالتسرب ولا يستطيعون قياسه بعد. نقيس أولاً، ثم نكتب النطاق بناءً على الأدلة.",
-        steps: [
-          "01 جلسة تشخيص من 45 دقيقة مع المؤسسين",
-          "02 10 فحوصات مسبقة و25 فحصاً تشغيلياً مباشراً",
-          "03 بطاقة تسرب الإيراد من صفحتين وعرض بفاتورة واحدة",
-        ],
-        cta: "احصل على تشخيص التسرب",
-      },
-      pathB: {
-        eyebrow: "المسار ب",
-        badge: "مسار سريع",
-        title: "انتقل مباشرة إلى خدمة محددة",
-        body: "تعرف المخرج الذي تحتاجه في النمو أو الأنظمة أو البيانات؟ أخبرنا به وسنحدد نطاقه مباشرة.",
-        steps: [
-          "01 حدد المخرجات التي تحتاجها بدقة",
-          "02 استلم نطاقاً مخصصاً تحت فاتورة WIZNUX واحدة",
-          "03 يبدأ التنفيذ مباشرة دون مرحلة استكشاف إضافية",
-        ],
-        cta: "اطلب خدمة محددة",
-      },
+      title: "تسلسل واحد. خمس خطوات. يبدأ برقم.",
+      sub: "كل تعاون يبدأ بوضع رقم على التسريب. لا نبني شيئًا قبل أن يبرر الرقم ذلك، وكل ما يأتي بعد التشخيص المجاني يُدفع قبل بدء العمل.",
+      steps: [
+        {
+          tag: "الخطوة 0",
+          title: "تشخيص مجاني لصفحة واحدة",
+          body: "أرسل رابطًا واحدًا. نقرأ الصفحة كما يراها زائر لأول مرة، ونعيد إليك ما يتسرّب منها وما نصلحه أولًا. مجانًا، وثلاث دقائق من وقتنا، وبلا مكالمة.",
+          cta: "أرسل رابطًا واحدًا",
+        },
+        {
+          tag: "الخطوة 1",
+          title: "جلسة الـ45 دقيقة، 7,500 جنيه مصري",
+          body: "المؤسسان معًا، 35 فحصًا عبر الطلب والاستجابة والتشغيل والبيانات، ورقم واحد في النهاية: كم تكلفك التسريبات شهريًا، والحساب الذي وراءه. 7,500 جنيه مصري، تُخصم بالكامل من سبرنت تحجزه خلال 14 يومًا.",
+        },
+        {
+          tag: "الخطوة 2",
+          title: "السبرنت، من 25,000 إلى 35,000 جنيه مصري",
+          body: "أول تسريب، نصلحه ونشغّله خلال عشرة أيام عمل. نصلح أول تسريب رتّبه التشخيص، ونسلّمه يعمل، ونربط بطاقة الأرقام الشهرية التي تثبت أنه تحرّك.",
+        },
+        {
+          tag: "الخطوة 3",
+          title: "الباقي، مسار واحد في كل مرة",
+          body: "فقط المسارات التي يبررها الرقم: النمو والطلب، الأنظمة والتشغيل، البيانات والإسناد. يُحدد نطاقها بعد التشخيص، لا قبله.",
+        },
+        {
+          tag: "الخطوة 4",
+          title: "الرقم الشهري",
+          body: "سطر شهري واحد يُبقي المنظومة تعمل، ويضع أمامك صفحة أرقام في أول يوم عمل من كل شهر.",
+        },
+      ],
     },
     founders: {
       eyebrow: "تنفيذ مباشر من المؤسسين",
@@ -694,9 +710,8 @@ const COPY = {
         name: "Nux",
         role: "النمو والهوية وبناء الطلب",
         track: "قائد المسار 01",
-        bio: "أكثر من 54 مشروعاً موثقاً في مصر والسعودية والإمارات والكويت وعُمان. تموضع تجاري، وفيديو بلغتين، وأنظمة طلب مبنية لصناع القرار.",
+        bio: "استراتيجية تسويق وتطوير أعمال. تموضع تجاري، وفيديو بلغتين، وأنظمة طلب مبنية لصناع القرار.",
         pills: [
-          "54+ مشروعاً موثقاً",
           "5 أسواق في المنطقة",
           "فيديو بلغتين",
           "تموضع تجاري B2B",
@@ -722,6 +737,8 @@ const COPY = {
       marketPh: "اختر السوق",
       markets: ["مصر", "السعودية / الإمارات / الخليج", "الأردن / إقليمي"],
       waLbl: "رقم الواتساب (WhatsApp)",
+      siteLbl: "الموقع الإلكتروني",
+      sitePh: "yourdomain.com",
       modeLbl: "كيف تفضّل أن تبدأ؟",
       auditTitle: "تشخيص الأعمال",
       auditBadge: "موصى به",
@@ -729,6 +746,9 @@ const COPY = {
       directTitle: "خدمة محددة",
       directBadge: "مسار سريع",
       directSub: "تعرف المخرج المطلوب. أخبرنا به.",
+      teardownTitle: "تشخيص مجاني",
+      teardownBadge: "الخطوة 0",
+      teardownSub: "الفحص مجاني. يقرأه أحد المؤسسين، لا قالب جاهز. وهو ليس عرضًا، ولا يأتي معه أي تسعير. أما ما يأتي بعده فله سعر: جلسة الـ45 دقيقة بـ 7,500 جنيه مصري، تُخصم بالكامل من سبرنت تحجزه خلال 14 يومًا.",
       delivLbl: "حدّد المخرجات التي تحتاجها",
       delivHint: "اختر كل ما ينطبق.",
       pulseAttached: "فحص التسرب المرفق:",
@@ -737,7 +757,8 @@ const COPY = {
       submittedBody: "اختر WhatsApp أو البريد الإلكتروني أدناه واضغط إرسال ليصل ملخصك إلى المؤسسين، أو اتصل بنا مباشرة.",
       openWa: "إرسال الملخص عبر WhatsApp",
       privacy: "ملخصك يبقى مع المؤسسين. لا قوائم بريدية ولا إعادة بيع.",
-      policy: "كل عرض يُكتب لشركتك بعد التشخيص. لا باقات جاهزة ولا قوائم أسعار معلنة. فاتورة WIZNUX واحدة.",
+      replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحاً إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
+      policy: "كل عرض يُكتب لشركتك بعد التشخيص. سعران معلنان وثابتان للدخول: التشخيص بـ 7,500 جنيه مصري تُخصم بالكامل من سبرنت تحجزه خلال 14 يومًا، والسبرنت من 25,000 إلى 35,000 جنيه مصري. وكل ما بعد ذلك يُحدد نطاقه من نتائج التشخيص. فاتورة WIZNUX واحدة. والعمل في الخليج يُعرض هنا بالجنيه المصري ويُفوتر بالعملة المحلية بسعر يوم تاريخ العرض.",
     },
     footer: {
       desc: "شريك يبدأ بالخدمة في النمو والتشغيل والبيانات للشركات التي يديرها أصحابها في المنطقة. تشخيص واحد، نطاق واحد، فاتورة واحدة.",
@@ -800,13 +821,14 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const [selectedLeaks, setSelectedLeaks] = useState<LeakId[]>(DEFAULT_LEAKS);
 
   // Conversion Gate: defaults to Full 4-Pillar Business Audit
-  const [entryMode, setEntryMode] = useState<"audit" | "direct">("audit");
+  const [entryMode, setEntryMode] = useState<"audit" | "direct" | "teardown">("audit");
   const [selectedDeliverables, setSelectedDeliverables] = useState<string[]>([]);
   const [attachedPulse, setAttachedPulse] = useState<string[]>([]);
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
   const [market, setMarket] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [site, setSite] = useState("");
   const [submittedLinks, setSubmittedLinks] = useState<{ wa: string; email: string } | null>(null);
 
   const isAr = locale === "ar";
@@ -980,7 +1002,16 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       `Company: ${company || "-"}`,
       `Market: ${market || "-"}`,
       `WhatsApp: ${whatsapp || "-"}`,
-      `Path: ${entryMode === "audit" ? "Business audit" : "Specific service"}`,
+      `Website: ${site || "-"}`,
+      `Path: ${
+        entryMode === "audit"
+          ? "Business audit"
+          : entryMode === "direct"
+            ? "Specific service"
+            : isAr
+              ? "تشخيص مجاني"
+              : "Free teardown"
+      }`,
       chosenDeliverables.length > 0 ? `Deliverables: ${chosenDeliverables.join(", ")}` : "",
       attachedPulse.length > 0
         ? `Leak check (${attachedPulse.length} of 12): ${attachedPulse.join(" | ")}`
@@ -1009,13 +1040,16 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       },
       {
         label: t.hero.ctaPrimary,
-        hint: "Step 00",
-        run: () => goToIntake("audit"),
+        hint: "Step 0",
+        run: () => {
+          setCmdOpen(false);
+          router.push(`/${locale}/audit`);
+        },
       },
       {
         label: t.hero.ctaSecondary,
-        hint: "Fast-Track",
-        run: () => goToIntake("direct"),
+        hint: "#intake",
+        run: () => goToIntake("audit"),
       },
       {
         label: isAr ? "Switch to English (EN)" : "التبديل إلى العربية (AR)",
@@ -1039,7 +1073,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
     return base.filter(
       (a) => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q)
     );
-  }, [t, cmdQuery, isAr]);
+  }, [t, cmdQuery, isAr, locale, router]);
 
   // SVG Ring Math (radius = 42 -> circumference = 263.89). Arc fills as symptoms are named.
   const ringCircumference = 2 * Math.PI * 42;
@@ -1163,13 +1197,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 {item.label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => goToIntake("audit")}
-              className="w-full mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
+            <Link
+              href={`/${locale}/audit`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-center mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
             >
               {t.hero.ctaPrimary}
-            </button>
+            </Link>
           </div>
         )}
       </header>
@@ -1207,22 +1241,25 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => goToIntake("audit")}
+                  <Link
+                    href={`/${locale}/audit`}
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaPrimary}</span>
                     <DirArrow className="w-4 h-4" />
-                  </button>
+                  </Link>
                   <button
                     type="button"
-                    onClick={() => scrollToSection("pulse")}
+                    onClick={() => goToIntake("audit")}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-zinc-700 bg-[#141418] text-white text-sm font-medium hover:border-white transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaSecondary}</span>
                   </button>
                 </div>
+
+                <p className="mt-3 max-w-2xl text-xs text-zinc-400 leading-relaxed tracking-wide">
+                  {t.hero.replyTime}
+                </p>
 
                 <div className="mt-4 max-w-2xl">
                   <p className="text-xs sm:text-sm text-zinc-100 font-medium leading-relaxed">
@@ -1752,99 +1789,48 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
           </div>
         </section>
 
-        {/* SECTION 05 // HYBRID ENTRY DOOR (OBSIDIAN BAND: PATH A WHITE, PATH B OBSIDIAN) */}
+        {/* SECTION 05 // THE ENGAGEMENT SEQUENCE (FIVE STEPS ON OBSIDIAN, STEP 0 FREE → /audit) */}
         <section
           id="how"
           className="scroll-mt-20 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
-              <p className="text-xs uppercase tracking-[0.16em] text-zinc-400 mb-3">
-                {t.how.eyebrow}
-              </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                 {t.how.title}
               </h2>
               <p className="mt-4 text-base text-zinc-300 leading-relaxed">{t.how.sub}</p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              {/* Path A: Inverted Pure White Card */}
-              <article className="wz-sheen-light rounded-xl bg-white text-[#09090B] p-7 sm:p-8 flex flex-col justify-between">
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500">
-                      {t.how.pathA.eyebrow}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded bg-[#09090B] text-white">
-                      {t.how.pathA.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-[#09090B]">{t.how.pathA.title}</h3>
-                  <p className="mt-3 text-sm text-zinc-600 leading-relaxed">{t.how.pathA.body}</p>
-                  <ol className="mt-6 space-y-3">
-                    {t.how.pathA.steps.map((st, si) => (
-                      <li key={si} className="flex items-start gap-3 text-sm text-[#09090B]">
-                        <span
-                          dir="ltr"
-                          className="wz-ltr-mono text-xs font-semibold text-zinc-600 mt-0.5"
-                        >
-                          0{si + 1}
-                        </span>
-                        <span>{renderFormattedText(st)}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => goToIntake("audit")}
-                  className="relative z-10 mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-[#09090B] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors cursor-pointer"
+            <ol className="mt-12 border-t border-zinc-800">
+              {t.how.steps.map((step) => (
+                <li
+                  key={step.tag}
+                  className="grid grid-cols-1 gap-3 border-b border-zinc-800 py-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-10 sm:py-9"
                 >
-                  <span>{t.how.pathA.cta}</span>
-                  <DirArrow className="w-4 h-4" />
-                </button>
-              </article>
-
-              {/* Path B: Obsidian Bordered Card */}
-              <article className="wz-sheen-dark rounded-xl border border-zinc-700/80 bg-[#141418] text-white p-7 sm:p-8 flex flex-col justify-between">
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-400">
-                      {t.how.pathB.eyebrow}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded border border-zinc-700 text-zinc-300">
-                      {t.how.pathB.badge}
-                    </span>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                    {step.tag}
+                  </p>
+                  <div className="max-w-3xl">
+                    <h3 className="text-lg sm:text-xl font-semibold text-white leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed">
+                      {renderFormattedText(step.body)}
+                    </p>
+                    {"cta" in step && (
+                      <Link
+                        href={`/${locale}/audit`}
+                        className="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] transition-colors"
+                      >
+                        <span>{step.cta}</span>
+                        <DirArrow className="w-4 h-4" />
+                      </Link>
+                    )}
                   </div>
-                  <h3 className="text-2xl font-bold text-white">{t.how.pathB.title}</h3>
-                  <p className="mt-3 text-sm text-zinc-300 leading-relaxed">{t.how.pathB.body}</p>
-                  <ol className="mt-6 space-y-3">
-                    {t.how.pathB.steps.map((st, si) => (
-                      <li key={si} className="flex items-start gap-3 text-sm text-zinc-200">
-                        <span
-                          dir="ltr"
-                          className="wz-ltr-mono text-xs font-semibold text-zinc-400 mt-0.5"
-                        >
-                          0{si + 1}
-                        </span>
-                        <span>{renderFormattedText(st)}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => goToIntake("direct")}
-                  className="relative z-10 mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md border border-zinc-600 bg-transparent text-white text-sm font-semibold hover:bg-white hover:text-[#09090B] hover:border-white transition-all cursor-pointer"
-                >
-                  <span>{t.how.pathB.cta}</span>
-                  <DirArrow className="w-4 h-4" />
-                </button>
-              </article>
-            </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -1967,6 +1953,9 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               <p className="text-xs text-zinc-500 leading-relaxed border-t border-zinc-200 pt-4">
                 {t.intake.policy}
               </p>
+              <p className="text-xs text-zinc-500 leading-relaxed mt-2">
+                {t.intake.replyTime}
+              </p>
             </div>
 
             {/* Right 7 Cols: Executive Intake Form Card */}
@@ -2070,12 +2059,26 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </div>
                 </div>
 
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    {t.intake.siteLbl}
+                  </label>
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={site}
+                    onChange={(e) => setSite(e.target.value)}
+                    placeholder={t.intake.sitePh}
+                    className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"
+                  />
+                </div>
+
                 {/* Hybrid Mode Toggle */}
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 mb-2">
                     {t.intake.modeLbl}
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <button
                       type="button"
                       onClick={() => setEntryMode("audit")}
@@ -2133,6 +2136,36 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                         }`}
                       >
                         {t.intake.directSub}
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setEntryMode("teardown")}
+                      className={`text-start p-4 rounded-lg border transition-all cursor-pointer ${
+                        entryMode === "teardown"
+                          ? "bg-[#09090B] text-white border-[#09090B]"
+                          : "bg-white text-[#09090B] border-zinc-200 hover:border-[#09090B]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-bold">{t.intake.teardownTitle}</span>
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded shrink-0 ${
+                            entryMode === "teardown"
+                              ? "bg-white text-[#09090B]"
+                              : "bg-zinc-100 text-zinc-700"
+                          }`}
+                        >
+                          {t.intake.teardownBadge}
+                        </span>
+                      </div>
+                      <p
+                        className={`mt-1.5 text-xs leading-relaxed ${
+                          entryMode === "teardown" ? "text-zinc-300" : "text-zinc-500"
+                        }`}
+                      >
+                        {t.intake.teardownSub}
                       </p>
                     </button>
                   </div>

@@ -10,7 +10,7 @@ import {
   type ServiceId,
   type StartPath,
 } from "@/lib/diagnostic";
-import { submitBrief } from "@/app/[locale]/diagnostic/actions";
+import { submitBrief } from "@/app/[locale]/audit/actions";
 import { Check, ArrowRight, X } from "lucide-react";
 import { CheckGlyph, WhatsAppGlyph } from "@/components/wz/Glyphs";
 import { BidiText } from "@/components/wz/BidiText";
@@ -266,14 +266,14 @@ export function IntakeForm({ locale, t, waLabel, wa }: Props) {
                   <span className="text-[13px] font-medium leading-snug">{option.label}</span>
                   <span
                     className={`wz-num shrink-0 text-[9px] uppercase tracking-[0.1em] ${
-                      checked ? "text-zinc-300" : "text-ink-2"
+                      checked ? "text-mist" : "text-ink-2"
                     }`}
                   >
                     {option.tag}
                   </span>
                 </span>
                 <span
-                  className={`text-[11.5px] leading-relaxed ${checked ? "text-zinc-300" : "text-ink-2"}`}
+                  className={`text-[11.5px] leading-relaxed ${checked ? "text-mist" : "text-ink-2"}`}
                 >
                   {option.hint}
                 </span>

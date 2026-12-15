@@ -2,7 +2,7 @@
   "meta": {
     "name": "WIZNUX Business Solutions",
     "title": "WIZNUX Business Solutions | Growth, Operations and Data for Owner-Run Businesses (Egypt · GCC · Jordan)",
-    "description": "WIZNUX measures where owner-run businesses in Egypt, the GCC and Jordan lose cash across growth, operations and data, then fixes only those leaks under one invoice. Start with a 45-minute audit with both founders.",
+    "description": "WIZNUX measures where owner-run businesses in Egypt, the GCC and Jordan lose cash, puts a number on it, then fixes only what the number justifies. Start with a free one-page teardown of your site.",
     "ogAlt": "WIZNUX Business Solutions | Growth, operations and data for owner-run businesses",
     "slogan": "Sustain · Optimize · Grow Revenue",
     "markets": "Egypt · GCC · Jordan"
@@ -309,11 +309,11 @@
         "label": "Path B",
         "tag": "Fast-Track",
         "title": "Direct Specific Service",
-        "body": "For teams that already know the deliverable. Send the brief and get a fixed scope, fixed fee and start date.",
+        "body": "Already know which leak you are buying the fix for? Name it and we scope that line directly.",
         "steps": [
           "Name the deliverables you need",
           "Get a fixed scope, fixed fee and start date",
-          "Delivery begins on one unified invoice"
+          "We scope that line and start"
         ],
         "cta": "Submit Service Brief"
       }
@@ -368,7 +368,7 @@
     "submit": "Prepare Brief to Send",
     "sending": "Preparing…",
     "alt": "Prefer to talk first?",
-    "note": "Every proposal is scoped after diagnosis. No generic packages, no public price lists. One WIZNUX invoice.",
+    "note": "Every proposal is scoped after diagnosis. Two entry prices are fixed and published: the audit at 7,500 EGP, credited in full against a sprint booked within 14 days, and the sprint at 25,000 to 35,000 EGP. Everything after that is scoped from what the audit found. One WIZNUX invoice. Work in the GCC is quoted here in Egyptian pounds and invoiced in local currency at the rate on the day the proposal is dated.",
     "privacy": "Your brief stays with the founders. No lists, no resale.",
     "step": "Step 01 of 01 · Executive brief",
     "errors": {

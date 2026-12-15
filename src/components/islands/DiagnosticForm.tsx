@@ -10,7 +10,7 @@ import {
   type DiagFormState,
   type DiagnosticField,
 } from "@/lib/diagnostic";
-import { submitDiagnostic } from "@/app/[locale]/diagnostic/actions";
+import { submitDiagnostic } from "@/app/[locale]/audit/actions";
 import { CheckGlyph, WhatsAppGlyph } from "@/components/wz/Glyphs";
 
 type Props = {
