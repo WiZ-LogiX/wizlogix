@@ -1,0 +1,629 @@
+@import "tailwindcss";
+
+/* Architectural Monochrome — v5.0 Service-First flagship.
+   Obsidian (#09090B) and Paper White (#FFFFFF) editorial bands, one accent,
+   1px hairlines, two radii, one mono voice for numerals. */
+@theme {
+  --color-paper: #ffffff;
+  --color-paper-2: #fafafa;
+  --color-obsidian: #09090b;
+  --color-obsidian-2: #111114;
+  --color-elevated: #111114;
+  --color-surface: #151519;
+  --color-ink: #09090b;
+  --color-ink-2: #3f3f46;
+  --color-ink-3: #71717a;
+  --color-zinc: #52525b;
+  --color-line: #e4e4e7;
+  --color-hairline: #e4e4e7;
+  --color-hairline-soft: #f1f1f3;
+  --color-hairline-light: #ffffff1f;
+  --color-line-dark: #27272a;
+  --color-nebula: #a1a1aa;
+  --color-mist: #d4d4d8;
+  --color-wash: #f4f4f5;
+  --color-wash-soft: #fafafa;
+  --color-surface-1: #ffffff;
+  --color-on-dark: #ffffff;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.5;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.65;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-2xl: clamp(1.4rem, 1.1rem + 1.1vw, 1.8rem);
+  --text-2xl--line-height: 1.25;
+  --text-3xl: clamp(1.7rem, 1.3rem + 1.7vw, 2.35rem);
+  --text-3xl--line-height: 1.12;
+  --text-4xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-4xl--line-height: 1.06;
+  --text-5xl: clamp(2.35rem, 1.55rem + 3.1vw, 3.9rem);
+  --text-5xl--line-height: 1;
+
+  --spacing-nav: 4rem;
+  --spacing-outer: clamp(1.25rem, 4vw, 2rem);
+  --spacing-section: clamp(4rem, 6vw, 6rem);
+
+  --container-content: 80rem;
+  --container-prose: 46rem;
+
+  --radius-card: 4px;
+  --radius-panel: 4px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 1px 2px #09090b0a, 0 20px 40px -28px #09090b26;
+  --shadow-lift: 0 2px 4px #09090b0d, 0 32px 64px -32px #09090b33;
+  --shadow-dark-lift: 0 1px 0 #ffffff0f inset, 0 32px 64px -40px #000000cc;
+}
+
+@theme {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-ar: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --speed-fast: 140ms;
+  --speed-base: 220ms;
+  --speed-panel: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --nav-h: 4rem;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 1.25rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-ar);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #09090b;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #09090b;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [data-tone="dark"] :focus-visible,
+  .wz-band :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Entrance motion is transform-only: nothing can ever be left invisible,
+     in RTL, on a fast scroll, or in print/PDF. */
+  @keyframes wz-rise {
+    from {
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes wz-pulse-dot {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.6);
+    }
+  }
+
+  @keyframes wz-travel {
+    0% {
+      stroke-dashoffset: 220;
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes wz-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0) scale(1.015);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wz-container {
+    width: 100%;
+    max-width: var(--container-content);
+    margin-inline: auto;
+    padding-inline: var(--spacing-outer);
+  }
+
+  .wz-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-zinc);
+  }
+
+  .wz-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .wz-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-5xl);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--color-ink);
+  }
+
+  .wz-h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+    color: var(--color-ink);
+  }
+
+  .wz-h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+
+  .wz-lede {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--color-ink-2);
+  }
+
+  .wz-body {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+
+  .wz-small {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-ink-3);
+  }
+
+  .wz-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.02em;
+  }
+
+  .wz-num[dir="ltr"],
+  [dir="ltr"].wz-ltr {
+    display: inline-block;
+    unicode-bidi: isolate;
+  }
+
+  .wz-arrow {
+    display: inline-block;
+  }
+
+  [dir="rtl"] .wz-arrow {
+    transform: scaleX(-1);
+  }
+
+  .wz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-card);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: normal;
+    text-wrap: balance;
+    text-align: center;
+    max-width: 100%;
+    cursor: pointer;
+    transition:
+      background-color var(--speed-fast) var(--ease-out),
+      border-color var(--speed-fast) var(--ease-out),
+      color var(--speed-fast) var(--ease-out),
+      transform var(--speed-fast) var(--ease-out),
+      box-shadow var(--speed-base) var(--ease-out);
+  }
+
+  .wz-btn:active {
+    transform: translateY(1px);
+  }
+
+  .wz-btn svg {
+    flex: none;
+  }
+
+  .wz-btn--primary {
+    background: var(--color-obsidian);
+    border-color: var(--color-obsidian);
+    color: #ffffff;
+  }
+
+  .wz-btn--primary:hover {
+    background: #18181b;
+    border-color: #18181b;
+  }
+
+  .wz-btn--outline {
+    background: transparent;
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+
+  .wz-btn--outline:hover {
+    background: var(--color-paper-2);
+    border-color: var(--color-obsidian);
+  }
+
+  /* Inverted surfaces: white button on obsidian. */
+  .wz-btn--inverse,
+  .wz-btn--dark {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--color-obsidian);
+  }
+
+  .wz-btn--inverse:hover,
+  .wz-btn--dark:hover {
+    background: #e4e4e7;
+    border-color: #e4e4e7;
+  }
+
+  .wz-btn--dark-outline {
+    background: transparent;
+    border-color: #ffffff40;
+    color: #ffffff;
+  }
+
+  .wz-btn--dark-outline:hover {
+    background: #ffffff14;
+    border-color: #ffffff;
+  }
+
+  .wz-btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .wz-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: var(--color-ink-2);
+  }
+
+  .wz-card {
+    position: relative;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    transition:
+      border-color var(--speed-fast) var(--ease-out),
+      transform var(--speed-panel) var(--ease-out),
+      box-shadow var(--speed-panel) var(--ease-out);
+  }
+
+  .wz-card:hover {
+    border-color: var(--color-obsidian);
+  }
+
+  .wz-field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--color-ink);
+    transition:
+      border-color var(--speed-fast) var(--ease-out),
+      box-shadow var(--speed-fast) var(--ease-out);
+  }
+
+  .wz-field:hover {
+    border-color: #d4d4d8;
+  }
+
+  .wz-field:focus {
+    outline: none;
+    border-color: var(--color-obsidian);
+    box-shadow: 0 0 0 3px #09090b12;
+  }
+
+  .wz-field::placeholder {
+    color: var(--color-ink-3);
+  }
+
+  .wz-field[aria-invalid="true"] {
+    border-color: var(--color-obsidian);
+    box-shadow: inset 3px 0 0 0 var(--color-obsidian);
+  }
+
+  /* Light 48px architectural grid with a radial vignette. */
+  .wz-grid-bg {
+    background-image:
+      linear-gradient(to right, #e4e4e7 1px, transparent 1px),
+      linear-gradient(to bottom, #e4e4e7 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.6;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 78%);
+  }
+
+  .wz-grid-bg--dark {
+    background-image:
+      linear-gradient(to right, #ffffff12 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff12 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 1;
+    mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 10%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 10%, transparent 82%);
+  }
+
+  .wz-vignette {
+    background: radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      #ffffff0a 0%,
+      transparent 62%
+    );
+  }
+
+  /* Pointer-follow sheen, rAF driven by SheenLayer. Hover only — nothing is
+     hidden at rest; dark cards glow white, paper cards glow obsidian. */
+  .wz-sheen {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .wz-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 50%),
+      #09090b0a,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--speed-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .wz-sheen--dark::after {
+    background: radial-gradient(
+      300px circle at var(--mx, 50%) var(--my, 50%),
+      #ffffff14,
+      transparent 70%
+    );
+  }
+
+  .wz-sheen:hover::after,
+  .wz-sheen:focus-within::after {
+    opacity: 1;
+  }
+
+  .wz-sheen:hover {
+    border-color: #ffffff3d;
+  }
+
+  /* Entrance: transform-only, staggered with --i. Content is painted at
+     opacity 1 from the first frame. */
+  .wz-rise {
+    animation: wz-rise 620ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .wz-pulse-dot {
+    animation: wz-pulse-dot 2.4s var(--ease-out) infinite;
+  }
+
+  .wz-drift {
+    animation: wz-drift 18s ease-in-out infinite;
+  }
+
+  .wz-band {
+    background: var(--color-obsidian);
+    color: #ffffff;
+  }
+
+  .wz-band .wz-h2,
+  .wz-band .wz-display,
+  .wz-band .wz-h3 {
+    color: #ffffff;
+  }
+
+  .wz-band .wz-body,
+  .wz-band .wz-lede {
+    color: var(--color-mist);
+  }
+
+  .wz-band .wz-label,
+  .wz-band .wz-kicker {
+    color: var(--color-nebula);
+  }
+
+  .wz-band .wz-card {
+    border-color: var(--color-line-dark);
+    background: var(--color-obsidian-2);
+  }
+
+  .wz-hairline-dark {
+    border-color: var(--color-line-dark);
+  }
+
+  /* Animated 3-Track signal conduit (SVG). */
+  .wz-conduit-line {
+    stroke: #3f3f46;
+    stroke-width: 1;
+  }
+
+  .wz-conduit-pulse {
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 14 206;
+    animation: wz-travel 3.2s linear infinite;
+    filter: drop-shadow(0 0 4px #ffffffcc);
+  }
+
+  .wz-conduit-pulse:nth-of-type(2) {
+    animation-delay: 1.05s;
+  }
+
+  .wz-conduit-pulse:nth-of-type(3) {
+    animation-delay: 2.1s;
+  }
+
+  .wz-ring {
+    transition: stroke-dashoffset 520ms var(--ease-out);
+  }
+
+  [data-conduit-active="track-01"] .wz-conduit-line {
+    stroke: #27272a;
+  }
+
+  [data-conduit-active="track-01"] .wz-conduit-track-01,
+  [data-conduit-active="track-02"] .wz-conduit-track-02,
+  [data-conduit-active="track-03"] .wz-conduit-track-03 {
+    stroke: #ffffff;
+  }
+
+  /* Arabic: Cairo owns every glyph — no tracking, no system-mono fallback. */
+  [dir="rtl"],
+  [dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] {
+    --font-display: var(--font-cairo), "Cairo", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-cairo), "Cairo", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-cairo), "IBM Plex Mono", ui-monospace, monospace;
+    --font-ar: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  [dir="rtl"] .wz-body,
+  [dir="rtl"] .wz-lede {
+    line-height: 1.85;
+  }
+
+  [dir="rtl"] .wz-btn {
+    font-weight: 600;
+  }
+
+  [dir="rtl"] .wz-display,
+  [dir="rtl"] .wz-h2 {
+    line-height: 1.18;
+  }
+}
