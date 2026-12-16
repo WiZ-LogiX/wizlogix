@@ -18,11 +18,32 @@ import {
   X,
 } from "lucide-react";
 import "@/styles/flagship.css";
+import enMessages from "../../messages/en.json";
+import arMessages from "../../messages/ar.json";
 
 export type Locale = "en" | "ar";
 
+const SUMMARY_FORMS: Record<Locale, Record<string, string>> = {
+  en: { ...enMessages.intake.errors.summaryFields },
+  ar: { ...arMessages.intake.errors.summaryFields },
+};
+
+function summarizeFields(locale: Locale, count: number) {
+  const forms = SUMMARY_FORMS[locale];
+  const rule = new Intl.PluralRules(locale).select(count);
+  const template = (count === 2 ? forms.two : undefined) ?? forms[rule] ?? forms.other;
+  const value = new Intl.NumberFormat(locale, { useGrouping: false, numberingSystem: "latn" }).format(count);
+  return template.replace("{count}", value);
+}
+
+const RLI = "\u2067";
+const LRI = "\u2066";
+const PDI = "\u2069";
+const isolateLtr = (value: string) => `${LRI}${value}${PDI}`;
+
 interface WiznuxFlagshipProps {
   initialLocale?: Locale;
+  page?: "home" | "audit";
 }
 
 type LeakId =
@@ -71,10 +92,14 @@ const COPY = {
       { id: "problem", label: "The Problem" },
       { id: "tracks", label: "3-Track System" },
       { id: "pulse", label: "Leak Check" },
+      { id: "sectors", label: "Sectors" },
       { id: "how", label: "How We Work" },
       { id: "founders", label: "Founders" },
     ],
     bookAudit: "Book the 45-minute audit",
+    booking: {
+      h1: "Book the 45-minute audit",
+    },
     hero: {
       eyebrow: "GROWTH, OPERATIONS AND DATA FOR OWNER-RUN BUSINESSES",
       h1Line1: "Agencies sell clicks. Developers sell code.",
@@ -86,7 +111,7 @@ const COPY = {
       icp: "For businesses that outgrew WhatsApp and Excel, and have no patience for slow, complex systems.",
       icpGeo: "In Egypt, the GCC, and Jordan.",
       services: [
-        "4-Pillar Business Audit",
+        "The 45-minute audit",
         "Offer & BD Strategy",
         "Brand Identity & B2B Profiles",
         "Conversion Websites",
@@ -105,11 +130,11 @@ const COPY = {
       ],
       kpis: [
         { val: "45", unit: "MIN", desc: "Audit with both founders" },
-        { val: "35", unit: "CHECKS", desc: "10 async, 25 live" },
-        { val: "02", unit: "PAGES", desc: "Cash Leak Scorecard" },
+        { val: "35", unit: "CHECKS", desc: "10 before the call, 25 with us on the call" },
+        { val: "02", unit: "PAGES", desc: "Your leak scorecard" },
         { val: "01", unit: "INVOICE", desc: "One partner, one scope" },
       ],
-      readDiag: "Read the diagnosis",
+      readDiag: "See what fails quietly",
     },
     problem: {
       eyebrow: "THE PROBLEM WE SOLVE",
@@ -142,16 +167,16 @@ const COPY = {
     },
     tracks: {
       eyebrow: "CORE SERVICES",
-      title: "One sequence. Start with the diagnosis.",
+      title: "One sequence. Start with the free teardown.",
       sub: "Every engagement begins by measuring where you leak. Then we build only the tracks you need, under one WIZNUX invoice.",
       step00: {
         eyebrow: "STEP 00 · ENTRY",
-        title: "4-Pillar Business Audit",
+        title: "The 45-minute audit",
         body: "Before we propose anything we measure, and the measurement ends in one number: what the leaks cost you a month, with the arithmetic behind it. The scope is written against that number.",
         checks: [
           { idx: "01", text: "45-minute audit with both founders" },
-          { idx: "02", text: "10 async pre-checks" },
-          { idx: "03", text: "25 live operating checks" },
+          { idx: "02", text: "10 checks before the call" },
+          { idx: "03", text: "25 checks with us on the call" },
           { idx: "04", text: "2-page Cash Leak Scorecard and roadmap" },
         ],
         cta: "Book the 45-minute audit",
@@ -172,7 +197,7 @@ const COPY = {
             "Social and paid media",
             "Search, answer and AI-engine visibility (SEO, GEO, AEO)",
           ],
-          cta: "Scope Track 01",
+          cta: enMessages.tracks.items[0].scope,
         },
         {
           num: 2 as const,
@@ -188,7 +213,7 @@ const COPY = {
             "Quote-to-delivery redesign",
             "Custom operational software",
           ],
-          cta: "Scope Track 02",
+          cta: enMessages.tracks.items[1].scope,
         },
         {
           num: 3 as const,
@@ -204,7 +229,7 @@ const COPY = {
             "Per-rep sales scorecards",
             "Power BI and Looker owner dashboards",
           ],
-          cta: "Scope Track 03",
+          cta: enMessages.tracks.items[2].scope,
         },
       ],
     },
@@ -214,17 +239,16 @@ const COPY = {
       sub: "Toggle every symptom you recognize from your week. Your selection attaches straight to your brief with nothing stored on this site.",
       selectHint: "Select every symptom that sounds like your week.",
       reset: "Reset",
-      countLabel: "SYMPTOMS NAMED",
-      notChecked: "NOT CHECKED",
+      countLabel: enMessages.pulse.selectedLabel,
       trackOf: "/ 4",
-      countOf: "/ 12",
+      countOf: enMessages.pulse.ringUnit,
       msgNone: "Select any symptoms you recognize from your week. We will attach them to your brief.",
       msgGrowth: "Start with offer positioning and conversion paths. Better follow-up cannot fix a weak offer.",
       msgOps: "Start with operations and capture. Scaling ads into a leaking inbox burns spend.",
       msgData: "Start with number visibility. Scaling without knowing which campaigns bring profit is guesswork.",
       msgMixed: "Leaks span connected tracks. Step 00 isolates which one to fix first.",
       recPrefix: "Recommended start:",
-      cta: "Attach Selection to Brief",
+      cta: enMessages.pulse.cta,
       note: "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send.",
       groups: [
         {
@@ -262,10 +286,10 @@ const COPY = {
     sectors: {
       eyebrow: "SECTORS WE DIAGNOSE",
       title: "Where These Leaks Show Up Across MENA.",
-      sub: "Same 4-pillar diagnosis, different operational leak. Here is what we uncover and fix most often.",
+      sub: "Same measurement, different operational leak. Here is what we uncover and fix most often.",
       leakLbl: "LEAKS WE FIND",
       fixLbl: "THE WIZNUX FIX",
-      cta: "Scope Your Sector",
+      cta: enMessages.sectors.cta,
       items: [
         {
           idx: "01",
@@ -300,23 +324,23 @@ const COPY = {
       ],
     },
     how: {
-      title: "One sequence. Five steps. It starts with a number.",
+      title: "One sequence. Five steps. It starts with the teardown.",
       sub: "Every engagement starts by putting a number on the leak. Nothing is built until the number justifies it, and everything after the teardown is paid before work starts.",
       steps: [
         {
           tag: "STEP 0 · TEARDOWN",
           title: "The free teardown",
-          body: "Send one URL. We read the page the way a first-time visitor does, and send back what it leaks and what we would fix first. Free, three minutes of our time, no call.",
+          body: "Send your site address. We read the page the way a first-time visitor does, and send back what it leaks and what we would fix first. Free, three minutes of our time, no call.",
           cta: "Send one URL",
         },
         {
           tag: "STEP 1 · AUDIT",
-          title: "The 45-minute audit, 7,500 EGP",
-          body: "Both founders, 35 checks across demand, response, operations and data, and one number at the end: what the leaks cost you a month, and the arithmetic behind it. 7,500 EGP, credited in full against a sprint booked within 14 days.",
+          title: "The 45-minute audit",
+          body: "Both founders, 35 checks across demand, response, operations and data, and one number at the end: what the leaks cost you a month, and the arithmetic behind it. The audit and the sprint are quoted in the proposal.",
         },
         {
           tag: "STEP 2 · SPRINT",
-          title: "The sprint, 25,000 to 35,000 EGP",
+          title: "The sprint, priced from what the audit found",
           body: "The first leak, fixed and running, in ten working days. We fix the first leak the audit ranked, hand it over working, and wire the monthly scorecard that proves it moved.",
         },
         {
@@ -341,13 +365,8 @@ const COPY = {
         name: "Wiz",
         role: "Systems, operations and data",
         track: "TRACK 02 & 03 LEAD",
-        bio: "Enterprise workforce-management discipline applied to owner-run businesses: process engineering, WhatsApp and CRM automation, server-side attribution, and executive BI that holds up to an audit.",
-        pills: [
-          "Enterprise WFM discipline",
-          "Process engineering",
-          "WhatsApp & CRM automation",
-          "Executive BI dashboards",
-        ],
+        bio: enMessages.founders.wiz.bio,
+        pills: [...enMessages.founders.wiz.pills],
       },
       nux: {
         badge: "Growth & Brand",
@@ -372,7 +391,7 @@ const COPY = {
       waBtn: "WhatsApp",
       emailBtn: "Email",
       callBtn: "Call",
-      stepTag: "STEP 01 OF 01 · EXECUTIVE BRIEF",
+      stepTag: enMessages.intake.step,
       disclosure: "This prepares a ready-to-send message for WhatsApp or Email. Press Send there. Nothing is stored on this site.",
       nameLbl: "Full Name",
       namePh: "Your full name",
@@ -382,31 +401,34 @@ const COPY = {
       marketPh: "Select a market",
       markets: ["Egypt", "Saudi Arabia / UAE / GCC", "Jordan / Regional"],
       waLbl: "WhatsApp Number",
-      siteLbl: "Website",
+      siteLbl: "Your website URL",
+      siteLblTeardown: "Your website URL",
+      siteErr: enMessages.intake.errors.websiteRequired,
+      requiredMsg: enMessages.intake.errors.required,
       sitePh: "yourdomain.com",
       modeLbl: "How would you like to start?",
-      auditTitle: "Business audit",
+      auditTitle: "The 45-minute audit",
       auditBadge: "RECOMMENDED",
       auditSub: "We measure the leaks first, then write the scope.",
       directTitle: "Specific service",
       directBadge: "FAST-TRACK",
       directSub: "You know the deliverable. Tell us which.",
-      teardownTitle: "Free teardown",
+      teardownTitle: "The free teardown",
       teardownBadge: "STEP 0",
-      teardownSub: "It is free. A founder reads it, not a template. It is not a proposal, and no price comes with it. What comes after it does have a price: the 45-minute audit is 7,500 EGP, credited in full against a sprint booked within 14 days.",
+      teardownSub: enMessages.intake.teardownSub,
       delivLbl: "Select the deliverables you need",
       delivHint: "Select all that apply.",
       pulseAttached: "Leak check attached:",
-      submit: "Prepare Brief to Send",
+      submit: enMessages.intake.submit,
       submittedTitle: "Your brief is ready.",
       submittedBody: "Choose WhatsApp or Email below and press Send to deliver your brief to the founders, or call us directly.",
       openWa: "Send Brief via WhatsApp",
       privacy: "Your brief stays with the founders. No lists, no resale.",
       replyTime: "We answer within four working hours, Sunday to Thursday, 9am to 6pm Cairo. Anything that arrives outside those hours is answered the next working morning.",
-      policy: "Every proposal is scoped after diagnosis. Two entry prices are fixed and published: the audit at 7,500 EGP, credited in full against a sprint booked within 14 days, and the sprint at 25,000 to 35,000 EGP. Everything after that is scoped from what the audit found. One WIZNUX invoice. Work in the GCC is quoted here in Egyptian pounds and invoiced in local currency at the rate on the day the proposal is dated.",
+      policy: "Every proposal is scoped after the 45-minute audit. The 45-minute audit and the sprint are quoted in the proposal. Everything after that is scoped from what the 45-minute audit found. One WIZNUX invoice. Work in the GCC is invoiced in local currency at the rate on the day the proposal is dated.",
     },
     footer: {
-      desc: "Service-first growth, operations, and data partner for owner-run businesses across MENA. One diagnosis, one scope, one invoice.",
+      desc: "Service-first growth, operations, and data partner for owner-run businesses across MENA. One 45-minute audit, one scope, one invoice.",
       sectionsTitle: "Sections",
       sectorsLink: "Sectors",
       contactTitle: "Contact",
@@ -426,22 +448,26 @@ const COPY = {
       { id: "problem", label: "المشكلة" },
       { id: "tracks", label: "المسارات الثلاثة" },
       { id: "pulse", label: "فحص التسرب" },
+      { id: "sectors", label: "القطاعات" },
       { id: "how", label: "كيف نعمل" },
       { id: "founders", label: "المؤسسان" },
     ],
     bookAudit: "احجز جلسة الـ45 دقيقة",
+    booking: {
+      h1: "احجز جلسة الـ45 دقيقة",
+    },
     hero: {
       eyebrow: "النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
       h1Line1: "وكالات التسويق تبيع النقرات. المبرمجون يبيعون الكود.",
       h1Line2: "ولا أحد يحمي هامش ربحك.",
       sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدويًا على Excel. تقارير تصل بعد أن يكون المال قد خرج. تضع WIZNUX رقمًا لما تكلفك إياه هذه التسريبات شهريًا، ثم تعالج فقط ما يبرره الرقم.",
-      ctaPrimary: "احصل على التشخيص المجاني",
+      ctaPrimary: "احصل على الفحص المجاني",
       ctaSecondary: "احجز جلسة الـ45 دقيقة",
-      replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحاً إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
+      replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحًا إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
       icp: "للشركات التي تجاوزت مرحلة WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة.",
       icpGeo: "في مصر والخليج والأردن.",
       services: [
-        "التشخيص الرباعي للأعمال",
+        "جلسة الـ45 دقيقة",
         "استراتيجية العرض وتطوير الأعمال",
         "هوية العلامة وملفات B2B",
         "مواقع مبنية للتحويل",
@@ -459,17 +485,17 @@ const COPY = {
         "لوحات Power BI و Looker",
       ],
       kpis: [
-        { val: "45", unit: "دقيقة", desc: "جلسة تشخيص مع المؤسسين" },
-        { val: "35", unit: "فحصاً", desc: "10 مسبقة و25 مباشرة" },
-        { val: "02", unit: "صفحتان", desc: "بطاقة تسرب الإيراد" },
+        { val: "45", unit: "دقيقة", desc: "جلسة الـ45 دقيقة مع المؤسسين" },
+        { val: "35", unit: "فحصًا", desc: "10 قبل الجلسة و25 معنا في الجلسة" },
+        { val: "02", unit: "صفحتان", desc: "بطاقة قياس التسرب" },
         { val: "01", unit: "فاتورة", desc: "شريك واحد، نطاق واحد" },
       ],
-      readDiag: "اقرأ التشخيص",
+      readDiag: "شاهد ما يتعطل بصمت",
     },
     problem: {
       eyebrow: "المشكلة التي نحلها",
       title: "ثلاثة أنظمة تتعطل بصمت.",
-      sub: "تتعطل داخل أغلب الشركات التي يديرها أصحابها، ولكل منها مورد مختلف يحاسبك شهرياً ولا يرى ما يفعله الآخران.",
+      sub: "تتعطل داخل أغلب الشركات التي يديرها أصحابها، ولكل منها مورد مختلف يحاسبك شهريًا ولا يرى ما يفعله الآخران.",
       cards: [
         {
           idx: "01",
@@ -481,15 +507,15 @@ const COPY = {
         {
           idx: "02",
           tag: "المسار 02 · التشغيل",
-          title: "WhatsApp و Excel يؤديان عمل نظام كامل",
-          body: "استفسارات تنتظر حتى الصباح. عروض أسعار تعاد كتابتها يدوياً مع كل تعديل. وعمل يتعثر بين المبيعات والتنفيذ. كل تعديل يأكل من الهامش.",
+          title: "WhatsApp و Excel يقومان بدور نظام كامل",
+          body: "استفسارات تنتظر حتى الصباح. عروض أسعار تعاد كتابتها يدويًا مع كل تعديل. وعمل يتعثر بين المبيعات والتنفيذ. كل تعديل يأكل من الهامش.",
           punch: "الشركة تعمل بذاكرة المؤسس.",
         },
         {
           idx: "03",
           tag: "المسار 03 · البيانات",
           title: "قرارات بلا رؤية",
-          body: "تكلفة الرسالة تبدو جيدة، لكن تكلفة العميل الذي يدفع فعلياً مجهولة. ولا أحد يعرف بدقة كم ربح كل مشروع.",
+          body: "تكلفة الرسالة تبدو جيدة، لكن تكلفة العميل الذي يدفع فعليًا مجهولة. ولا أحد يعرف بدقة كم ربح كل مشروع.",
           punch: "التقرير يصل بعد أسابيع من خروج المال.",
         },
       ],
@@ -497,16 +523,16 @@ const COPY = {
     },
     tracks: {
       eyebrow: "الخدمات الأساسية",
-      title: "تسلسل واحد. نبدأ بالتشخيص.",
+      title: "تسلسل واحد. نبدأ بالفحص المجاني.",
       sub: "كل تعاون يبدأ بقياس مواضع التسرب. بعدها نبني المسارات التي تحتاجها فقط، تحت فاتورة WIZNUX واحدة.",
       step00: {
         eyebrow: "الخطوة 00 · البداية",
-        title: "التشخيص الرباعي للأعمال",
-        body: "قبل أن نقترح أي شيء نقيس، وينتهي القياس برقم واحد: كم تكلفك التسريبات شهريًا، مع الحساب الذي وراءه. ويُكتب النطاق على أساس هذا الرقم.",
+        title: "جلسة الـ45 دقيقة",
+        body: "قبل أن نقترح أي شيء نقيس، وينتهي القياس برقم واحد: كم تكلفك التسريبات شهريًا، مع الحساب الكامن وراءه. ويُكتب النطاق على أساس هذا الرقم.",
         checks: [
-          { idx: "01", text: "جلسة تشخيص من 45 دقيقة مع المؤسسين" },
-          { idx: "02", text: "10 فحوصات مسبقة غير متزامنة" },
-          { idx: "03", text: "25 فحصاً تشغيلياً مباشراً" },
+          { idx: "01", text: "جلسة الـ45 دقيقة مع المؤسسين" },
+          { idx: "02", text: "10 فحوصات قبل الجلسة" },
+          { idx: "03", text: "25 فحصًا معنا في الجلسة" },
           { idx: "04", text: "بطاقة تسرب الإيراد من صفحتين وخارطة طريق" },
         ],
         cta: "احجز جلسة الـ45 دقيقة",
@@ -527,7 +553,7 @@ const COPY = {
             "السوشيال ميديا والإعلانات المدفوعة",
             "الظهور في البحث والإجابات ومحركات الذكاء الاصطناعي (SEO, GEO, AEO)",
           ],
-          cta: "حدد نطاق المسار 01",
+          cta: arMessages.tracks.items[0].scope,
         },
         {
           num: 2 as const,
@@ -543,7 +569,7 @@ const COPY = {
             "إعادة تصميم المسار من التسعير إلى التسليم",
             "برمجيات تشغيل مخصصة",
           ],
-          cta: "حدد نطاق المسار 02",
+          cta: arMessages.tracks.items[1].scope,
         },
         {
           num: 3 as const,
@@ -559,27 +585,26 @@ const COPY = {
             "بطاقات أداء لكل مندوب مبيعات",
             "لوحات تحكم تنفيذية عبر Power BI و Looker",
           ],
-          cta: "حدد نطاق المسار 03",
+          cta: arMessages.tracks.items[2].scope,
         },
       ],
     },
     pulse: {
       eyebrow: "فحص التسرب في 30 ثانية",
       title: "أين يتسرب الإيراد الآن؟",
-      sub: "اختر كل عرض تلمسه في أسبوعك. يُرفق اختيارك بملخصك مباشرة، ولا يُحفظ شيء على هذا الموقع.",
-      selectHint: "اختر كل عرض يشبه أسبوع عملك.",
+      sub: "اختر كل عَرَض تلمسه في أسبوعك. يُرفق اختيارك بملخصك مباشرة، ولا يُحفظ شيء على هذا الموقع.",
+      selectHint: "اختر كل عَرَض يشبه أسبوع عملك.",
       reset: "إعادة ضبط",
-      countLabel: "أعراض محددة",
-      notChecked: "لم يُفحص",
+      countLabel: arMessages.pulse.selectedLabel,
       trackOf: "من 4",
-      countOf: "من 12",
-      msgNone: "اختر أي أعراض تلمسها في أسبوع عملك، وسنرفقها بملخصك تلقائياً.",
-      msgGrowth: "ابدأ بالتموضع ومسار التحويل أولاً. أفضل نظام متابعة لا يعوض عرضاً ضعيفاً.",
-      msgOps: "ابدأ بالتشغيل والاستقبال أولاً. زيادة الإعلانات على مسار متسرب تحرق الميزانية.",
-      msgData: "ابدأ بوضوح الأرقام أولاً. التوسع دون معرفة الحملات التي تحقق ربحاً فعلياً هو مخاطرة عمياء.",
-      msgMixed: "التسرب يمتد عبر عدة مسارات مترابطة. الخطوة 00 تحدد أين نبدأ أولاً.",
+      countOf: arMessages.pulse.ringUnit,
+      msgNone: "اختر أي أعراض تلمسها في أسبوع عملك، وسنرفقها بملخصك تلقائيًا.",
+      msgGrowth: "ابدأ بالتموضع ومسار التحويل أولًا. أفضل نظام متابعة لا يعوض عرضًا ضعيفًا.",
+      msgOps: "ابدأ بالتشغيل والاستقبال أولًا. زيادة الإعلانات على مسار متسرب تحرق الميزانية.",
+      msgData: "ابدأ بوضوح الأرقام أولًا. التوسع دون معرفة الحملات التي تحقق ربحًا فعليًا هو مخاطرة عمياء.",
+      msgMixed: "التسرب يمتد عبر عدة مسارات مترابطة. الخطوة 00 تحدد أين نبدأ أولًا.",
       recPrefix: "نقطة البداية الموصى بها:",
-      cta: "أرفق اختيارك بالملخص",
+      cta: arMessages.pulse.cta,
       note: "تُرفق أعراضك المختارة بالملخص أدناه. لا يُرسل أو يُحفظ شيء قبل أن تضغط إرسال بنفسك.",
       groups: [
         {
@@ -588,7 +613,7 @@ const COPY = {
           items: [
             { id: "generic_ads" as LeakId, text: "إعلاناتك تشبه المنافسين ولا تميّز عرضك" },
             { id: "landing_friction" as LeakId, text: "صفحات بطيئة أو معقّدة تضيّع العملاء الجاهزين" },
-            { id: "junk_leads" as LeakId, text: "رسائل كثيرة غير جادة تستهلك وقت فريق المبيعات" },
+            { id: "junk_leads" as LeakId, text: "رسائل كثيرة من باحثي سعر تستهلك وقت فريق المبيعات" },
             { id: "no_repeat" as LeakId, text: "لا يوجد نظام واضح لإعادة الشراء أو الترشيحات" },
           ],
         },
@@ -596,9 +621,9 @@ const COPY = {
           track: 2,
           label: "المسار 02 · التشغيل والأنظمة",
           items: [
-            { id: "wa_replies" as LeakId, text: "بطء الرد نهاراً أو ضياع رسائل WhatsApp ليلاً" },
+            { id: "wa_replies" as LeakId, text: "بطء الرد نهارًا أو ضياع رسائل WhatsApp ليلًا" },
             { id: "inbox_followup" as LeakId, text: "فوضى رسائل مشتركة وغياب المتابعة المنتظمة للعملاء" },
-            { id: "excel_quoting" as LeakId, text: "تسعير يدوي على Excel يسبب أخطاء وتأخيراً" },
+            { id: "excel_quoting" as LeakId, text: "تسعير يدوي على Excel يسبب أخطاء وتأخيرًا" },
             { id: "broken_handoffs" as LeakId, text: "تسليم غير منضبط بين المبيعات والتنفيذ يعيد العمل" },
           ],
         },
@@ -607,20 +632,20 @@ const COPY = {
           label: "المسار 03 · الرؤية والأرقام",
           items: [
             { id: "ad_to_revenue" as LeakId, text: "لا تعرف بدقة أي إعلان يجلب عملاء فعليين يدفعون" },
-            { id: "cheap_messages" as LeakId, text: "تدفع مقابل رسائل رخيصة لكنها نادراً ما تتحول لمبيعات" },
+            { id: "cheap_messages" as LeakId, text: "تدفع مقابل رسائل رخيصة لكنها نادرًا ما تتحول لمبيعات" },
             { id: "blind_profit" as LeakId, text: "لا توجد رؤية لحظية لصافي الربح الحقيقي لكل عميل أو مشروع" },
-            { id: "manual_reports" as LeakId, text: "تجميع التقارير يدوياً من ملفات متفرقة وذاكرة الفريق" },
+            { id: "manual_reports" as LeakId, text: "تجميع التقارير يدويًا من ملفات متفرقة وذاكرة الفريق" },
           ],
         },
       ],
     },
     sectors: {
-      eyebrow: "القطاعات التي نشخصها",
+      eyebrow: "القطاعات التي نخدمها",
       title: "أين تظهر هذه التسريبات في أسواق المنطقة.",
-      sub: "التشخيص الرباعي واحد، والتسريب يختلف باختلاف القطاع. إليك أكثر ما نكشفه ونعالجه.",
+      sub: "القياس واحد، والتسريب يختلف باختلاف القطاع. إليك أكثر ما نكشفه ونعالجه.",
       leakLbl: "التسربات التي نجدها",
       fixLbl: "حل WIZNUX",
-      cta: "حدّد نطاق قطاعك",
+      cta: arMessages.sectors.cta,
       items: [
         {
           idx: "01",
@@ -637,8 +662,8 @@ const COPY = {
         {
           idx: "03",
           name: "الأثاث والمطابخ",
-          leaks: ["استفسارات WhatsApp أكثر مما يستطيع أحد الرد عليه", "مقاسات وتعديلات تضيع في المحادثات", "لا تتبع من العربون حتى التسليم"],
-          fix: "كل استفسار يُلتقط وله مالك، والتعديلات على سجل واحد، والعربون حتى التسليم متتبع في مكان واحد.",
+          leaks: ["استفسارات WhatsApp أكثر مما يستطيع أحد الرد عليه", "مقاسات وتعديلات تضيع في المحادثات", "لا يوجد تتبّع من العربون حتى التسليم"],
+          fix: "كل استفسار يُلتقط وله مالك، والتعديلات محفوظة على سجل واحد، ويُتتبَّع العربون حتى التسليم في مكان واحد.",
         },
         {
           idx: "04",
@@ -649,35 +674,35 @@ const COPY = {
         {
           idx: "05",
           name: "اللياقة والتغذية",
-          leaks: ["استفسارات تجربة لا تتحول", "تجديدات لا يتابعها أحد", "لا رؤية للإيراد لكل مشترك"],
-          fix: "مسار تجربة له مالك ووقت استجابة، وتجديدات يتابعها النظام، وإيراد لكل مشترك في صفحة واحدة.",
+          leaks: ["استفسارات التجربة لا تتحول إلى مشتركين", "تجديدات لا يتابعها أحد", "لا رؤية للإيراد لكل مشترك"],
+          fix: "مسار التجربة له مالك ووقت استجابة، وتجديدات يتابعها النظام، وإيراد لكل مشترك في صفحة واحدة.",
         },
       ],
     },
     how: {
-      title: "تسلسل واحد. خمس خطوات. يبدأ برقم.",
-      sub: "كل تعاون يبدأ بوضع رقم على التسريب. لا نبني شيئًا قبل أن يبرر الرقم ذلك، وكل ما يأتي بعد التشخيص المجاني يُدفع قبل بدء العمل.",
+      title: "تسلسل واحد. خمس خطوات. يبدأ بالفحص المجاني.",
+      sub: "كل تعاون يبدأ بوضع رقم على التسريب. لا نبني شيئًا قبل أن يبرر الرقم ذلك، وكل ما يأتي بعد الفحص المجاني يُدفع قبل بدء العمل.",
       steps: [
         {
           tag: "الخطوة 0",
-          title: "تشخيص مجاني لصفحة واحدة",
-          body: "أرسل رابطًا واحدًا. نقرأ الصفحة كما يراها زائر لأول مرة، ونعيد إليك ما يتسرّب منها وما نصلحه أولًا. مجانًا، وثلاث دقائق من وقتنا، وبلا مكالمة.",
-          cta: "أرسل رابطًا واحدًا",
+          title: "الفحص المجاني",
+          body: "أرسل رابط موقعك. نقرأ الصفحة كما يراها زائر لأول مرة، ونعيد إليك ما يتسرّب منها وما نصلحه أولًا. مجانًا، وثلاث دقائق من وقتنا، وبلا مكالمة.",
+          cta: "احصل على الفحص المجاني",
         },
         {
           tag: "الخطوة 1",
-          title: "جلسة الـ45 دقيقة، 7,500 جنيه مصري",
-          body: "المؤسسان معًا، 35 فحصًا عبر الطلب والاستجابة والتشغيل والبيانات، ورقم واحد في النهاية: كم تكلفك التسريبات شهريًا، والحساب الذي وراءه. 7,500 جنيه مصري، تُخصم بالكامل من سبرنت تحجزه خلال 14 يومًا.",
+          title: "جلسة الـ45 دقيقة",
+          body: "المؤسسان معًا، 35 فحصًا عبر الطلب والاستجابة والتشغيل والبيانات، ورقم واحد في النهاية: كم تكلفك التسريبات شهريًا، والحساب الكامن وراءه. وتُحدَّد تكلفة جلسة الـ45 دقيقة والتنفيذ في العرض.",
         },
         {
           tag: "الخطوة 2",
-          title: "السبرنت، من 25,000 إلى 35,000 جنيه مصري",
-          body: "أول تسريب، نصلحه ونشغّله خلال عشرة أيام عمل. نصلح أول تسريب رتّبه التشخيص، ونسلّمه يعمل، ونربط بطاقة الأرقام الشهرية التي تثبت أنه تحرّك.",
+          title: "التنفيذ، وتُحدَّد تكلفته بناءً على نتائج جلسة الـ45 دقيقة",
+          body: "أول تسريب، نصلحه ونشغّله خلال عشرة أيام عمل. نصلح أول تسريب رتّبته جلسة الـ45 دقيقة، ونسلّمه يعمل، ونربط بطاقة الأرقام الشهرية التي تثبت أنه تحرّك.",
         },
         {
           tag: "الخطوة 3",
           title: "الباقي، مسار واحد في كل مرة",
-          body: "فقط المسارات التي يبررها الرقم: النمو والطلب، الأنظمة والتشغيل، البيانات والإسناد. يُحدد نطاقها بعد التشخيص، لا قبله.",
+          body: "فقط المسارات التي يبررها الرقم: النمو والطلب، الأنظمة والتشغيل، البيانات والإسناد. يُحدد نطاقها بعد جلسة الـ45 دقيقة، لا قبله.",
         },
         {
           tag: "الخطوة 4",
@@ -689,20 +714,15 @@ const COPY = {
     founders: {
       eyebrow: "تنفيذ مباشر من المؤسسين",
       title: "مؤسسان. بلا مبتدئين وبلا حلقات وسيطة.",
-      sub: "تعمل معنا مباشرة عبر النمو والتشغيل والبيانات. كل ملخص يقرؤه من سينفذ العمل بنفسه، وتحت فاتورة واحدة.",
+      sub: "تعمل مباشرة مع المؤسسَين عبر النمو والتشغيل والبيانات. كل ملخص يقرؤه من سينفذ العمل بنفسه، وتحت فاتورة واحدة.",
       wiz: {
         badge: "الأنظمة والبيانات",
         archetype: "مؤسس شريك",
         name: "Wiz",
         role: "الأنظمة والعمليات والبيانات",
         track: "قائد المسارين 02 و 03",
-        bio: "انضباط إدارة القوى العاملة المؤسسية مطبّق على الشركات التي يديرها أصحابها: هندسة العمليات، وأتمتة WhatsApp و CRM، والإسناد من جهة الخادم، ولوحات BI تنفيذية تصمد أمام التدقيق.",
-        pills: [
-          "صرامة Enterprise WFM",
-          "هندسة العمليات",
-          "أتمتة WhatsApp و CRM",
-          "لوحات BI تنفيذية",
-        ],
+        bio: arMessages.founders.wiz.bio,
+        pills: [...arMessages.founders.wiz.pills],
       },
       nux: {
         badge: "النمو والهوية",
@@ -719,7 +739,7 @@ const COPY = {
       },
     },
     intake: {
-      eyebrow: "ابدأ ملخصك",
+      eyebrow: arMessages.intake.eyebrow,
       title: "جاهز لترى أين تفقد شركتك سيولتها؟",
       sub: "دقيقتان الآن قد توفران الكثير من الإنفاق في الظلام. كل ملخص يصل مباشرة إلى المؤسسين اللذين سينفذان العمل.",
       talkTitle: "تفضل التواصل مباشرة؟",
@@ -727,7 +747,7 @@ const COPY = {
       waBtn: "واتساب",
       emailBtn: "إيميل",
       callBtn: "اتصال",
-      stepTag: "الخطوة 01 من 01 · ملخص تنفيذي",
+      stepTag: arMessages.intake.step,
       disclosure: "يجهّز النموذج رسالة جاهزة للإرسال عبر WhatsApp أو البريد الإلكتروني. اضغط إرسال هناك. لا يُحفظ شيء على هذا الموقع.",
       nameLbl: "الاسم الكامل",
       namePh: "اكتب اسمك الكامل",
@@ -738,30 +758,33 @@ const COPY = {
       markets: ["مصر", "السعودية / الإمارات / الخليج", "الأردن / إقليمي"],
       waLbl: "رقم الواتساب (WhatsApp)",
       siteLbl: "الموقع الإلكتروني",
+      siteLblTeardown: "رابط موقعك",
+      siteErr: arMessages.intake.errors.websiteRequired,
+      requiredMsg: arMessages.intake.errors.required,
       sitePh: "yourdomain.com",
       modeLbl: "كيف تفضّل أن تبدأ؟",
-      auditTitle: "تشخيص الأعمال",
+      auditTitle: "جلسة الـ45 دقيقة",
       auditBadge: "موصى به",
-      auditSub: "نقيس التسرب أولاً، ثم نكتب النطاق بناءً على الأدلة.",
+      auditSub: "نقيس التسرب أولًا، ثم نكتب النطاق بناءً على الأدلة.",
       directTitle: "خدمة محددة",
       directBadge: "مسار سريع",
       directSub: "تعرف المخرج المطلوب. أخبرنا به.",
-      teardownTitle: "تشخيص مجاني",
+      teardownTitle: "الفحص المجاني",
       teardownBadge: "الخطوة 0",
-      teardownSub: "الفحص مجاني. يقرأه أحد المؤسسين، لا قالب جاهز. وهو ليس عرضًا، ولا يأتي معه أي تسعير. أما ما يأتي بعده فله سعر: جلسة الـ45 دقيقة بـ 7,500 جنيه مصري، تُخصم بالكامل من سبرنت تحجزه خلال 14 يومًا.",
+      teardownSub: arMessages.intake.teardownSub,
       delivLbl: "حدّد المخرجات التي تحتاجها",
       delivHint: "اختر كل ما ينطبق.",
       pulseAttached: "فحص التسرب المرفق:",
-      submit: "تجهيز الملخص للإرسال",
+      submit: arMessages.intake.submit,
       submittedTitle: "ملخصك جاهز.",
       submittedBody: "اختر WhatsApp أو البريد الإلكتروني أدناه واضغط إرسال ليصل ملخصك إلى المؤسسين، أو اتصل بنا مباشرة.",
       openWa: "إرسال الملخص عبر WhatsApp",
-      privacy: "ملخصك يبقى مع المؤسسين. لا قوائم بريدية ولا إعادة بيع.",
-      replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحاً إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
-      policy: "كل عرض يُكتب لشركتك بعد التشخيص. سعران معلنان وثابتان للدخول: التشخيص بـ 7,500 جنيه مصري تُخصم بالكامل من سبرنت تحجزه خلال 14 يومًا، والسبرنت من 25,000 إلى 35,000 جنيه مصري. وكل ما بعد ذلك يُحدد نطاقه من نتائج التشخيص. فاتورة WIZNUX واحدة. والعمل في الخليج يُعرض هنا بالجنيه المصري ويُفوتر بالعملة المحلية بسعر يوم تاريخ العرض.",
+      privacy: "لا نشارك ملخصك مع أي جهة، ولا نستخدمه في قوائم تسويقية.",
+      replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحًا إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
+      policy: "كل عرض يُكتب لشركتك بعد جلسة الـ45 دقيقة. تُحدَّد تكلفة جلسة الـ45 دقيقة والتنفيذ في العرض نفسه. وكل ما بعد ذلك يُحدد نطاقه من نتائج جلسة الـ45 دقيقة. فاتورة WIZNUX واحدة. والعمل في الخليج يُفوتر بالعملة المحلية بسعر يوم تاريخ العرض.",
     },
     footer: {
-      desc: "شريك يبدأ بالخدمة في النمو والتشغيل والبيانات للشركات التي يديرها أصحابها في المنطقة. تشخيص واحد، نطاق واحد، فاتورة واحدة.",
+      desc: "شريك يضع الخدمة أولًا في النمو والتشغيل والبيانات للشركات التي يديرها أصحابها في المنطقة. جلسة واحدة، نطاق واحد، فاتورة واحدة.",
       sectionsTitle: "الأقسام",
       sectorsLink: "القطاعات",
       contactTitle: "تواصل",
@@ -782,7 +805,7 @@ function renderFormattedText(text: string) {
   // and Arabic-joined pairs stay whole so bidi never splits them
   // (which flipped "Power BI" into "BI Power" in /ar).
   const regex =
-    /(\(CPQL\)|\(SOPs\)|\(Enterprise WFM\)|WhatsApp و Excel|WhatsApp و CRM|Power BI و Looker|GA4 و GTM|Enterprise WFM|Power BI|Looker|Meta CAPI|CAPI|WhatsApp|GA4|GTM|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|54\+|WIZNUX|Wiz|Nux|\bBI\b)/g;
+    /(\(CPQL\)|\(SOPs\)|WhatsApp و Excel|WhatsApp و CRM|Power BI و Looker|GA4 و GTM|Power BI|Looker|Meta CAPI|CAPI|WhatsApp|GA4|GTM|CRM|CPQL|ROAS|SOPs|B2B|2-page|server-side|54\+|WIZNUX|Wiz|Nux|\bBI\b)/g;
   const parts = text.split(regex);
   return parts.map((part, i) =>
     i % 2 === 1 ? (
@@ -808,7 +831,7 @@ function renderPulseText(text: string) {
   );
 }
 
-export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipProps) {
+export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: WiznuxFlagshipProps) {
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [scrollPct, setScrollPct] = useState(0);
@@ -820,7 +843,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   // Leak check: starts empty, nothing preselected before the visitor clicks
   const [selectedLeaks, setSelectedLeaks] = useState<LeakId[]>(DEFAULT_LEAKS);
 
-  // Conversion Gate: defaults to Full 4-Pillar Business Audit
+  // Conversion Gate: defaults to The 45-minute audit
   const [entryMode, setEntryMode] = useState<"audit" | "direct" | "teardown">("audit");
   const [selectedDeliverables, setSelectedDeliverables] = useState<string[]>([]);
   const [attachedPulse, setAttachedPulse] = useState<string[]>([]);
@@ -830,6 +853,24 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   const [whatsapp, setWhatsapp] = useState("");
   const [site, setSite] = useState("");
   const [submittedLinks, setSubmittedLinks] = useState<{ wa: string; email: string } | null>(null);
+  type FieldKey = "fullName" | "company" | "market" | "whatsapp" | "site";
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const fieldIds: Record<FieldKey, string> = {
+    fullName: "intake-name",
+    company: "intake-company",
+    market: "intake-market",
+    whatsapp: "intake-whatsapp",
+    site: "intake-site",
+  };
+  const requiredOrder: FieldKey[] = ["fullName", "company", "market", "whatsapp", "site"];
+  const clearFieldError = (field: FieldKey) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
   const isAr = locale === "ar";
   const t = COPY[locale];
@@ -839,6 +880,24 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
   useEffect(() => {
     setLocale(initialLocale);
   }, [initialLocale]);
+
+  // ?intent= picks the entry card as a real form value: teardown -> free teardown,
+  // service -> specific service, audit or anything else -> the 45-minute audit (the default)
+  useEffect(() => {
+    const intent = new URLSearchParams(window.location.search).get("intent");
+    if (intent === "teardown") setEntryMode("teardown");
+    else if (intent === "service") setEntryMode("direct");
+  }, []);
+
+  useEffect(() => {
+    if (entryMode === "teardown") return;
+    setFieldErrors((prev) => {
+      if (!prev.site) return prev;
+      const next = { ...prev };
+      delete next.site;
+      return next;
+    });
+  }, [entryMode]);
 
   // Sync HTML dir/lang + localStorage
   useEffect(() => {
@@ -920,7 +979,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       // ignore
     }
     const hash = typeof window === "undefined" ? "" : window.location.hash;
-    router.push(`/${next}${hash}`, { scroll: false });
+    router.push(page === "audit" ? `/${next}/audit` : `/${next}${hash}`, { scroll: false });
   };
 
   const scrollToSection = (id: string) => {
@@ -992,34 +1051,50 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const nextErrors: Partial<Record<FieldKey, string>> = {};
+    if (!fullName.trim()) nextErrors.fullName = t.intake.requiredMsg;
+    if (!company.trim()) nextErrors.company = t.intake.requiredMsg;
+    if (!market.trim()) nextErrors.market = t.intake.requiredMsg;
+    if (!whatsapp.trim()) nextErrors.whatsapp = t.intake.requiredMsg;
+    if (entryMode === "teardown" && !site.trim()) nextErrors.site = t.intake.siteErr;
+    setFieldErrors(nextErrors);
+    const firstInvalid = requiredOrder.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      document.getElementById(fieldIds[firstInvalid])?.focus();
+      return;
+    }
     const chosenDeliverables = DELIVERABLES[locale]
       .filter((d) => selectedDeliverables.includes(d.id))
       .map((d) => d.label);
 
+    const brief = isAr ? arMessages.intake.brief : enMessages.intake.brief;
+    const startValue =
+      entryMode === "audit"
+        ? brief.startAudit
+        : entryMode === "direct"
+          ? brief.startDirect
+          : brief.startTeardown;
+    const ltrValue = (value: string) => (isAr ? isolateLtr(value) : value);
+    const websiteValue = site ? ltrValue(site) : brief.websiteEmpty;
     const lines = [
-      `WIZNUX Executive Brief (${locale.toUpperCase()})`,
-      `Name: ${fullName || "-"}`,
-      `Company: ${company || "-"}`,
-      `Market: ${market || "-"}`,
-      `WhatsApp: ${whatsapp || "-"}`,
-      `Website: ${site || "-"}`,
-      `Path: ${
-        entryMode === "audit"
-          ? "Business audit"
-          : entryMode === "direct"
-            ? "Specific service"
-            : isAr
-              ? "تشخيص مجاني"
-              : "Free teardown"
-      }`,
-      chosenDeliverables.length > 0 ? `Deliverables: ${chosenDeliverables.join(", ")}` : "",
+      brief.title,
+      `${brief.name} ${fullName || "-"}`,
+      `${brief.company} ${company || "-"}`,
+      `${brief.market} ${market || "-"}`,
+      `${brief.whatsApp} ${ltrValue(whatsapp || "-")}`,
+      `${brief.website} ${websiteValue}`,
+      `${brief.start} ${startValue}`,
+      chosenDeliverables.length > 0
+        ? `${brief.deliverables} ${chosenDeliverables.join(isAr ? "، " : ", ")}`
+        : "",
       attachedPulse.length > 0
-        ? `Leak check (${attachedPulse.length} of 12): ${attachedPulse.join(" | ")}`
+        ? `${brief.pulse} (${attachedPulse.length} ${brief.of} 12): ${attachedPulse.join(" | ")}`
         : "",
     ].filter(Boolean);
 
-    const body = lines.join("\n");
-    const subject = `WIZNUX Executive Brief | ${company || fullName || "New Inquiry"}`;
+    const rawBody = lines.join("\n");
+    const body = isAr ? `${RLI}${rawBody}${PDI}` : rawBody;
+    const subject = `${brief.subject} | ${company || fullName || brief.newInquiry}`;
     setSubmittedLinks({
       wa: `https://wa.me/201119854494?text=${encodeURIComponent(body)}`,
       email: `mailto:hello@wiznux.xyz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
@@ -1040,16 +1115,19 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       },
       {
         label: t.hero.ctaPrimary,
-        hint: "Step 0",
+        hint: "/teardown",
         run: () => {
           setCmdOpen(false);
-          router.push(`/${locale}/audit`);
+          router.push(`/${locale}/teardown?intent=teardown`);
         },
       },
       {
         label: t.hero.ctaSecondary,
-        hint: "#intake",
-        run: () => goToIntake("audit"),
+        hint: "/audit",
+        run: () => {
+          setCmdOpen(false);
+          router.push(`/${locale}/audit`);
+        },
       },
       {
         label: isAr ? "Switch to English (EN)" : "التبديل إلى العربية (AR)",
@@ -1084,8 +1162,51 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       dir={isAr ? "rtl" : "ltr"}
       className="min-h-screen bg-[#09090B] text-white selection:bg-white selection:text-[#09090B]"
     >
+      {page === "audit" && (
+        <header className="bg-[#09090B] border-b border-zinc-800">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <Link href={`/${locale}`} className="flex items-center gap-3 text-start">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/White Version symbol.png"
+                alt="WIZNUX"
+                className="h-8 w-auto object-contain shrink-0"
+              />
+              <span className="flex flex-col leading-none">
+                <span dir="ltr" className="font-bold text-sm tracking-[0.14em] text-white">
+                  WIZNUX
+                </span>
+                <span className="text-[11px] text-zinc-300 uppercase tracking-[0.16em] mt-1 whitespace-nowrap">
+                  {t.brandSub}
+                </span>
+              </span>
+            </Link>
+            <nav aria-label="Language" dir="ltr" className="flex items-center gap-1.5 text-xs">
+              <button
+                type="button"
+                onClick={() => switchLocale("en")}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                  locale === "en" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => switchLocale("ar")}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                  locale === "ar" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
+                }`}
+              >
+                عربي
+              </button>
+            </nav>
+          </div>
+        </header>
+      )}
+
       {/* FROZEN TOPBAR (FIXED) + 2PX SCROLL PROGRESS */}
-      <header className="fixed print:static top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
+      <header hidden={page === "audit"} className="fixed print:static top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
         <div
           className="absolute top-0 start-0 h-[2px] bg-white z-[60] transition-[width] duration-75"
           style={{ width: `${scrollPct}%` }}
@@ -1165,18 +1286,18 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => goToIntake("audit")}
+            <Link
+              href={`/${locale}/audit`}
               className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               {t.bookAudit}
-            </button>
+            </Link>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Toggle Menu"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
               className="lg:hidden p-2 rounded-md border border-zinc-800 text-zinc-200 hover:text-white"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -1200,6 +1321,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
             <Link
               href={`/${locale}/audit`}
               onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-center py-2.5 rounded-md border border-zinc-700 text-sm font-semibold text-white"
+            >
+              {t.bookAudit}
+            </Link>
+            <Link
+              href={`/${locale}/teardown?intent=teardown`}
+              onClick={() => setMobileMenuOpen(false)}
               className="block w-full text-center mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
             >
               {t.hero.ctaPrimary}
@@ -1208,9 +1336,29 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
         )}
       </header>
 
-      <main className="pt-16">
+      <main className={page === "audit" ? "" : "pt-16"}>
+        {page === "audit" && (
+          <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08] max-w-3xl">
+                {t.booking.h1}
+              </h1>
+              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-800 border border-zinc-800 rounded-card overflow-hidden max-w-4xl">
+                {t.tracks.step00.checks.map((c) => (
+                  <li key={c.idx} className="bg-[#09090B] p-5 flex items-start gap-3">
+                    <span dir="ltr" className="wz-ltr-mono font-mono text-2xs text-zinc-400 pt-0.5">
+                      {c.idx}
+                    </span>
+                    <span className="text-sm sm:text-base text-zinc-100 leading-relaxed">{c.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
         {/* SECTION 01 // OBSIDIAN HERO WITH UNCLIPPED HEADLINE-ALIGNED LOGO SHADOW */}
         <section
+          hidden={page === "audit"}
           id="top"
           className="relative wz-obsidian-grid border-b border-zinc-800/80 overflow-hidden"
         >
@@ -1232,7 +1380,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
-                  <span className="block">{t.hero.h1Line1}</span>
+                  <span className="block">{t.hero.h1Line1}</span>{" "}
                   <span className="block text-zinc-200 mt-1.5">{t.hero.h1Line2}</span>
                 </h1>
 
@@ -1242,19 +1390,18 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
-                    href={`/${locale}/audit`}
+                    href={`/${locale}/teardown?intent=teardown`}
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaPrimary}</span>
                     <DirArrow className="w-4 h-4" />
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => goToIntake("audit")}
+                  <Link
+                    href={`/${locale}/audit`}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-zinc-700 bg-[#141418] text-white text-sm font-medium hover:border-white transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaSecondary}</span>
-                  </button>
+                  </Link>
                 </div>
 
                 <p className="mt-3 max-w-2xl text-xs text-zinc-400 leading-relaxed tracking-wide">
@@ -1284,20 +1431,16 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
             </div>
 
             {/* Services Marquee Strip */}
-            <div className="mt-12 border-y border-zinc-800/90 py-3 overflow-hidden">
-              <div className="wz-marquee-track gap-8 text-xs text-zinc-400 uppercase tracking-[0.18em]">
-                {[
-                  ...t.hero.services,
-                  ...t.hero.services,
-                  ...t.hero.services,
-                  ...t.hero.services,
-                ].map((s, idx) => (
-                  <span key={idx} className="inline-flex items-center gap-8 whitespace-nowrap">
-                    <span className="whitespace-nowrap">{renderFormattedText(s)}</span>
-                    <span className="text-zinc-700">/</span>
-                  </span>
-                ))}
-              </div>
+            <div
+              aria-hidden="true"
+              className="mt-12 border-y border-zinc-800/90 py-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-xs text-zinc-400 uppercase tracking-[0.18em]"
+            >
+              {t.hero.services.map((s, idx) => (
+                <span key={idx} className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="whitespace-nowrap">{renderFormattedText(s)}</span>
+                  <span className="text-zinc-700">/</span>
+                </span>
+              ))}
             </div>
 
             {/* Locked 4-Column Architectural KPI Strip */}
@@ -1333,6 +1476,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
         {/* SECTION 02 // THE PROBLEM WE SOLVE (OBSIDIAN) */}
         <section
+          hidden={page === "audit"}
           id="problem"
           className="scroll-mt-20 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
@@ -1393,6 +1537,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
         {/* SECTION 03 // CORE SERVICES — HIGH-CONTRAST ELEVATED OBSIDIAN 3-TRACK PIPELINE */}
         <section
+          hidden={page === "audit"}
           id="tracks"
           className="scroll-mt-20 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
         >
@@ -1438,14 +1583,13 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => goToIntake("audit")}
+                  <Link
+                    href={`/${locale}/audit`}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
                   >
                     <span>{t.tracks.step00.cta}</span>
                     <DirArrow className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -1542,6 +1686,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
         {/* SECTION 04 // PAPER WHITE CONTRAST BAND: 30-SECOND LEAK PULSE + 5-SECTOR BENTO */}
         <section
+          hidden={page === "audit"}
           id="pulse"
           className="scroll-mt-20 bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
         >
@@ -1670,27 +1815,15 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                         isAr ? "" : "wz-ltr-mono"
                       }`}
                     >
-                      {isAr ? (
-                        <span className="inline-flex items-center gap-1">
-                          <span>{leakCount}</span>
-                          <span>{t.pulse.countOf}</span>
-                        </span>
-                      ) : (
-                        <span>
-                          {leakCount} {t.pulse.countOf}
-                        </span>
-                      )}
+                      <span>
+                        {leakCount} {t.pulse.countOf}
+                      </span>
                     </span>
                   </div>
                   <div className="space-y-1.5 min-w-0">
-                    <span className="block text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                    <span className="block text-[10px] tracking-[0.14em] text-zinc-400">
                       {t.pulse.countLabel}
                     </span>
-                    {leakCount === 0 && (
-                      <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded border border-zinc-700 bg-[#141418] text-white">
-                        {t.pulse.notChecked}
-                      </span>
-                    )}
                   </div>
                 </div>
 
@@ -1791,6 +1924,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
         {/* SECTION 05 // THE ENGAGEMENT SEQUENCE (FIVE STEPS ON OBSIDIAN, STEP 0 FREE → /audit) */}
         <section
+          hidden={page === "audit"}
           id="how"
           className="scroll-mt-20 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
@@ -1820,7 +1954,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                     </p>
                     {"cta" in step && (
                       <Link
-                        href={`/${locale}/audit`}
+                        href={`/${locale}/teardown?intent=teardown`}
                         className="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] transition-colors"
                       >
                         <span>{step.cta}</span>
@@ -1836,6 +1970,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
 
         {/* SECTION 06 // DUAL-FOUNDER AUTHORITY (BOTH CARDS OBSIDIAN: WIZ = WOLF, NUX = BUTTERFLY) */}
         <section
+          hidden={page === "audit"}
           id="founders"
           className="scroll-mt-20 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
         >
@@ -1902,7 +2037,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
         {/* SECTION 07 // EXECUTIVE CONVERSION GATE (CRISP PAPER WHITE) */}
         <section
           id="intake"
-          className="scroll-mt-20 bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
+          className="bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left 5 Cols */}
@@ -1994,46 +2129,86 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.fullName} className="block text-xs font-semibold text-zinc-700 mb-1.5">
                       {t.intake.nameLbl}
                     </label>
                     <input
+                      id={fieldIds.fullName}
                       type="text"
                       required
+                      aria-invalid={fieldErrors.fullName ? true : undefined}
+                      aria-describedby={fieldErrors.fullName ? `${fieldIds.fullName}-error` : undefined}
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        clearFieldError("fullName");
+                      }}
                       placeholder={t.intake.namePh}
-                      className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"
+                      className={`w-full px-3.5 py-2.5 rounded-md border bg-white text-sm text-[#09090B] focus:outline-none ${
+                        fieldErrors.fullName
+                          ? "border-red-600 focus:border-red-600"
+                          : "border-zinc-300 focus:border-[#09090B]"
+                      }`}
                     />
+                    {fieldErrors.fullName && (
+                      <p id={`${fieldIds.fullName}-error`} className="mt-1.5 text-xs text-red-600">
+                        {fieldErrors.fullName}
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.company} className="block text-xs font-semibold text-zinc-700 mb-1.5">
                       {t.intake.companyLbl}
                     </label>
                     <input
+                      id={fieldIds.company}
                       type="text"
                       required
+                      aria-invalid={fieldErrors.company ? true : undefined}
+                      aria-describedby={fieldErrors.company ? `${fieldIds.company}-error` : undefined}
                       value={company}
-                      onChange={(e) => setCompany(e.target.value)}
+                      onChange={(e) => {
+                        setCompany(e.target.value);
+                        clearFieldError("company");
+                      }}
                       placeholder={t.intake.companyPh}
-                      className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"
+                      className={`w-full px-3.5 py-2.5 rounded-md border bg-white text-sm text-[#09090B] focus:outline-none ${
+                        fieldErrors.company
+                          ? "border-red-600 focus:border-red-600"
+                          : "border-zinc-300 focus:border-[#09090B]"
+                      }`}
                     />
+                    {fieldErrors.company && (
+                      <p id={`${fieldIds.company}-error`} className="mt-1.5 text-xs text-red-600">
+                        {fieldErrors.company}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.market} className="block text-xs font-semibold text-zinc-700 mb-1.5">
                       {t.intake.marketLbl}
                     </label>
                     <select
+                      id={fieldIds.market}
                       required
+                      aria-invalid={fieldErrors.market ? true : undefined}
+                      aria-describedby={fieldErrors.market ? `${fieldIds.market}-error` : undefined}
                       value={market}
-                      onChange={(e) => setMarket(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"
+                      onChange={(e) => {
+                        setMarket(e.target.value);
+                        clearFieldError("market");
+                      }}
+                      className={`w-full px-3.5 py-2.5 rounded-md border bg-white text-sm text-[#09090B] focus:outline-none ${
+                        fieldErrors.market
+                          ? "border-red-600 focus:border-red-600"
+                          : "border-zinc-300 focus:border-[#09090B]"
+                      }`}
                     >
                       <option value="">{t.intake.marketPh}</option>
                       {t.intake.markets.map((m) => (
@@ -2042,35 +2217,77 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                         </option>
                       ))}
                     </select>
+                    {fieldErrors.market && (
+                      <p id={`${fieldIds.market}-error`} className="mt-1.5 text-xs text-red-600">
+                        {fieldErrors.market}
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.whatsapp} className="block text-xs font-semibold text-zinc-700 mb-1.5">
                       {t.intake.waLbl}
                     </label>
                     <input
+                      id={fieldIds.whatsapp}
                       type="tel"
                       dir="ltr"
                       required
+                      aria-invalid={fieldErrors.whatsapp ? true : undefined}
+                      aria-describedby={fieldErrors.whatsapp ? `${fieldIds.whatsapp}-error` : undefined}
                       value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
+                      onChange={(e) => {
+                        setWhatsapp(e.target.value);
+                        clearFieldError("whatsapp");
+                      }}
                       placeholder="+20 100 000 0000"
-                      className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"
+                      className={`w-full px-3.5 py-2.5 rounded-md border bg-white text-sm text-[#09090B] focus:outline-none ${
+                        fieldErrors.whatsapp
+                          ? "border-red-600 focus:border-red-600"
+                          : "border-zinc-300 focus:border-[#09090B]"
+                      }`}
                     />
+                    {fieldErrors.whatsapp && (
+                      <p id={`${fieldIds.whatsapp}-error`} className="mt-1.5 text-xs text-red-600">
+                        {fieldErrors.whatsapp}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
-                    {t.intake.siteLbl}
+                  <label htmlFor={fieldIds.site} className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    {entryMode === "teardown" ? t.intake.siteLblTeardown : t.intake.siteLbl}
+                    {entryMode === "teardown" && (
+                      <span className="text-red-600 ms-0.5" aria-hidden="true">
+                        *
+                      </span>
+                    )}
                   </label>
                   <input
+                    id={fieldIds.site}
                     type="text"
                     dir="ltr"
+                    required={entryMode === "teardown"}
+                    aria-required={entryMode === "teardown" || undefined}
+                    aria-invalid={fieldErrors.site ? true : undefined}
+                    aria-describedby={fieldErrors.site ? `${fieldIds.site}-error` : undefined}
                     value={site}
-                    onChange={(e) => setSite(e.target.value)}
+                    onChange={(e) => {
+                      setSite(e.target.value);
+                      clearFieldError("site");
+                    }}
                     placeholder={t.intake.sitePh}
-                    className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 bg-white text-sm text-[#09090B] focus:outline-none focus:border-[#09090B]"
+                    className={`w-full px-3.5 py-2.5 rounded-md border bg-white text-sm text-[#09090B] focus:outline-none ${
+                      fieldErrors.site
+                        ? "border-red-600 focus:border-red-600"
+                        : "border-zinc-300 focus:border-[#09090B]"
+                    }`}
                   />
+                  {fieldErrors.site && (
+                    <p id={`${fieldIds.site}-error`} className="mt-1.5 text-xs text-red-600">
+                      {fieldErrors.site}
+                    </p>
+                  )}
                 </div>
 
                 {/* Hybrid Mode Toggle */}
@@ -2213,6 +2430,12 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
                   </div>
                 )}
 
+                {Object.keys(fieldErrors).length > 0 && !submittedLinks && (
+                  <p role="alert" className="text-xs font-semibold text-red-600 text-start">
+                    {summarizeFields(locale, Object.keys(fieldErrors).length)}
+                  </p>
+                )}
+
                 {submittedLinks ? (
                   <div className="p-5 rounded-lg bg-[#09090B] text-white space-y-3">
                     <h4 className="text-sm font-bold">{t.intake.submittedTitle}</h4>
@@ -2262,7 +2485,7 @@ export default function WiznuxFlagship({ initialLocale = "en" }: WiznuxFlagshipP
       </main>
 
       {/* OBSIDIAN FOOTER */}
-      <footer className="bg-[#09090B] text-white py-14">
+      <footer hidden={page === "audit"} className="bg-[#09090B] text-white py-14">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-zinc-800">
             <div className="md:col-span-5 space-y-4">

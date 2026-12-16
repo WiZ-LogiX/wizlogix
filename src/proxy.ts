@@ -11,6 +11,14 @@ export function proxy(request: NextRequest) {
 
   // `/` belongs to src/app/page.tsx, which performs the locale redirect itself.
   const segment = pathname.split("/").filter(Boolean)[0] ?? "";
+  if (segment === "diagnostic") {
+    // The bare path has no locale to preserve: the retired route lands on the
+    // default-locale audit page in one hop.
+    const url = request.nextUrl.clone();
+    url.pathname = "/en/audit";
+    url.search = "";
+    return NextResponse.redirect(url, 308);
+  }
   if (!(locales as readonly string[]).includes(segment)) {
     if (segment === "") return NextResponse.next();
 

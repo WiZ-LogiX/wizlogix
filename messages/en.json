@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "WIZNUX Business Solutions",
-    "title": "WIZNUX Business Solutions | Growth, Operations and Data for Owner-Run Businesses (Egypt · GCC · Jordan)",
-    "description": "WIZNUX measures where owner-run businesses in Egypt, the GCC and Jordan lose cash, puts a number on it, then fixes only what the number justifies. Start with a free one-page teardown of your site.",
+    "title": "WIZNUX — Growth, Operations and Data for Owner-Run Businesses",
+    "description": "WIZNUX measures where owner-run businesses in Egypt, the GCC and Jordan lose cash, puts a number on it, and fixes only what the number justifies. Start with a free teardown.",
     "ogAlt": "WIZNUX Business Solutions | Growth, operations and data for owner-run businesses",
     "slogan": "Sustain · Optimize · Grow Revenue",
     "markets": "Egypt · GCC · Jordan"
@@ -14,8 +14,8 @@
     "sectors": "Sectors",
     "how": "How We Work",
     "founders": "Founders",
-    "cta": "Book Your 4-Pillar Audit",
-    "ctaShort": "Book Audit",
+    "cta": "Book the 45-minute audit",
+    "ctaShort": "Book the 45-minute audit",
     "menu": "Sections",
     "wa": "WhatsApp",
     "palette": "Search",
@@ -44,7 +44,7 @@
     }
   },
   "wa": {
-    "shortPrefill": "Hello WIZNUX — I would like to discuss a business audit.",
+    "shortPrefill": "Hello WIZNUX — I would like to discuss the 45-minute audit.",
     "button": "Message on WhatsApp"
   },
   "hero": {
@@ -52,17 +52,17 @@
     "title": "Stop Revenue Leaks Across Growth, Operations & Data.",
     "titleLines": ["Stop Revenue Leaks Across", "Growth, Operations & Data."],
     "sub": "WIZNUX is your Growth & Operations Systems Partner — one diagnostic team across brand, demand systems, WhatsApp and CRM automation, server-side attribution and executive BI. We diagnose first, then deploy the exact fix.",
-    "ctaPrimary": "Book Your 4-Pillar Business Audit",
+    "ctaPrimary": "Book the 45-minute audit",
     "ctaSecondary": "Request a Specific Service",
     "slogan": "Sustain · Optimize · Grow Revenue",
     "markets": "Egypt · Saudi Arabia · UAE · Kuwait · Oman · Jordan",
     "proof": [
       { "value": "45", "unit": "min", "label": "Executive audit, live" },
-      { "value": "35", "unit": "checks", "label": "10 async + 25 operating" },
-      { "value": "02", "unit": "pages", "label": "Cash Leak Scorecard" },
+      { "value": "35", "unit": "checks", "label": "10 before the call, 25 with us on the call" },
+      { "value": "02", "unit": "pages", "label": "Your leak scorecard" },
       { "value": "01", "unit": "invoice", "label": "One partner, one scope" }
     ],
-    "scroll": "Read the diagnosis"
+    "scroll": "See what fails quietly"
   },
   "problem": {
     "kicker": "02 // The Problem We Solve",
@@ -105,12 +105,12 @@
     "lead": "Three systems, delivered as one sequence. Every engagement starts by measuring the leak before a single deliverable is proposed.",
     "entry": {
       "step": "Step 00 // Entry Door",
-      "title": "4-Pillar Business Audit & Diagnosis",
+      "title": "The 45-minute audit",
       "body": "Every engagement starts with Step 00. Before we propose anything, we diagnose exact leaks across growth, operations, data and brand — then price the fix against evidence.",
       "deliverables": [
         "45-Min Executive Audit",
-        "10 Async Pre-Checks",
-        "25 Live Operating Checks",
+        "10 checks before the call",
+        "25 checks with us on the call",
         "2-Page Cash Leak Scorecard & Roadmap"
       ],
       "cta": "Start With Step 00"
@@ -131,7 +131,7 @@
           "Content and video storytelling",
           "Paid media & full-funnel demand"
         ],
-        "scope": "Scope Track"
+        "scope": "See what we fix here"
       },
       {
         "id": "track-02",
@@ -148,7 +148,7 @@
           "Quoting, approvals & SOP redesign",
           "Sales-to-delivery handoff mapping"
         ],
-        "scope": "Scope Track"
+        "scope": "See what we fix here"
       },
       {
         "id": "track-03",
@@ -165,7 +165,7 @@
           "Live margin & cash dashboards",
           "Executive reporting cadence"
         ],
-        "scope": "Scope Track"
+        "scope": "See what we fix here"
       }
     ]
   },
@@ -174,15 +174,15 @@
     "title": "Where Is Revenue Leaking Right Now?",
     "sub": "Select every symptom you recognise from your week. Your selection attaches straight to your brief, with nothing stored on this site.",
     "hint": "Select every symptom that sounds like your week.",
-    "selectedLabel": "Symptoms named",
+    "selectedLabel": "symptoms selected",
     "of": "of",
-    "ringLabel": "Symptoms named",
-    "ringUnit": "/ 12",
-    "statusLabel": "Symptoms named",
+    "ringLabel": "symptoms selected",
+    "ringUnit": "of 12",
+    "statusLabel": "symptoms selected",
     "status": {
-      "healthy": "NOT CHECKED",
-      "leaking": "SYMPTOMS NAMED",
-      "critical": "SYMPTOMS NAMED"
+      "healthy": "0 of 12 symptoms selected",
+      "leaking": "symptoms selected",
+      "critical": "symptoms selected"
     },
     "statusNote": {
       "healthy": "No symptoms selected yet. Select any that sound like your week.",
@@ -228,16 +228,16 @@
     ],
     "defaultIds": [],
     "reset": "Reset",
-    "cta": "Attach Selection to Brief",
+    "cta": "Add these to my brief",
     "note": "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send."
   },
   "sectors": {
     "kicker": "04 // Sectors We Diagnose",
     "title": "Five Sectors. The Same Leak, Dressed Differently.",
-    "lead": "Same diagnosis, different leak. These are the revenue and operational failures we find most often in each sector — and the fixes that follow.",
+    "lead": "Same 45-minute audit, different leak. These are the revenue and operational failures we find most often in each sector — and the fixes that follow.",
     "leaksLabel": "Typical leak",
     "fixLabel": "What we install",
-    "cta": "View Sector Approach",
+    "cta": "Start with this sector",
     "items": [
       {
         "id": "clinics",
@@ -289,20 +289,20 @@
   "how": {
     "kicker": "05 // Hybrid Entry Door",
     "title": "Choosing How You Start Is the Only Variable.",
-    "lead": "Same founders, same evidence. Take the audit path when the leak is unnamed; take the direct path when you already know the deliverable.",
+    "lead": "Same founders, same evidence. Take the 45-minute audit path when the leak is unnamed; take the direct path when you already know the deliverable.",
     "paths": [
       {
         "preset": "audit",
         "label": "Path A",
         "tag": "Recommended",
-        "title": "Start With the 4-Pillar Business Audit",
+        "title": "Start with the 45-minute audit",
         "body": "For owners who feel the leak but cannot price it. Step 00 measures it first, then the scope is written against that evidence.",
         "steps": [
           "45-minute executive audit with a founder",
-          "10 async pre-checks + 25 live operating checks",
+          "10 checks before the call + 25 checks with us on the call",
           "2-page Cash Leak Scorecard and a scoped proposal"
         ],
-        "cta": "Start Business Audit"
+        "cta": "Start the 45-minute audit"
       },
       {
         "preset": "direct",
@@ -319,7 +319,19 @@
       }
     ]
   },
+  "founders": {
+    "wiz": {
+      "bio": "Systems, operations and data for owner-run businesses: process engineering, WhatsApp and CRM automation, server-side attribution, and executive dashboards that hold up to scrutiny.",
+      "pills": [
+        "Operating discipline",
+        "Process engineering",
+        "WhatsApp & CRM automation",
+        "Executive BI dashboards"
+      ]
+    }
+  },
   "intake": {
+    "eyebrow": "START YOUR BRIEF",
     "kicker": "07 // Conversion Gate",
     "title": "Ready to See Where Your Business Leaks Cash?",
     "lead": "Two minutes now saves a quarter of spending in the dark. Every brief is read by a founder, not a queue.",
@@ -341,9 +353,9 @@
     "startOptions": [
       {
         "value": "audit",
-        "label": "Full 4-Pillar Business Audit",
+        "label": "The 45-minute audit",
         "tag": "Recommended",
-        "hint": "Diagnosis first: leaks named, then a scoped proposal."
+        "hint": "The 45-minute audit first: leaks named, then a scoped proposal."
       },
       {
         "value": "direct",
@@ -365,12 +377,31 @@
     ],
     "pulseLabel": "Leak check attached",
     "pulseRemove": "Remove",
-    "submit": "Prepare Brief to Send",
+    "submit": "Build my WhatsApp message",
     "sending": "Preparing…",
     "alt": "Prefer to talk first?",
-    "note": "Every proposal is scoped after diagnosis. Two entry prices are fixed and published: the audit at 7,500 EGP, credited in full against a sprint booked within 14 days, and the sprint at 25,000 to 35,000 EGP. Everything after that is scoped from what the audit found. One WIZNUX invoice. Work in the GCC is quoted here in Egyptian pounds and invoiced in local currency at the rate on the day the proposal is dated.",
+    "teardownSub": "It is free. A founder reads it, not a template. It is not a proposal, and no price comes with it. If it is useful, the next step is the 45-minute audit.",
+    "note": "Every proposal is scoped after the 45-minute audit. The 45-minute audit and the sprint are quoted in the proposal. Everything after that is scoped from what the 45-minute audit found. One WIZNUX invoice. Work in the GCC is invoiced in local currency at the rate on the day the proposal is dated.",
     "privacy": "Your brief stays with the founders. No lists, no resale.",
-    "step": "Step 01 of 01 · Executive brief",
+    "step": "YOUR BRIEF",
+    "brief": {
+      "title": "WIZNUX brief",
+      "name": "Name:",
+      "company": "Company:",
+      "market": "Market:",
+      "whatsApp": "WhatsApp:",
+      "website": "Website:",
+      "websiteEmpty": "(not given)",
+      "start": "Starting with:",
+      "startAudit": "The 45-minute audit",
+      "startDirect": "Specific service",
+      "startTeardown": "The free teardown",
+      "deliverables": "Deliverables:",
+      "pulse": "Leak check",
+      "of": "of",
+      "subject": "WIZNUX brief",
+      "newInquiry": "New Inquiry"
+    },
     "errors": {
       "required": "Required.",
       "short": "Too short — add a little more.",
@@ -379,7 +410,16 @@
       "services": "Select at least one deliverable.",
       "rate": "Too many attempts. Try again in 15 minutes, or message us on WhatsApp.",
       "server": "We could not save that. Try again, or message us on WhatsApp.",
-      "summary": "Check the highlighted fields."
+      "summary": "Check the highlighted fields.",
+      "websiteRequired": "Add your website address so we can read the page.",
+      "summaryFields": {
+        "zero": "No fields need an answer.",
+        "one": "One field still needs an answer.",
+        "two": "Two fields still need an answer.",
+        "few": "{count} fields still need an answer.",
+        "many": "{count} fields still need an answer.",
+        "other": "{count} fields still need an answer."
+      }
     },
     "success": {
       "title": "Brief received.",
@@ -393,14 +433,20 @@
   "diag": {
     "kicker": "07 // Executive Intake",
     "h1": "Start a Business Brief",
-    "intro": "Tell us where the business stands. If the leak is unclear, take the audit path — it exists for exactly that."
+    "intro": "Tell us where the business stands. If the leak is unclear, take the 45-minute audit path — it exists for exactly that."
   },
-  "audit": {
+  "booking": {
     "meta": {
-      "title": "Free Site Teardown — WIZNUX Business Solutions",
+      "title": "The 45-minute audit — WIZNUX Business Solutions",
+      "description": "Both founders, 35 checks, and one number: what your leaks cost you a month. Book the 45-minute audit."
+    }
+  },
+  "teardown": {
+    "meta": {
+      "title": "The free teardown — WIZNUX Business Solutions",
       "description": "Send one website address. A founder reads the page and sends back a written teardown: what it leaks, and what we would fix first. Free, no call required."
     },
-    "eyebrow": "AUDIT // FREE SITE TEARDOWN",
+    "eyebrow": "THE FREE TEARDOWN",
     "brandSub": "BUSINESS SOLUTIONS",
     "h1Line1": "Send one URL.",
     "h1Line2": "Get the teardown back.",
@@ -456,7 +502,7 @@
     "REPLY_WINDOW": "A founder reads your site and sends the teardown back to you on WhatsApp."
   },
   "foot": {
-    "blurb": "A service-first business solutions partner for growth, operations and data. One diagnosis, one invoice, one accountable team.",
+    "blurb": "A service-first business solutions partner for growth, operations and data. One 45-minute audit, one invoice, one accountable team.",
     "sections": "Sections",
     "engage": "Engage",
     "contact": "Contact",
@@ -470,7 +516,7 @@
   "notfound": {
     "code": "404 // Off the plan",
     "h1": "This page was never in the sequence.",
-    "body": "The link is gone or was never built. Start at the diagnosis, or take the audit path from the homepage.",
+    "body": "The link is gone or was never built. Start with the free teardown, or take the 45-minute audit path from the homepage.",
     "back": "Back to the homepage"
   }
 }

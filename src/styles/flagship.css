@@ -193,6 +193,11 @@ body {
   animation: wzMarquee 150s linear infinite;
 }
 
+.wz-marquee-edge {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
 [dir="rtl"] .wz-marquee-track {
   animation-direction: reverse;
 }

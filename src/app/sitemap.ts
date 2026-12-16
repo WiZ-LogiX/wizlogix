@@ -13,7 +13,7 @@ export const BASE_URL = (
  * 404 page and `/api/*` is not crawlable content. The retired `/[locale]/diagnostic`
  * route is not listed: `src/proxy.ts` 308-redirects it to `/[locale]/audit`.
  */
-const localizedPaths = ["", "/audit"] as const;
+const localizedPaths = ["", "/audit", "/teardown"] as const;
 
 /**
  * Metadata route served at `/sitemap.xml`. Next.js serialises the returned array

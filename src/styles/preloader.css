@@ -1,0 +1,276 @@
+/* Full-screen logo preloader. The overlay is server-rendered so the dark frame
+   paints with the document rather than after it. Three layers in one SVG: the
+   pen (a centreline stroked at 16 units, clipped to the mark), the completed
+   pen (stroke without dash) with the solid interiors, and the exact brand mark
+   outside the clip. The dash travels the pen twice, then packs hand over in
+   turn.
+   Timeline (also in src/components/wz/Preloader.tsx, which owns the beats):
+     0-1500     dash "832 8411.45" (about 9% of the pen, gap one lap minus the
+                dash so both laps are visible) slides two laps along the
+                9243-unit pen, 1500ms linear, declared in CSS so it starts at
+                first paint; completed pen fades in 1260-1500
+     1500-1740  cross-fade: pen and completed pen fade out while the exact
+                finished mark fades in on the same beat; pen layers hide at 1740
+     1740-2040  wordmark fades in and rises 10px
+     2040-2290  hold, mark and wordmark together
+     2290-2490  the lockup fades out
+     2490-2740  the overlay dissolves. */
+
+.wz-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #09090b;
+  opacity: 1;
+  touch-action: none;
+  overscroll-behavior: contain;
+  transition: opacity 250ms cubic-bezier(0.42, 0, 0.58, 1);
+  /* no CSS-animation net on the overlay on purpose: test harnesses inject
+     animation-duration: 0 !important, which would fire a keyframe's
+     visibility:hidden end state at once and hide the overlay mid-run. The
+     exit is owned by the component's beats (2290/2490/2740ms). */
+}
+
+html[data-preloader="skip"] .wz-preloader {
+  display: none;
+}
+
+.wz-preloader[data-beat="bg-out"] {
+  opacity: 0;
+}
+
+.wz-preloader__lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 200ms cubic-bezier(0.42, 0, 1, 1);
+}
+
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__lockup,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__lockup {
+  opacity: 0;
+}
+
+/* the box is fixed; the 931:487 art fits it through xMidYMid meet, so the
+   proportions are never distorted */
+.wz-preloader__mark {
+  display: block;
+  width: 216px;
+  height: 113px;
+  overflow: visible;
+}
+
+@media (max-width: 767.98px) {
+  .wz-preloader__mark {
+    width: 158px;
+    height: 83px;
+  }
+}
+
+/* the pen: visible only while the dash travels, then hands over. The dash
+   animation lives here rather than in JS so it starts at first paint; the
+   offset is exactly two laps (2 × 9243.45), so the end state sits where the
+   start state does. */
+.wz-preloader__pen {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  animation: wz-preloader-dash 1500ms linear forwards;
+  transition: opacity 240ms ease-in-out;
+}
+
+@keyframes wz-preloader-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -18486.9;
+  }
+}
+
+.wz-preloader[data-beat="handover"] .wz-preloader__pen,
+.wz-preloader[data-beat="mark-only"] .wz-preloader__pen,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__pen,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__pen {
+  opacity: 0;
+}
+
+/* the completed pen: stroke without dash + the solid interiors. It fades in
+   (1260-1500), holds, then fades out (1500-1740) on the same 1740ms clock as
+   the fill fading in below, so the beat change at handover never touches its
+   opacity: the outline's fade-out and the fill's fade-in are one cross-fade
+   and the mark is never empty between the dash finishing and the wordmark.
+   Hidden only after the animation has ended at opacity 0 (at mark-only). */
+.wz-preloader__pen-full,
+.wz-preloader__pen-mass {
+  opacity: 0;
+  animation: wz-preloader-pen 1740ms linear forwards;
+}
+
+@keyframes wz-preloader-pen {
+  0%,
+  72.4% {
+    opacity: 0;
+  }
+  86.2% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.wz-preloader[data-beat="mark-only"] .wz-preloader__pen-full,
+.wz-preloader[data-beat="mark-only"] .wz-preloader__pen-mass,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__pen-full,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__pen-mass,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__pen-full,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__pen-mass {
+  animation: none;
+  opacity: 0;
+}
+
+.wz-preloader[data-beat="mark-only"] .wz-preloader__pen,
+.wz-preloader[data-beat="mark-only"] .wz-preloader__pen-full,
+.wz-preloader[data-beat="mark-only"] .wz-preloader__pen-mass,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__pen,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__pen-full,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__pen-mass,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__pen,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__pen-full,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__pen-mass {
+  display: none;
+}
+
+/* the exact finished mark, the state everything lands on: fades in 1500-1740,
+   the mirror of the outline's fade-out above, driven by the CSS clock rather
+   than the beat attribute */
+.wz-preloader__fill {
+  opacity: 0;
+  animation: wz-preloader-fill 1740ms linear forwards;
+}
+
+@keyframes wz-preloader-fill {
+  0%,
+  86.2% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.wz-preloader[data-beat="mark-only"] .wz-preloader__fill,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__fill,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__fill {
+  opacity: 1;
+}
+
+/* the wordmark: the company lockup image (WIZNUX over BUSINESS SOLUTIONS,
+   transparent PNG), fading in and rising 10px over 1740-2040ms */
+.wz-preloader__word {
+  display: block;
+  margin-top: 26px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+/* 614:193 art, shown at 0.6 scale on desktop, 268px wide on mobile */
+.wz-preloader__word-img {
+  display: block;
+  width: 368px;
+  height: auto;
+}
+
+.wz-preloader[data-beat="mark-only"] .wz-preloader__word,
+.wz-preloader[data-beat="lockup-out"] .wz-preloader__word,
+.wz-preloader[data-beat="bg-out"] .wz-preloader__word {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767.98px) {
+  .wz-preloader__word {
+    margin-top: 19px;
+  }
+
+  .wz-preloader__word-img {
+    width: 268px;
+  }
+}
+
+/* fallback: the word WIZNUX as text in the mark's box, same colour and type */
+.wz-preloader__fallback {
+  margin: 0;
+  width: 216px;
+  height: 113px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767.98px) {
+  .wz-preloader__fallback {
+    width: 158px;
+    height: 83px;
+    font-size: 25px;
+  }
+}
+
+@layer base {
+@media (prefers-reduced-motion: reduce) {
+  /* no dash, no drawing: the finished mark and the wordmark are there at once
+     and the overlay itself fades in. The global reduced-motion reset in
+     globals.css squashes every animation and transition to 0.01ms !important,
+     so the fades below are overridden to keep their real durations — the
+     visible result is one 240ms fade-in, the same hold and the same fade-out.
+     wz-preloader-in must not fill forwards, or it would hold opacity: 1 over
+     the exit fade. */
+  .wz-preloader {
+    animation: wz-preloader-in 240ms ease-out !important;
+    transition: opacity 250ms cubic-bezier(0.42, 0, 0.58, 1) !important;
+  }
+
+  .wz-preloader__lockup {
+    transition: opacity 200ms cubic-bezier(0.42, 0, 1, 1) !important;
+  }
+
+  .wz-preloader__pen,
+  .wz-preloader__pen-full,
+  .wz-preloader__pen-mass {
+    display: none;
+    animation: none;
+  }
+
+  .wz-preloader__fill {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .wz-preloader__word {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+}
+
+@keyframes wz-preloader-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { Cairo, IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "../globals.css";
 import "@/styles/flagship.css";
+import "@/styles/preloader.css";
+
+import { Preloader } from "@/components/wz/Preloader";
 
 import { dirFor, isLocale, locales } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
@@ -44,7 +47,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#09090b",
-  colorScheme: "light dark",
+  colorScheme: "dark",
 };
 
 export function generateStaticParams() {
@@ -75,9 +78,34 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       lang={locale}
       dir={dir}
       suppressHydrationWarning
+      style={{
+        backgroundColor: "#09090b",
+        colorScheme: "dark",
+        scrollbarGutter: "stable",
+        overflowY: "scroll",
+      }}
       className={`${display.variable} ${body.variable} ${cairo.variable} ${mono.variable}`}
     >
+      <head>
+        {/* First painted frame is black: inline in the head, before the CSS chunks load. */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "html{background:#09090b;color-scheme:dark;overflow-y:scroll;scrollbar-gutter:stable}",
+          }}
+        />
+      </head>
       <body className="font-sans" suppressHydrationWarning>
+        {/* Runs before the preloader paints: on a replay it hides the overlay
+            without a black frame. Key matches PRELOADER_SESSION_KEY in
+            src/components/wz/Preloader.tsx. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(sessionStorage.getItem("wz:preloader:v2")==="1")document.documentElement.setAttribute("data-preloader","skip")}catch(e){}',
+          }}
+        />
+        <Preloader />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[200] focus:rounded-card focus:bg-obsidian focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-white"

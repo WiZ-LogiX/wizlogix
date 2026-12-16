@@ -71,10 +71,15 @@ export function organizationJsonLd(locale: Locale, t: Messages) {
     legalName: site.legalName,
     url: `${site.url}/${locale}`,
     email: site.email,
+    telephone: `+${site.whatsapp}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: `+${site.whatsapp}`,
+      email: site.email,
+    },
     description: t.meta.description,
     areaServed: ["EG", "SA", "AE", "KW", "OM", "JO"],
     knowsLanguage: ["en", "ar"],
-    slogan: t.meta.slogan,
     knowsAbout: t.tracks.items.map((track) => track.title),
   };
 }
@@ -104,7 +109,7 @@ export function servicesJsonLd(locale: Locale, t: Messages) {
     areaServed: ["EG", "SA", "AE", "KW", "OM", "JO"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: t.meta.slogan,
+      name: t.meta.name,
       itemListElement: offers,
     },
   };

@@ -121,7 +121,7 @@ export function marketName(code: string): string {
 }
 
 export function startName(record: DiagnosticRecord): string {
-  return record.start === "direct" ? "Direct service brief" : "4-Pillar Business Audit";
+  return record.start === "direct" ? "Direct service brief" : "The 45-minute audit";
 }
 
 function serviceList(record: DiagnosticRecord): string {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,9 +10,26 @@ type Props = {
   params: Promise<{ locale: string; rest: string[] }>;
 };
 
-export const metadata = {
-  robots: { index: false, follow: false },
-};
+const HEADINGS = {
+  en: {
+    title: "Page not found — WIZNUX",
+    description: "That page is not here. Start from the homepage.",
+  },
+  ar: {
+    title: "الصفحة غير موجودة — WIZNUX",
+    description: "هذه الصفحة غير موجودة. ابدأ من الصفحة الرئيسية.",
+  },
+} as const;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const head = isLocale(locale) ? HEADINGS[locale] : HEADINGS.en;
+  return {
+    title: head.title,
+    description: head.description,
+    robots: { index: false, follow: false },
+  };
+}
 
 export default function CatchAll({ params }: Props) {
   return (
