@@ -14,14 +14,14 @@ type Props = {
 const RADIUS = 64;
 const CIRC = 2 * Math.PI * RADIUS;
 
-export function LeakPulse({ t, groups }: Props) {
+export function GapPulse({ t, groups }: Props) {
   const [selected, setSelected] = useState<string[]>(t.defaultIds);
   const labelId = useId();
 
   const total = t.symptoms.length;
   const count = selected.length;
   const health = Math.round(100 * (1 - count / total));
-  const status = count === 0 ? "healthy" : count <= 2 ? "leaking" : "critical";
+  const status = count === 0 ? "healthy" : count <= 2 ? "gaps" : "critical";
   const offset = CIRC * (1 - health / 100);
 
   const byGroup = useMemo(() => {
@@ -46,7 +46,7 @@ export function LeakPulse({ t, groups }: Props) {
       .filter((symptom) => selected.includes(symptom.id))
       .map((symptom) => symptom.label);
     document.dispatchEvent(
-      new CustomEvent("wz:leakpulse", { detail: { labels, health, status } }),
+      new CustomEvent("wz:gappulse", { detail: { labels, health, status } }),
     );
   };
 

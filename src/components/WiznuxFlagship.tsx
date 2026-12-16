@@ -46,7 +46,7 @@ interface WiznuxFlagshipProps {
   page?: "home" | "audit";
 }
 
-type LeakId =
+type GapId =
   | "generic_ads"
   | "landing_friction"
   | "junk_leads"
@@ -60,7 +60,7 @@ type LeakId =
   | "blind_profit"
   | "manual_reports";
 
-const DEFAULT_LEAKS: LeakId[] = [];
+const DEFAULT_GAPS: GapId[] = [];
 
 const DELIVERABLES = {
   en: [
@@ -91,7 +91,7 @@ const COPY = {
     nav: [
       { id: "problem", label: "The Problem" },
       { id: "tracks", label: "3-Track System" },
-      { id: "pulse", label: "Leak Check" },
+      { id: "pulse", label: "Gap Check" },
       { id: "sectors", label: "Sectors" },
       { id: "how", label: "How We Work" },
       { id: "founders", label: "Founders" },
@@ -104,7 +104,7 @@ const COPY = {
       eyebrow: "GROWTH, OPERATIONS AND DATA FOR OWNER-RUN BUSINESSES",
       h1Line1: "Agencies sell clicks. Developers sell code.",
       h1Line2: "Neither owns your margin.",
-      sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX puts a number on what those leaks cost you a month, then fixes only what the number justifies.",
+      sub: "Missed WhatsApp enquiries. Quotes rebuilt by hand in Excel. Reports that arrive after the money has gone. WIZNUX puts a number on what those gaps cost you a month, then fixes only what the number justifies.",
       ctaPrimary: "Get the free teardown",
       ctaSecondary: "Book the 45-minute audit",
       replyTime: "We answer within four working hours, Sunday to Thursday, 9am to 6pm Cairo. Anything that arrives outside those hours is answered the next working morning.",
@@ -131,7 +131,7 @@ const COPY = {
       kpis: [
         { val: "45", unit: "MIN", desc: "Audit with both founders" },
         { val: "35", unit: "CHECKS", desc: "10 before the call, 25 with us on the call" },
-        { val: "02", unit: "PAGES", desc: "Your leak scorecard" },
+        { val: "02", unit: "PAGES", desc: "Your gap scorecard" },
         { val: "01", unit: "INVOICE", desc: "One partner, one scope" },
       ],
       readDiag: "See what fails quietly",
@@ -168,16 +168,16 @@ const COPY = {
     tracks: {
       eyebrow: "CORE SERVICES",
       title: "One sequence. Start with the free teardown.",
-      sub: "Every engagement begins by measuring where you leak. Then we build only the tracks you need, under one WIZNUX invoice.",
+      sub: "Every engagement begins by measuring where the gaps are. Then we build only the tracks you need, under one WIZNUX invoice.",
       step00: {
         eyebrow: "STEP 00 · ENTRY",
         title: "The 45-minute audit",
-        body: "Before we propose anything we measure, and the measurement ends in one number: what the leaks cost you a month, with the arithmetic behind it. The scope is written against that number.",
+        body: "Before we propose anything we measure, and the measurement ends in one number: what the gaps cost you a month, with the arithmetic behind it. The scope is written against that number.",
         checks: [
           { idx: "01", text: "45-minute audit with both founders" },
           { idx: "02", text: "10 checks before the call" },
           { idx: "03", text: "25 checks with us on the call" },
-          { idx: "04", text: "2-page Cash Leak Scorecard and roadmap" },
+          { idx: "04", text: "2-page Cash Gap Scorecard and roadmap" },
         ],
         cta: "Book the 45-minute audit",
       },
@@ -234,8 +234,8 @@ const COPY = {
       ],
     },
     pulse: {
-      eyebrow: "30-SECOND LEAK CHECK",
-      title: "Where Is Revenue Leaking Right Now?",
+      eyebrow: "30-SECOND GAP CHECK",
+      title: "Where Are the Gaps in Your Revenue Right Now?",
       sub: "Toggle every symptom you recognize from your week. Your selection attaches straight to your brief with nothing stored on this site.",
       selectHint: "Select every symptom that sounds like your week.",
       reset: "Reset",
@@ -244,9 +244,9 @@ const COPY = {
       countOf: enMessages.pulse.ringUnit,
       msgNone: "Select any symptoms you recognize from your week. We will attach them to your brief.",
       msgGrowth: "Start with offer positioning and conversion paths. Better follow-up cannot fix a weak offer.",
-      msgOps: "Start with operations and capture. Scaling ads into a leaking inbox burns spend.",
+      msgOps: "Start with operations and capture. Scaling ads into an inbox that loses enquiries burns spend.",
       msgData: "Start with number visibility. Scaling without knowing which campaigns bring profit is guesswork.",
-      msgMixed: "Leaks span connected tracks. Step 00 isolates which one to fix first.",
+      msgMixed: "Gaps span connected tracks. Step 00 isolates which one to fix first.",
       recPrefix: "Recommended start:",
       cta: enMessages.pulse.cta,
       note: "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send.",
@@ -255,93 +255,93 @@ const COPY = {
           track: 1,
           label: "TRACK 01 · GROWTH",
           items: [
-            { id: "generic_ads" as LeakId, text: "Ads blending in with every competitor" },
-            { id: "landing_friction" as LeakId, text: "Slow or confusing pages losing ready buyers" },
-            { id: "junk_leads" as LeakId, text: "High volume of price-shoppers wasting rep time" },
-            { id: "no_repeat" as LeakId, text: "No structured repeat, upsell, or referral system" },
+            { id: "generic_ads" as GapId, text: "Ads blending in with every competitor" },
+            { id: "landing_friction" as GapId, text: "Slow or confusing pages losing ready buyers" },
+            { id: "junk_leads" as GapId, text: "High volume of price-shoppers wasting rep time" },
+            { id: "no_repeat" as GapId, text: "No structured repeat, upsell, or referral system" },
           ],
         },
         {
           track: 2,
           label: "TRACK 02 · OPERATIONS",
           items: [
-            { id: "wa_replies" as LeakId, text: "Slow daytime or missed after-hours WhatsApp replies" },
-            { id: "inbox_followup" as LeakId, text: "Shared inbox chaos with no follow-up discipline" },
-            { id: "excel_quoting" as LeakId, text: "Manual Excel quoting causing errors & delays" },
-            { id: "broken_handoffs" as LeakId, text: "Broken handoffs between sales & delivery teams" },
+            { id: "wa_replies" as GapId, text: "Slow daytime or missed after-hours WhatsApp replies" },
+            { id: "inbox_followup" as GapId, text: "Shared inbox chaos with no follow-up discipline" },
+            { id: "excel_quoting" as GapId, text: "Manual Excel quoting causing errors & delays" },
+            { id: "broken_handoffs" as GapId, text: "Broken handoffs between sales & delivery teams" },
           ],
         },
         {
           track: 3,
           label: "TRACK 03 · VISIBILITY",
           items: [
-            { id: "ad_to_revenue" as LeakId, text: "Can't tell which ads bring real paying clients" },
-            { id: "cheap_messages" as LeakId, text: "Paying for cheap messages that rarely close" },
-            { id: "blind_profit" as LeakId, text: "No live view of true net profit per project or order" },
-            { id: "manual_reports" as LeakId, text: "Chasing reports across scattered files & team memory" },
+            { id: "ad_to_revenue" as GapId, text: "Can't tell which ads bring real paying clients" },
+            { id: "cheap_messages" as GapId, text: "Paying for cheap messages that rarely close" },
+            { id: "blind_profit" as GapId, text: "No live view of true net profit per project or order" },
+            { id: "manual_reports" as GapId, text: "Chasing reports across scattered files & team memory" },
           ],
         },
       ],
     },
     sectors: {
       eyebrow: "SECTORS WE DIAGNOSE",
-      title: "Where These Leaks Show Up Across MENA.",
-      sub: "Same measurement, different operational leak. Here is what we uncover and fix most often.",
-      leakLbl: "LEAKS WE FIND",
+      title: "Five Sectors. One Gap, Five Patterns.",
+      sub: "Same measurement, different operational gap. Here is what we uncover and fix most often.",
+      gapLbl: "GAPS WE FIND",
       fixLbl: "THE WIZNUX FIX",
       cta: enMessages.sectors.cta,
       items: [
         {
           idx: "01",
           name: "Medical clinics",
-          leaks: ["After-hours enquiry drop-off", "Reception bottlenecks", "No line from ad to attended visit"],
+          gaps: ["After-hours enquiry drop-off", "Reception bottlenecks", "No line from ad to attended visit"],
           fix: "Automated first response, one owner for the booking path, and attribution from campaign to attended visit.",
         },
         {
           idx: "02",
           name: "Contracting and interior design",
-          leaks: ["Quotes rebuilt by hand", "Margin lost after the quote is signed", "Handoffs between sales and site"],
+          gaps: ["Quotes rebuilt by hand", "Margin lost after the quote is signed", "Handoffs between sales and site"],
           fix: "One quoting system, a margin floor at approval, and a signed handoff before work starts.",
         },
         {
           idx: "03",
           name: "Furniture and kitchens",
-          leaks: ["More WhatsApp enquiries than anyone can answer", "Measurements and revisions lost in chat", "No tracking from deposit to delivery"],
+          gaps: ["More WhatsApp enquiries than anyone can answer", "Measurements and revisions lost in chat", "No tracking from deposit to delivery"],
           fix: "Every enquiry captured with an owner, revisions kept on one record, and deposit to delivery tracked in one place.",
         },
         {
           idx: "04",
           name: "Travel and tourism",
-          leaks: ["Enquiries spread across channels", "Follow-up left to memory", "No live view of bookings per campaign"],
+          gaps: ["Enquiries spread across channels", "Follow-up left to memory", "No live view of bookings per campaign"],
           fix: "One demand ledger across channels, follow-up that does not depend on memory, and bookings read against the campaign that produced them.",
         },
         {
           idx: "05",
           name: "Fitness and nutrition",
-          leaks: ["Trial enquiries that never convert", "Renewals nobody chases", "No view of revenue per member"],
+          gaps: ["Trial enquiries that never convert", "Renewals nobody chases", "No view of revenue per member"],
           fix: "A trial path with an owner and a response time, renewals chased by the system, and revenue per member on one page.",
         },
       ],
     },
     how: {
       title: "One sequence. Five steps. It starts with the teardown.",
-      sub: "Every engagement starts by putting a number on the leak. Nothing is built until the number justifies it, and everything after the teardown is paid before work starts.",
+      sub: "Every engagement starts by putting a number on the gap. Nothing is built until the number justifies it, and everything after the teardown is paid before work starts.",
       steps: [
         {
           tag: "STEP 0 · TEARDOWN",
           title: "The free teardown",
-          body: "Send your site address. We read the page the way a first-time visitor does, and send back what it leaks and what we would fix first. Free, three minutes of our time, no call.",
+          body: "Send your site address. We read the page the way a first-time visitor does, and send back what it is missing and what we would fix first. Free, three minutes of our time, no call.",
           cta: "Send one URL",
         },
         {
           tag: "STEP 1 · AUDIT",
           title: "The 45-minute audit",
-          body: "Both founders, 35 checks across demand, response, operations and data, and one number at the end: what the leaks cost you a month, and the arithmetic behind it. The audit and the sprint are quoted in the proposal.",
+          body: "Both founders, 35 checks across demand, response, operations and data, and one number at the end: what the gaps cost you a month, and the arithmetic behind it. The audit and the sprint are quoted in the proposal.",
         },
         {
           tag: "STEP 2 · SPRINT",
           title: "The sprint, priced from what the audit found",
-          body: "The first leak, fixed and running, in ten working days. We fix the first leak the audit ranked, hand it over working, and wire the monthly scorecard that proves it moved.",
+          body: "The first gap, fixed and running, in ten working days. We fix the first gap the audit ranked, hand it over working, and wire the monthly scorecard that proves it moved.",
         },
         {
           tag: "STEP 3 · BUILD",
@@ -409,7 +409,7 @@ const COPY = {
       modeLbl: "How would you like to start?",
       auditTitle: "The 45-minute audit",
       auditBadge: "RECOMMENDED",
-      auditSub: "We measure the leaks first, then write the scope.",
+      auditSub: "We measure the gaps first, then write the scope.",
       directTitle: "Specific service",
       directBadge: "FAST-TRACK",
       directSub: "You know the deliverable. Tell us which.",
@@ -418,7 +418,7 @@ const COPY = {
       teardownSub: enMessages.intake.teardownSub,
       delivLbl: "Select the deliverables you need",
       delivHint: "Select all that apply.",
-      pulseAttached: "Leak check attached:",
+      pulseAttached: "Gap check attached:",
       submit: enMessages.intake.submit,
       submittedTitle: "Your brief is ready.",
       submittedBody: "Choose WhatsApp or Email below and press Send to deliver your brief to the founders, or call us directly.",
@@ -447,7 +447,7 @@ const COPY = {
     nav: [
       { id: "problem", label: "المشكلة" },
       { id: "tracks", label: "المسارات الثلاثة" },
-      { id: "pulse", label: "فحص التسرب" },
+      { id: "pulse", label: "فحص الثغرات" },
       { id: "sectors", label: "القطاعات" },
       { id: "how", label: "كيف نعمل" },
       { id: "founders", label: "المؤسسان" },
@@ -460,7 +460,7 @@ const COPY = {
       eyebrow: "النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
       h1Line1: "وكالات التسويق تبيع النقرات. المبرمجون يبيعون الكود.",
       h1Line2: "ولا أحد يحمي هامش ربحك.",
-      sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدويًا على Excel. تقارير تصل بعد أن يكون المال قد خرج. تضع WIZNUX رقمًا لما تكلفك إياه هذه التسريبات شهريًا، ثم تعالج فقط ما يبرره الرقم.",
+      sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدويًا على Excel. تقارير تصل بعد أن يكون المال قد خرج. تضع WIZNUX رقمًا لما تكلفك إياه هذه الثغرات شهريًا، ثم تعالج فقط ما يبرره الرقم.",
       ctaPrimary: "احصل على الفحص المجاني",
       ctaSecondary: "احجز جلسة الـ45 دقيقة",
       replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحًا إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
@@ -487,7 +487,7 @@ const COPY = {
       kpis: [
         { val: "45", unit: "دقيقة", desc: "جلسة الـ45 دقيقة مع المؤسسين" },
         { val: "35", unit: "فحصًا", desc: "10 قبل الجلسة و25 معنا في الجلسة" },
-        { val: "02", unit: "صفحتان", desc: "بطاقة قياس التسرب" },
+        { val: "02", unit: "صفحتان", desc: "بطاقة قياس الثغرات" },
         { val: "01", unit: "فاتورة", desc: "شريك واحد، نطاق واحد" },
       ],
       readDiag: "شاهد ما يتعطل بصمت",
@@ -524,16 +524,16 @@ const COPY = {
     tracks: {
       eyebrow: "الخدمات الأساسية",
       title: "تسلسل واحد. نبدأ بالفحص المجاني.",
-      sub: "كل تعاون يبدأ بقياس مواضع التسرب. بعدها نبني المسارات التي تحتاجها فقط، تحت فاتورة WIZNUX واحدة.",
+      sub: "كل تعاون يبدأ بقياس مواضع الثغرات. بعدها نبني المسارات التي تحتاجها فقط، تحت فاتورة WIZNUX واحدة.",
       step00: {
         eyebrow: "الخطوة 00 · البداية",
         title: "جلسة الـ45 دقيقة",
-        body: "قبل أن نقترح أي شيء نقيس، وينتهي القياس برقم واحد: كم تكلفك التسريبات شهريًا، مع الحساب الكامن وراءه. ويُكتب النطاق على أساس هذا الرقم.",
+        body: "قبل أن نقترح أي شيء نقيس، وينتهي القياس برقم واحد: كم تكلفك الثغرات شهريًا، مع الحساب الكامن وراءه. ويُكتب النطاق على أساس هذا الرقم.",
         checks: [
           { idx: "01", text: "جلسة الـ45 دقيقة مع المؤسسين" },
           { idx: "02", text: "10 فحوصات قبل الجلسة" },
           { idx: "03", text: "25 فحصًا معنا في الجلسة" },
-          { idx: "04", text: "بطاقة تسرب الإيراد من صفحتين وخارطة طريق" },
+          { idx: "04", text: "بطاقة ثغرات الإيراد من صفحتين وخارطة طريق" },
         ],
         cta: "احجز جلسة الـ45 دقيقة",
       },
@@ -590,8 +590,8 @@ const COPY = {
       ],
     },
     pulse: {
-      eyebrow: "فحص التسرب في 30 ثانية",
-      title: "أين يتسرب الإيراد الآن؟",
+      eyebrow: "فحص الثغرات في 30 ثانية",
+      title: "أين ثغرات الإيراد الآن؟",
       sub: "اختر كل عَرَض تلمسه في أسبوعك. يُرفق اختيارك بملخصك مباشرة، ولا يُحفظ شيء على هذا الموقع.",
       selectHint: "اختر كل عَرَض يشبه أسبوع عملك.",
       reset: "إعادة ضبط",
@@ -600,9 +600,9 @@ const COPY = {
       countOf: arMessages.pulse.ringUnit,
       msgNone: "اختر أي أعراض تلمسها في أسبوع عملك، وسنرفقها بملخصك تلقائيًا.",
       msgGrowth: "ابدأ بالتموضع ومسار التحويل أولًا. أفضل نظام متابعة لا يعوض عرضًا ضعيفًا.",
-      msgOps: "ابدأ بالتشغيل والاستقبال أولًا. زيادة الإعلانات على مسار متسرب تحرق الميزانية.",
+      msgOps: "ابدأ بالتشغيل والاستقبال أولًا. زيادة الإعلانات على مسار تفقد استفساراته تحرق الميزانية.",
       msgData: "ابدأ بوضوح الأرقام أولًا. التوسع دون معرفة الحملات التي تحقق ربحًا فعليًا هو مخاطرة عمياء.",
-      msgMixed: "التسرب يمتد عبر عدة مسارات مترابطة. الخطوة 00 تحدد أين نبدأ أولًا.",
+      msgMixed: "الثغرات تمتد عبر عدة مسارات مترابطة. الخطوة 00 تحدد أين نبدأ أولًا.",
       recPrefix: "نقطة البداية الموصى بها:",
       cta: arMessages.pulse.cta,
       note: "تُرفق أعراضك المختارة بالملخص أدناه. لا يُرسل أو يُحفظ شيء قبل أن تضغط إرسال بنفسك.",
@@ -611,93 +611,93 @@ const COPY = {
           track: 1,
           label: "المسار 01 · النمو والطلب",
           items: [
-            { id: "generic_ads" as LeakId, text: "إعلاناتك تشبه المنافسين ولا تميّز عرضك" },
-            { id: "landing_friction" as LeakId, text: "صفحات بطيئة أو معقّدة تضيّع العملاء الجاهزين" },
-            { id: "junk_leads" as LeakId, text: "رسائل كثيرة من باحثي سعر تستهلك وقت فريق المبيعات" },
-            { id: "no_repeat" as LeakId, text: "لا يوجد نظام واضح لإعادة الشراء أو الترشيحات" },
+            { id: "generic_ads" as GapId, text: "إعلاناتك تشبه المنافسين ولا تميّز عرضك" },
+            { id: "landing_friction" as GapId, text: "صفحات بطيئة أو معقّدة تضيّع العملاء الجاهزين" },
+            { id: "junk_leads" as GapId, text: "رسائل كثيرة من باحثي سعر تستهلك وقت فريق المبيعات" },
+            { id: "no_repeat" as GapId, text: "لا يوجد نظام واضح لإعادة الشراء أو الترشيحات" },
           ],
         },
         {
           track: 2,
           label: "المسار 02 · التشغيل والأنظمة",
           items: [
-            { id: "wa_replies" as LeakId, text: "بطء الرد نهارًا أو ضياع رسائل WhatsApp ليلًا" },
-            { id: "inbox_followup" as LeakId, text: "فوضى رسائل مشتركة وغياب المتابعة المنتظمة للعملاء" },
-            { id: "excel_quoting" as LeakId, text: "تسعير يدوي على Excel يسبب أخطاء وتأخيرًا" },
-            { id: "broken_handoffs" as LeakId, text: "تسليم غير منضبط بين المبيعات والتنفيذ يعيد العمل" },
+            { id: "wa_replies" as GapId, text: "بطء الرد نهارًا أو ضياع رسائل WhatsApp ليلًا" },
+            { id: "inbox_followup" as GapId, text: "فوضى رسائل مشتركة وغياب المتابعة المنتظمة للعملاء" },
+            { id: "excel_quoting" as GapId, text: "تسعير يدوي على Excel يسبب أخطاء وتأخيرًا" },
+            { id: "broken_handoffs" as GapId, text: "تسليم غير منضبط بين المبيعات والتنفيذ يعيد العمل" },
           ],
         },
         {
           track: 3,
           label: "المسار 03 · الرؤية والأرقام",
           items: [
-            { id: "ad_to_revenue" as LeakId, text: "لا تعرف بدقة أي إعلان يجلب عملاء فعليين يدفعون" },
-            { id: "cheap_messages" as LeakId, text: "تدفع مقابل رسائل رخيصة لكنها نادرًا ما تتحول لمبيعات" },
-            { id: "blind_profit" as LeakId, text: "لا توجد رؤية لحظية لصافي الربح الحقيقي لكل عميل أو مشروع" },
-            { id: "manual_reports" as LeakId, text: "تجميع التقارير يدويًا من ملفات متفرقة وذاكرة الفريق" },
+            { id: "ad_to_revenue" as GapId, text: "لا تعرف بدقة أي إعلان يجلب عملاء فعليين يدفعون" },
+            { id: "cheap_messages" as GapId, text: "تدفع مقابل رسائل رخيصة لكنها نادرًا ما تتحول لمبيعات" },
+            { id: "blind_profit" as GapId, text: "لا توجد رؤية لحظية لصافي الربح الحقيقي لكل عميل أو مشروع" },
+            { id: "manual_reports" as GapId, text: "تجميع التقارير يدويًا من ملفات متفرقة وذاكرة الفريق" },
           ],
         },
       ],
     },
     sectors: {
       eyebrow: "القطاعات التي نخدمها",
-      title: "أين تظهر هذه التسريبات في أسواق المنطقة.",
-      sub: "القياس واحد، والتسريب يختلف باختلاف القطاع. إليك أكثر ما نكشفه ونعالجه.",
-      leakLbl: "التسربات التي نجدها",
+      title: "خمس قطاعات. ثغرة واحدة بخمسة أنماط.",
+      sub: "القياس واحد، والثغرة تختلف باختلاف القطاع. إليك أكثر ما نكشفه ونعالجه.",
+      gapLbl: "الثغرات التي نجدها",
       fixLbl: "حل WIZNUX",
       cta: arMessages.sectors.cta,
       items: [
         {
           idx: "01",
           name: "العيادات والمراكز الطبية",
-          leaks: ["تسرّب الاستفسارات بعد ساعات العمل", "اختناق الاستقبال", "لا خط يربط الإعلان بالزيارة الفعلية"],
+          gaps: ["ثغرة الاستفسارات بعد ساعات العمل", "اختناق الاستقبال", "لا خط يربط الإعلان بالزيارة الفعلية"],
           fix: "استجابة أولى مؤتمتة، ومالك واحد لمسار الحجز، وربط من الحملة حتى الزيارة الفعلية.",
         },
         {
           idx: "02",
           name: "المقاولات والتصميم الداخلي",
-          leaks: ["عروض أسعار تعاد كتابتها يدويًا", "هامش يُفقد بعد توقيع العرض", "تسليم غير موثّق بين المبيعات والموقع"],
+          gaps: ["عروض أسعار تعاد كتابتها يدويًا", "هامش يُفقد بعد توقيع العرض", "تسليم غير موثّق بين المبيعات والموقع"],
           fix: "منظومة تسعير واحدة، وحد أدنى للهامش عند الاعتماد، وتسليم موقّع قبل بدء التنفيذ.",
         },
         {
           idx: "03",
           name: "الأثاث والمطابخ",
-          leaks: ["استفسارات WhatsApp أكثر مما يستطيع أحد الرد عليه", "مقاسات وتعديلات تضيع في المحادثات", "لا يوجد تتبّع من العربون حتى التسليم"],
+          gaps: ["استفسارات WhatsApp أكثر مما يستطيع أحد الرد عليه", "مقاسات وتعديلات تضيع في المحادثات", "لا يوجد تتبّع من العربون حتى التسليم"],
           fix: "كل استفسار يُلتقط وله مالك، والتعديلات محفوظة على سجل واحد، ويُتتبَّع العربون حتى التسليم في مكان واحد.",
         },
         {
           idx: "04",
           name: "السفر والسياحة",
-          leaks: ["استفسارات موزعة على قنوات", "متابعة متروكة للذاكرة", "لا رؤية حية للحجوزات لكل حملة"],
+          gaps: ["استفسارات موزعة على قنوات", "متابعة متروكة للذاكرة", "لا رؤية حية للحجوزات لكل حملة"],
           fix: "سجل طلب واحد عبر القنوات، ومتابعة لا تعتمد على الذاكرة، وحجوزات تُقرأ مقابل الحملة التي أنتجتها.",
         },
         {
           idx: "05",
           name: "اللياقة والتغذية",
-          leaks: ["استفسارات التجربة لا تتحول إلى مشتركين", "تجديدات لا يتابعها أحد", "لا رؤية للإيراد لكل مشترك"],
+          gaps: ["استفسارات التجربة لا تتحول إلى مشتركين", "تجديدات لا يتابعها أحد", "لا رؤية للإيراد لكل مشترك"],
           fix: "مسار التجربة له مالك ووقت استجابة، وتجديدات يتابعها النظام، وإيراد لكل مشترك في صفحة واحدة.",
         },
       ],
     },
     how: {
       title: "تسلسل واحد. خمس خطوات. يبدأ بالفحص المجاني.",
-      sub: "كل تعاون يبدأ بوضع رقم على التسريب. لا نبني شيئًا قبل أن يبرر الرقم ذلك، وكل ما يأتي بعد الفحص المجاني يُدفع قبل بدء العمل.",
+      sub: "كل تعاون يبدأ بوضع رقم على الثغرة. لا نبني شيئًا قبل أن يبرر الرقم ذلك، وكل ما يأتي بعد الفحص المجاني يُدفع قبل بدء العمل.",
       steps: [
         {
           tag: "الخطوة 0",
           title: "الفحص المجاني",
-          body: "أرسل رابط موقعك. نقرأ الصفحة كما يراها زائر لأول مرة، ونعيد إليك ما يتسرّب منها وما نصلحه أولًا. مجانًا، وثلاث دقائق من وقتنا، وبلا مكالمة.",
+          body: "أرسل رابط موقعك. نقرأ الصفحة كما يراها زائر لأول مرة، ونعيد إليك ما ينقصها وما نصلحه أولًا. مجانًا، وثلاث دقائق من وقتنا، وبلا مكالمة.",
           cta: "احصل على الفحص المجاني",
         },
         {
           tag: "الخطوة 1",
           title: "جلسة الـ45 دقيقة",
-          body: "المؤسسان معًا، 35 فحصًا عبر الطلب والاستجابة والتشغيل والبيانات، ورقم واحد في النهاية: كم تكلفك التسريبات شهريًا، والحساب الكامن وراءه. وتُحدَّد تكلفة جلسة الـ45 دقيقة والتنفيذ في العرض.",
+          body: "المؤسسان معًا، 35 فحصًا عبر الطلب والاستجابة والتشغيل والبيانات، ورقم واحد في النهاية: كم تكلفك الثغرات شهريًا، والحساب الكامن وراءه. وتُحدَّد تكلفة جلسة الـ45 دقيقة والتنفيذ في العرض.",
         },
         {
           tag: "الخطوة 2",
           title: "التنفيذ، وتُحدَّد تكلفته بناءً على نتائج جلسة الـ45 دقيقة",
-          body: "أول تسريب، نصلحه ونشغّله خلال عشرة أيام عمل. نصلح أول تسريب رتّبته جلسة الـ45 دقيقة، ونسلّمه يعمل، ونربط بطاقة الأرقام الشهرية التي تثبت أنه تحرّك.",
+          body: "أول ثغرة، نصلحها ونشغّلها خلال عشرة أيام عمل. نصلح أول ثغرة رتّبته جلسة الـ45 دقيقة، ونسلّمه يعمل، ونربط بطاقة الأرقام الشهرية التي تثبت أنه تحرّك.",
         },
         {
           tag: "الخطوة 3",
@@ -765,7 +765,7 @@ const COPY = {
       modeLbl: "كيف تفضّل أن تبدأ؟",
       auditTitle: "جلسة الـ45 دقيقة",
       auditBadge: "موصى به",
-      auditSub: "نقيس التسرب أولًا، ثم نكتب النطاق بناءً على الأدلة.",
+      auditSub: "نقيس الثغرات أولًا، ثم نكتب النطاق بناءً على الأدلة.",
       directTitle: "خدمة محددة",
       directBadge: "مسار سريع",
       directSub: "تعرف المخرج المطلوب. أخبرنا به.",
@@ -774,7 +774,7 @@ const COPY = {
       teardownSub: arMessages.intake.teardownSub,
       delivLbl: "حدّد المخرجات التي تحتاجها",
       delivHint: "اختر كل ما ينطبق.",
-      pulseAttached: "فحص التسرب المرفق:",
+      pulseAttached: "فحص الثغرات المرفق:",
       submit: arMessages.intake.submit,
       submittedTitle: "ملخصك جاهز.",
       submittedBody: "اختر WhatsApp أو البريد الإلكتروني أدناه واضغط إرسال ليصل ملخصك إلى المؤسسين، أو اتصل بنا مباشرة.",
@@ -840,8 +840,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
   const [cmdQuery, setCmdQuery] = useState("");
   const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
 
-  // Leak check: starts empty, nothing preselected before the visitor clicks
-  const [selectedLeaks, setSelectedLeaks] = useState<LeakId[]>(DEFAULT_LEAKS);
+  // Gap check: starts empty, nothing preselected before the visitor clicks
+  const [selectedGaps, setSelectedGaps] = useState<GapId[]>(DEFAULT_GAPS);
 
   // Conversion Gate: defaults to The 45-minute audit
   const [entryMode, setEntryMode] = useState<"audit" | "direct" | "teardown">("audit");
@@ -885,9 +885,21 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
   // service -> specific service, audit or anything else -> the 45-minute audit (the default)
   useEffect(() => {
     const intent = new URLSearchParams(window.location.search).get("intent");
+    if (!intent) return;
     if (intent === "teardown") setEntryMode("teardown");
     else if (intent === "service") setEntryMode("direct");
+    else setEntryMode("audit");
+    // The intent is consumed once the mode is set: the URL keeps only #intake.
+    const url = new URL(window.location.href);
+    url.search = "";
+    window.history.replaceState(null, "", `${url.pathname}${url.hash}`);
   }, []);
+
+  const intakeHref = (intent: "audit" | "teardown") =>
+    page === "home" ? `/${locale}#intake` : `/${locale}?intent=${intent}#intake`;
+  const pickIntake = (intent: "audit" | "teardown") => {
+    if (page === "home") setEntryMode(intent);
+  };
 
   useEffect(() => {
     if (entryMode === "teardown") return;
@@ -999,8 +1011,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
     scrollToSection("intake");
   };
 
-  const toggleLeak = (id: LeakId) => {
-    setSelectedLeaks((prev) =>
+  const toggleGap = (id: GapId) => {
+    setSelectedGaps((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
@@ -1011,11 +1023,11 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
     );
   };
 
-  // Leak check: factual counts only, no health score or grade
-  const leakCount = selectedLeaks.length;
+  // Gap check: factual counts only, no health score or grade
+  const gapCount = selectedGaps.length;
 
   const trackScores = t.pulse.groups.map((group) => {
-    const count = group.items.filter((item) => selectedLeaks.includes(item.id)).length;
+    const count = group.items.filter((item) => selectedGaps.includes(item.id)).length;
     return { track: group.track, count };
   });
 
@@ -1031,7 +1043,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
       .join(" → ");
 
   const diagnosis = (() => {
-    if (leakCount === 0) return t.pulse.msgNone;
+    if (gapCount === 0) return t.pulse.msgNone;
     const maxCount = Math.max(...trackScores.map((track) => track.count));
     const leaders = trackScores.filter((track) => track.count === maxCount);
     if (leaders.length !== 1) return t.pulse.msgMixed;
@@ -1041,9 +1053,9 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
   })();
 
   const sendPulseToIntake = () => {
-    const allItems: { id: LeakId; text: string }[] = [];
+    const allItems: { id: GapId; text: string }[] = [];
     for (const group of t.pulse.groups) allItems.push(...group.items);
-    const texts = allItems.filter((item) => selectedLeaks.includes(item.id)).map((i) => i.text);
+    const texts = allItems.filter((item) => selectedGaps.includes(item.id)).map((i) => i.text);
     setAttachedPulse(texts);
     setEntryMode("audit");
     scrollToSection("intake");
@@ -1115,10 +1127,15 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
       },
       {
         label: t.hero.ctaPrimary,
-        hint: "/teardown",
+        hint: `?intent=teardown`,
         run: () => {
           setCmdOpen(false);
-          router.push(`/${locale}/teardown?intent=teardown`);
+          if (page === "home") {
+            setEntryMode("teardown");
+            router.push(`/${locale}#intake`);
+          } else {
+            router.push(`/${locale}?intent=teardown#intake`);
+          }
         },
       },
       {
@@ -1155,58 +1172,15 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
   // SVG Ring Math (radius = 42 -> circumference = 263.89). Arc fills as symptoms are named.
   const ringCircumference = 2 * Math.PI * 42;
-  const ringOffset = ringCircumference * (1 - leakCount / 12);
+  const ringOffset = ringCircumference * (1 - gapCount / 12);
 
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
       className="min-h-screen bg-[#09090B] text-white selection:bg-white selection:text-[#09090B]"
     >
-      {page === "audit" && (
-        <header className="bg-[#09090B] border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <Link href={`/${locale}`} className="flex items-center gap-3 text-start">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand/White Version symbol.png"
-                alt="WIZNUX"
-                className="h-8 w-auto object-contain shrink-0"
-              />
-              <span className="flex flex-col leading-none">
-                <span dir="ltr" className="font-bold text-sm tracking-[0.14em] text-white">
-                  WIZNUX
-                </span>
-                <span className="text-[11px] text-zinc-300 uppercase tracking-[0.16em] mt-1 whitespace-nowrap">
-                  {t.brandSub}
-                </span>
-              </span>
-            </Link>
-            <nav aria-label="Language" dir="ltr" className="flex items-center gap-1.5 text-xs">
-              <button
-                type="button"
-                onClick={() => switchLocale("en")}
-                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                  locale === "en" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => switchLocale("ar")}
-                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                  locale === "ar" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
-                }`}
-              >
-                عربي
-              </button>
-            </nav>
-          </div>
-        </header>
-      )}
-
       {/* FROZEN TOPBAR (FIXED) + 2PX SCROLL PROGRESS */}
-      <header hidden={page === "audit"} className="fixed print:static top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
+      <header className="fixed print:static top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
         <div
           className="absolute top-0 start-0 h-[2px] bg-white z-[60] transition-[width] duration-75"
           style={{ width: `${scrollPct}%` }}
@@ -1287,7 +1261,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             </div>
 
             <Link
-              href={`/${locale}/audit`}
+              href={intakeHref("audit")}
+              onClick={() => pickIntake("audit")}
               className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               {t.bookAudit}
@@ -1319,15 +1294,21 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
               </button>
             ))}
             <Link
-              href={`/${locale}/audit`}
-              onClick={() => setMobileMenuOpen(false)}
+              href={intakeHref("audit")}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                pickIntake("audit");
+              }}
               className="block w-full text-center py-2.5 rounded-md border border-zinc-700 text-sm font-semibold text-white"
             >
               {t.bookAudit}
             </Link>
             <Link
-              href={`/${locale}/teardown?intent=teardown`}
-              onClick={() => setMobileMenuOpen(false)}
+              href={intakeHref("teardown")}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                pickIntake("teardown");
+              }}
               className="block w-full text-center mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
             >
               {t.hero.ctaPrimary}
@@ -1336,7 +1317,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         )}
       </header>
 
-      <main className={page === "audit" ? "" : "pt-16"}>
+      <main className="pt-16">
         {page === "audit" && (
           <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
             <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
@@ -1353,6 +1334,13 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   </li>
                 ))}
               </ul>
+              <Link
+                href={`/${locale}?intent=audit#intake`}
+                className="mt-8 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
+              >
+                <span>{t.bookAudit}</span>
+                <DirArrow className="w-4 h-4" />
+              </Link>
             </div>
           </section>
         )}
@@ -1390,14 +1378,16 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
-                    href={`/${locale}/teardown?intent=teardown`}
+                    href={intakeHref("teardown")}
+                    onClick={() => pickIntake("teardown")}
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaPrimary}</span>
                     <DirArrow className="w-4 h-4" />
                   </Link>
                   <Link
-                    href={`/${locale}/audit`}
+                    href={intakeHref("audit")}
+                    onClick={() => pickIntake("audit")}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-zinc-700 bg-[#141418] text-white text-sm font-medium hover:border-white transition-all cursor-pointer"
                   >
                     <span>{t.hero.ctaSecondary}</span>
@@ -1478,7 +1468,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         <section
           hidden={page === "audit"}
           id="problem"
-          className="scroll-mt-20 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-16 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -1539,7 +1529,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         <section
           hidden={page === "audit"}
           id="tracks"
-          className="scroll-mt-20 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-16 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -1684,14 +1674,14 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
           </div>
         </section>
 
-        {/* SECTION 04 // PAPER WHITE CONTRAST BAND: 30-SECOND LEAK PULSE + 5-SECTOR BENTO */}
+        {/* SECTION 04 // PAPER WHITE CONTRAST BAND: 30-SECOND GAP PULSE + 5-SECTOR BENTO */}
         <section
           hidden={page === "audit"}
           id="pulse"
-          className="scroll-mt-20 bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
+          className="scroll-mt-16 bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
-            {/* Part A: Full-Width 3-Card Leak Pulse + Docked Obsidian Telemetry */}
+            {/* Part A: Full-Width 3-Card Gap Pulse + Docked Obsidian Telemetry */}
             <div className="max-w-3xl">
               <p className="text-xs uppercase tracking-[0.16em] text-zinc-500 mb-3">
                 {t.pulse.eyebrow}
@@ -1706,7 +1696,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
               <span className="text-sm font-semibold text-[#09090B]">{t.pulse.selectHint}</span>
               <button
                 type="button"
-                onClick={() => setSelectedLeaks([])}
+                onClick={() => setSelectedGaps([])}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-[#09090B] transition-colors cursor-pointer self-start sm:self-auto min-h-[44px] sm:min-h-0"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1718,12 +1708,12 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-5">
               {t.pulse.groups.map((grp) => {
                 const trackCount = trackScores.find((score) => score.track === grp.track)?.count ?? 0;
-                const leaking = trackCount > 0;
+                const hasGaps = trackCount > 0;
                 return (
                   <div
                     key={grp.track}
                     className={`rounded-xl border transition-all duration-300 bg-white overflow-hidden ${
-                      leaking ? "border-[#09090B] shadow-sm" : "border-zinc-200"
+                      hasGaps ? "border-[#09090B] shadow-sm" : "border-zinc-200"
                     }`}
                   >
                     <div className="p-5 border-b border-zinc-100 bg-[#FAFAFA]">
@@ -1735,7 +1725,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                           dir={isAr ? "rtl" : "ltr"}
                           className={`text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${
                             isAr ? "" : "wz-ltr-mono"
-                          } ${leaking ? "bg-[#09090B] text-white" : "bg-zinc-100 text-zinc-600"}`}
+                          } ${hasGaps ? "bg-[#09090B] text-white" : "bg-zinc-100 text-zinc-600"}`}
                         >
                           {trackCount} {t.pulse.trackOf}
                         </span>
@@ -1750,13 +1740,13 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
                     <div className="p-3 space-y-2">
                       {grp.items.map((item) => {
-                        const active = selectedLeaks.includes(item.id);
+                        const active = selectedGaps.includes(item.id);
                         return (
                           <button
                             key={item.id}
                             type="button"
                             aria-pressed={active}
-                            onClick={() => toggleLeak(item.id)}
+                            onClick={() => toggleGap(item.id)}
                             className={`w-full text-start p-3 rounded-lg border text-sm leading-snug flex items-start gap-2.5 transition-all cursor-pointer ${
                               active
                                 ? "bg-[#09090B] text-white border-[#09090B]"
@@ -1816,7 +1806,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                       }`}
                     >
                       <span>
-                        {leakCount} {t.pulse.countOf}
+                        {gapCount} {t.pulse.countOf}
                       </span>
                     </span>
                   </div>
@@ -1829,7 +1819,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
                 <div className="lg:col-span-5 space-y-1.5">
                   <p className="text-sm text-zinc-200 leading-relaxed">{diagnosis}</p>
-                  {leakCount > 0 && (
+                  {gapCount > 0 && (
                     <p className="text-xs text-zinc-400">
                       <span>{t.pulse.recPrefix} </span>
                       <span className="text-white font-medium">{recommendedSequence}</span>
@@ -1854,7 +1844,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             </div>
 
             {/* Part B: 5-Sector Bento Grid (3 + 2 on Desktop) */}
-            <div id="sectors" className="scroll-mt-24 mt-20">
+            <div id="sectors" className="scroll-mt-16 mt-20">
               <div className="max-w-3xl">
                 <p className="text-xs uppercase tracking-[0.16em] text-zinc-500 mb-3">
                   {t.sectors.eyebrow}
@@ -1883,10 +1873,10 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
                       <div className="mt-4">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-600 mb-2">
-                          {t.sectors.leakLbl}
+                          {t.sectors.gapLbl}
                         </p>
                         <div className="flex flex-wrap gap-1.5">
-                          {sec.leaks.map((lk, li) => (
+                          {sec.gaps.map((lk, li) => (
                             <span
                               key={li}
                               className="text-xs px-2.5 py-1 rounded border border-zinc-200 bg-[#FAFAFA] text-zinc-700"
@@ -1926,7 +1916,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         <section
           hidden={page === "audit"}
           id="how"
-          className="scroll-mt-20 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-16 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -1954,7 +1944,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                     </p>
                     {"cta" in step && (
                       <Link
-                        href={`/${locale}/teardown?intent=teardown`}
+                        href={intakeHref("teardown")}
+                        onClick={() => pickIntake("teardown")}
                         className="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] transition-colors"
                       >
                         <span>{step.cta}</span>
@@ -1972,7 +1963,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         <section
           hidden={page === "audit"}
           id="founders"
-          className="scroll-mt-20 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-16 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -2035,6 +2026,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         </section>
 
         {/* SECTION 07 // EXECUTIVE CONVERSION GATE (CRISP PAPER WHITE) */}
+        {page !== "audit" && (
         <section
           id="intake"
           className="bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
@@ -2482,10 +2474,11 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             </div>
           </div>
         </section>
+        )}
       </main>
 
       {/* OBSIDIAN FOOTER */}
-      <footer hidden={page === "audit"} className="bg-[#09090B] text-white py-14">
+      <footer className="bg-[#09090B] text-white py-14">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-zinc-800">
             <div className="md:col-span-5 space-y-4">

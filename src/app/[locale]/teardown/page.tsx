@@ -122,12 +122,18 @@ export default async function TeardownPage({ params }: PageProps) {
               </p>
             </div>
 
-            <div className="mt-7 lg:mt-8">
+            <div className="mt-7 lg:mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={`/${locale}?intent=teardown#intake`}
                 className="inline-flex min-h-12 items-center justify-center px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors"
               >
                 {a.cta}
+              </Link>
+              <Link
+                href={`/${locale}#pulse`}
+                className="inline-flex min-h-11 items-center text-sm font-medium text-zinc-300 underline underline-offset-4 hover:text-white transition-colors"
+              >
+                {a.gapCheck}
               </Link>
             </div>
           </div>

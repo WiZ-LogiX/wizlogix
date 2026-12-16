@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ArrowUpRight } from "lucide-react";
-import { LeakPulse } from "@/components/islands/LeakPulse";
+import { GapPulse } from "@/components/islands/GapPulse";
 
 type Props = { locale: Locale; t: Messages };
 
@@ -18,7 +18,7 @@ export function Sectors({ locale, t }: Props) {
         </div>
 
         <div className="mt-10">
-          <LeakPulse t={t.pulse} groups={t.pulse.groups} />
+          <GapPulse t={t.pulse} groups={t.pulse.groups} />
         </div>
 
         <div id="sectors" className="mt-20 scroll-mt-28">
@@ -60,9 +60,9 @@ export function Sectors({ locale, t }: Props) {
 
                 <dl className="mt-6 space-y-4">
                   <div>
-                    <dt className="wz-label">{t.sectors.leaksLabel}</dt>
+                    <dt className="wz-label">{t.sectors.gapsLabel}</dt>
                     <dd className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">
-                      {sector.leak}
+                      {sector.gap}
                     </dd>
                   </div>
                   <div className="border-t border-line pt-4">

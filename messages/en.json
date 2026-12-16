@@ -10,7 +10,7 @@
   "nav": {
     "problem": "The Problem",
     "tracks": "3-Track System",
-    "pulse": "Leak Check",
+    "pulse": "Gap Check",
     "sectors": "Sectors",
     "how": "How We Work",
     "founders": "Founders",
@@ -35,7 +35,7 @@
   "palette": {
     "label": "Search WIZNUX",
     "placeholder": "Jump to a section or an action…",
-    "empty": "No match. Try “audit”, “leak pulse” or “founders”.",
+    "empty": "No match. Try “audit”, “gap check” or “founders”.",
     "hint": "↑ ↓ to move · Enter to open · Esc to close",
     "groups": {
       "action": "Action",
@@ -49,8 +49,8 @@
   },
   "hero": {
     "kicker": "01 // Service-First Business Solutions Partner",
-    "title": "Stop Revenue Leaks Across Growth, Operations & Data.",
-    "titleLines": ["Stop Revenue Leaks Across", "Growth, Operations & Data."],
+    "title": "Stop Revenue Gaps Across Growth, Operations & Data.",
+    "titleLines": ["Stop Revenue Gaps Across", "Growth, Operations & Data."],
     "sub": "WIZNUX is your Growth & Operations Systems Partner — one diagnostic team across brand, demand systems, WhatsApp and CRM automation, server-side attribution and executive BI. We diagnose first, then deploy the exact fix.",
     "ctaPrimary": "Book the 45-minute audit",
     "ctaSecondary": "Request a Specific Service",
@@ -59,7 +59,7 @@
     "proof": [
       { "value": "45", "unit": "min", "label": "Executive audit, live" },
       { "value": "35", "unit": "checks", "label": "10 before the call, 25 with us on the call" },
-      { "value": "02", "unit": "pages", "label": "Your leak scorecard" },
+      { "value": "02", "unit": "pages", "label": "Your gap scorecard" },
       { "value": "01", "unit": "invoice", "label": "One partner, one scope" }
     ],
     "scroll": "See what fails quietly"
@@ -78,7 +78,7 @@
       {
         "index": "02",
         "title": "WhatsApp & Excel Operational Chaos",
-        "body": "Sales and delivery teams losing leads after hours, revising quotes manually and stalling across broken handoffs. Every revision is a margin leak.",
+        "body": "Sales and delivery teams losing leads after hours, revising quotes manually and stalling across broken handoffs. Every revision is a margin gap.",
         "signal": "The business runs on the founder's memory."
       },
       {
@@ -102,16 +102,16 @@
   "tracks": {
     "kicker": "03 // Core Services",
     "title": "One Connected Operating Sequence. Zero Silos.",
-    "lead": "Three systems, delivered as one sequence. Every engagement starts by measuring the leak before a single deliverable is proposed.",
+    "lead": "Three systems, delivered as one sequence. Every engagement starts by mapping where the gaps are before a single deliverable is proposed.",
     "entry": {
       "step": "Step 00 // Entry Door",
       "title": "The 45-minute audit",
-      "body": "Every engagement starts with Step 00. Before we propose anything, we diagnose exact leaks across growth, operations, data and brand — then price the fix against evidence.",
+      "body": "Every engagement starts with Step 00. Before we propose anything, we diagnose exact gaps across growth, operations, data and brand — then price the fix against evidence.",
       "deliverables": [
         "45-Min Executive Audit",
         "10 checks before the call",
         "25 checks with us on the call",
-        "2-Page Cash Leak Scorecard & Roadmap"
+        "2-Page Cash Gap Scorecard & Roadmap"
       ],
       "cta": "Start With Step 00"
     },
@@ -170,8 +170,8 @@
     ]
   },
   "pulse": {
-    "kicker": "04 // 30-Second Leak Check",
-    "title": "Where Is Revenue Leaking Right Now?",
+    "kicker": "04 // 30-Second Gap Check",
+    "title": "Where Are the Gaps in Your Revenue Right Now?",
     "sub": "Select every symptom you recognise from your week. Your selection attaches straight to your brief, with nothing stored on this site.",
     "hint": "Select every symptom that sounds like your week.",
     "selectedLabel": "symptoms selected",
@@ -181,13 +181,13 @@
     "statusLabel": "symptoms selected",
     "status": {
       "healthy": "0 of 12 symptoms selected",
-      "leaking": "symptoms selected",
-      "critical": "symptoms selected"
+      "gaps": "Gaps are stacking up. Step 00 puts a number on them.",
+      "critical": "Gaps are stacking up. Step 00 puts a number on them."
     },
     "statusNote": {
       "healthy": "No symptoms selected yet. Select any that sound like your week.",
-      "leaking": "Leaks span connected tracks. Step 00 isolates which one to fix first.",
-      "critical": "Leaks span several tracks. Step 00 isolates which one to fix first."
+      "gaps": "Gaps span connected tracks. Step 00 isolates which one to fix first.",
+      "critical": "Gaps span several tracks. Step 00 isolates which one to fix first."
     },
     "groups": {
       "track-01": "Track 01 · Acquisition",
@@ -233,9 +233,9 @@
   },
   "sectors": {
     "kicker": "04 // Sectors We Diagnose",
-    "title": "Five Sectors. The Same Leak, Dressed Differently.",
-    "lead": "Same 45-minute audit, different leak. These are the revenue and operational failures we find most often in each sector — and the fixes that follow.",
-    "leaksLabel": "Typical leak",
+    "title": "Five Sectors. One Gap, Five Patterns.",
+    "lead": "Same 45-minute audit, different gap. These are the revenue and operational failures we find most often in each sector — and the fixes that follow.",
+    "gapsLabel": "Typical gap",
     "fixLabel": "What we install",
     "cta": "Start with this sector",
     "items": [
@@ -244,7 +244,7 @@
         "index": "01",
         "name": "Clinics & Medical Centers",
         "desc": "Appointment-driven revenue where an empty slot is never recovered.",
-        "leak": "No-shows and unanswered DMs billed as marketing spend.",
+        "gap": "No-shows and unanswered DMs billed as marketing spend.",
         "fix": "Booking automation, reminder sequences and front-desk SOPs.",
         "size": "third"
       },
@@ -253,7 +253,7 @@
         "index": "02",
         "name": "D2C E-Commerce Brands",
         "desc": "Paid social at scale with returns and margins that rarely reconcile.",
-        "leak": "Ad platforms claim sales the warehouse never shipped.",
+        "gap": "Ad platforms claim sales the warehouse never shipped.",
         "fix": "Server-side CAPI, true ROAS and returns-aware margin.",
         "size": "third"
       },
@@ -262,7 +262,7 @@
         "index": "03",
         "name": "Interior Fit-Out & Manufacturing",
         "desc": "Long quotations, custom revisions and workshop capacity to protect.",
-        "leak": "Every design revision is rebuilt by hand and re-priced from scratch.",
+        "gap": "Every design revision is rebuilt by hand and re-priced from scratch.",
         "fix": "Quotation templates, approval flow and project-profitability BI.",
         "size": "third"
       },
@@ -271,7 +271,7 @@
         "index": "04",
         "name": "Construction & Architecture",
         "desc": "Tender-led pipelines with long cycles and thin margins.",
-        "leak": "Tender and BOQ versions live in separate files nobody trusts.",
+        "gap": "Tender and BOQ versions live in separate files nobody trusts.",
         "fix": "One source of truth, tender tracking and milestone cash dashboards.",
         "size": "half"
       },
@@ -280,7 +280,7 @@
         "index": "05",
         "name": "Hospitality, Travel & Education",
         "desc": "Seasonal demand, direct-booking pressure and multi-channel enquiries.",
-        "leak": "Direct bookings leak to booking platforms while enquiries wait overnight.",
+        "gap": "Direct bookings drain to booking platforms while enquiries wait overnight.",
         "fix": "Direct-booking funnels, WhatsApp response playbooks and occupancy BI.",
         "size": "half"
       }
@@ -289,18 +289,18 @@
   "how": {
     "kicker": "05 // Hybrid Entry Door",
     "title": "Choosing How You Start Is the Only Variable.",
-    "lead": "Same founders, same evidence. Take the 45-minute audit path when the leak is unnamed; take the direct path when you already know the deliverable.",
+    "lead": "Same founders, same evidence. Take the 45-minute audit path when the gap is unnamed; take the direct path when you already know the deliverable.",
     "paths": [
       {
         "preset": "audit",
         "label": "Path A",
         "tag": "Recommended",
         "title": "Start with the 45-minute audit",
-        "body": "For owners who feel the leak but cannot price it. Step 00 measures it first, then the scope is written against that evidence.",
+        "body": "For owners who feel the gap but cannot price it. Step 00 measures it first, then the scope is written against that evidence.",
         "steps": [
           "45-minute executive audit with a founder",
           "10 checks before the call + 25 checks with us on the call",
-          "2-page Cash Leak Scorecard and a scoped proposal"
+          "2-page Cash Gap Scorecard and a scoped proposal"
         ],
         "cta": "Start the 45-minute audit"
       },
@@ -309,7 +309,7 @@
         "label": "Path B",
         "tag": "Fast-Track",
         "title": "Direct Specific Service",
-        "body": "Already know which leak you are buying the fix for? Name it and we scope that line directly.",
+        "body": "Already know which gap you are buying the fix for? Name it and we scope that line directly.",
         "steps": [
           "Name the deliverables you need",
           "Get a fixed scope, fixed fee and start date",
@@ -333,7 +333,7 @@
   "intake": {
     "eyebrow": "START YOUR BRIEF",
     "kicker": "07 // Conversion Gate",
-    "title": "Ready to See Where Your Business Leaks Cash?",
+    "title": "Ready to See Where Your Business Bleeds Cash?",
     "lead": "Two minutes now saves a quarter of spending in the dark. Every brief is read by a founder, not a queue.",
     "formLabel": "Business brief",
     "fields": {
@@ -355,7 +355,7 @@
         "value": "audit",
         "label": "The 45-minute audit",
         "tag": "Recommended",
-        "hint": "The 45-minute audit first: leaks named, then a scoped proposal."
+        "hint": "The 45-minute audit first: gaps named, then a scoped proposal."
       },
       {
         "value": "direct",
@@ -375,7 +375,7 @@
       { "id": "analytics", "label": "GA4 / Meta CAPI & Executive BI Dashboard" },
       { "id": "custom", "label": "Custom Operational System" }
     ],
-    "pulseLabel": "Leak check attached",
+    "pulseLabel": "Gap check attached",
     "pulseRemove": "Remove",
     "submit": "Build my WhatsApp message",
     "sending": "Preparing…",
@@ -397,7 +397,7 @@
       "startDirect": "Specific service",
       "startTeardown": "The free teardown",
       "deliverables": "Deliverables:",
-      "pulse": "Leak check",
+      "pulse": "Gap check",
       "of": "of",
       "subject": "WIZNUX brief",
       "newInquiry": "New Inquiry"
@@ -433,25 +433,26 @@
   "diag": {
     "kicker": "07 // Executive Intake",
     "h1": "Start a Business Brief",
-    "intro": "Tell us where the business stands. If the leak is unclear, take the 45-minute audit path — it exists for exactly that."
+    "intro": "Tell us where the business stands. If the gap is unclear, take the 45-minute audit path — it exists for exactly that."
   },
   "booking": {
     "meta": {
       "title": "The 45-minute audit — WIZNUX Business Solutions",
-      "description": "Both founders, 35 checks, and one number: what your leaks cost you a month. Book the 45-minute audit."
+      "description": "Both founders, 35 checks, and one number: what your gaps cost you a month. Book the 45-minute audit."
     }
   },
   "teardown": {
     "meta": {
       "title": "The free teardown — WIZNUX Business Solutions",
-      "description": "Send one website address. A founder reads the page and sends back a written teardown: what it leaks, and what we would fix first. Free, no call required."
+      "description": "Send one website address. A founder reads the page and sends back a written teardown: what it's missing, and what we would fix first. Free, no call required."
     },
     "eyebrow": "THE FREE TEARDOWN",
     "brandSub": "BUSINESS SOLUTIONS",
     "h1Line1": "Send one URL.",
     "h1Line2": "Get the teardown back.",
-    "intro": "Send your website address. A founder reads the page and writes down what it leaks and what we would fix first.",
+    "intro": "Send your website address. A founder reads the page and writes down what it's missing and what we would fix first.",
     "cta": "Start the free teardown",
+    "gapCheck": "Gap check in 30 seconds",
     "what": {
       "eyebrow": "WHAT YOU GET",
       "title": "Three things come back.",
@@ -463,7 +464,7 @@
         },
         {
           "num": "02",
-          "title": "The leaks we would fix first",
+          "title": "The gaps we would fix first",
           "body": "In order, each one with the reason it sits where it does."
         },
         {
