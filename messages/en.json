@@ -26,7 +26,8 @@
     "menu": "Menu",
     "close": "Close",
     "palette": "Open search",
-    "lang": "Language"
+    "lang": "Language",
+    "loading": "Loading WIZNUX"
   },
   "lang": {
     "en": "EN",
@@ -50,19 +51,56 @@
   "hero": {
     "kicker": "01 // Service-First Business Solutions Partner",
     "title": "Stop Revenue Gaps Across Growth, Operations & Data.",
-    "titleLines": ["Stop Revenue Gaps Across", "Growth, Operations & Data."],
+    "titleLines": [
+      "Stop Revenue Gaps Across",
+      "Growth, Operations & Data."
+    ],
     "sub": "WIZNUX is your Growth & Operations Systems Partner — one diagnostic team across brand, demand systems, WhatsApp and CRM automation, server-side attribution and executive BI. We diagnose first, then deploy the exact fix.",
     "ctaPrimary": "Book the 45-minute audit",
     "ctaSecondary": "Request a Specific Service",
     "slogan": "Sustain · Optimize · Grow Revenue",
     "markets": "Egypt · Saudi Arabia · UAE · Kuwait · Oman · Jordan",
     "proof": [
-      { "value": "45", "unit": "min", "label": "Executive audit, live" },
-      { "value": "35", "unit": "checks", "label": "10 before the call, 25 with us on the call" },
-      { "value": "02", "unit": "pages", "label": "Your gap scorecard" },
-      { "value": "01", "unit": "invoice", "label": "One partner, one scope" }
+      {
+        "value": "45",
+        "unit": "min",
+        "label": "Executive audit, live"
+      },
+      {
+        "value": "35",
+        "unit": "checks",
+        "label": "10 before the call, 25 with us on the call"
+      },
+      {
+        "value": "02",
+        "unit": "pages",
+        "label": "Your gap scorecard"
+      },
+      {
+        "value": "01",
+        "unit": "invoice",
+        "label": "One partner, one scope"
+      }
     ],
-    "scroll": "See what fails quietly"
+    "scroll": "See what fails quietly",
+    "services": [
+      "The 45-minute audit",
+      "Offer & BD Strategy",
+      "Brand Identity & B2B Profiles",
+      "Conversion Websites",
+      "Bilingual Video & Content",
+      "Paid Media & Social",
+      "WhatsApp & CRM Automation",
+      "Sales Pipeline & Follow-Up",
+      "Operations & SOPs",
+      "Quote-to-Delivery Systems",
+      "Custom Operational Software",
+      "GA4 & GTM Tracking",
+      "Server-Side Meta CAPI",
+      "CPQL & Margin Attribution",
+      "Sales Rep Scorecards",
+      "Power BI & Looker Dashboards"
+    ]
   },
   "problem": {
     "kicker": "02 // The Problem We Solve",
@@ -92,9 +130,18 @@
     "evidence": {
       "label": "The cost of the gap, in published research",
       "items": [
-        { "value": "84%", "body": "of digital transformation efforts fail to deliver their intended margin impact." },
-        { "value": "55%", "body": "of marketing budgets is judged wasted by the executives who sign them off." },
-        { "value": "25–40%", "body": "of owner-run operating cost sits in manual reporting and rework." }
+        {
+          "value": "84%",
+          "body": "of digital transformation efforts fail to deliver their intended margin impact."
+        },
+        {
+          "value": "55%",
+          "body": "of marketing budgets is judged wasted by the executives who sign them off."
+        },
+        {
+          "value": "25–40%",
+          "body": "of owner-run operating cost sits in manual reporting and rework."
+        }
       ],
       "note": "Composite of published transformation, marketing-effectiveness and operations research; direction, not a promise."
     }
@@ -227,9 +274,7 @@
       }
     ],
     "defaultIds": [],
-    "reset": "Reset",
-    "cta": "Add these to my brief",
-    "note": "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send."
+    "reset": "Reset"
   },
   "sectors": {
     "kicker": "04 // Sectors We Diagnose",
@@ -290,6 +335,7 @@
     "kicker": "05 // Hybrid Entry Door",
     "title": "Choosing How You Start Is the Only Variable.",
     "lead": "Same founders, same evidence. Take the 45-minute audit path when the gap is unnamed; take the direct path when you already know the deliverable.",
+    "step0Cta": "Find the gap",
     "paths": [
       {
         "preset": "audit",
@@ -345,9 +391,18 @@
       "services": "Select the deliverables you need",
       "marketPlaceholder": "Select a market",
       "marketOptions": [
-        { "value": "eg", "label": "Egypt" },
-        { "value": "gcc", "label": "Saudi Arabia / UAE / GCC" },
-        { "value": "jo", "label": "Jordan / Regional" }
+        {
+          "value": "eg",
+          "label": "Egypt"
+        },
+        {
+          "value": "gcc",
+          "label": "Saudi Arabia / UAE / GCC"
+        },
+        {
+          "value": "jo",
+          "label": "Jordan / Regional"
+        }
       ]
     },
     "startOptions": [
@@ -366,14 +421,38 @@
     ],
     "servicesHint": "Select all that apply.",
     "serviceOptions": [
-      { "id": "brand", "label": "Brand Identity / Corporate Profile" },
-      { "id": "website", "label": "Conversion Website / Landing Page" },
-      { "id": "content", "label": "Content & Video Storytelling / Social Media" },
-      { "id": "paid", "label": "Paid Media Management" },
-      { "id": "automation", "label": "WhatsApp / CRM Lead Automation" },
-      { "id": "process", "label": "Process Improvement, SOPs & Quoting Redesign" },
-      { "id": "analytics", "label": "GA4 / Meta CAPI & Executive BI Dashboard" },
-      { "id": "custom", "label": "Custom Operational System" }
+      {
+        "id": "brand",
+        "label": "Brand Identity / Corporate Profile"
+      },
+      {
+        "id": "website",
+        "label": "Conversion Website / Landing Page"
+      },
+      {
+        "id": "content",
+        "label": "Content & Video Storytelling / Social Media"
+      },
+      {
+        "id": "paid",
+        "label": "Paid Media Management"
+      },
+      {
+        "id": "automation",
+        "label": "WhatsApp / CRM Lead Automation"
+      },
+      {
+        "id": "process",
+        "label": "Process Improvement, SOPs & Quoting Redesign"
+      },
+      {
+        "id": "analytics",
+        "label": "GA4 / Meta CAPI & Executive BI Dashboard"
+      },
+      {
+        "id": "custom",
+        "label": "Custom Operational System"
+      }
     ],
     "pulseLabel": "Gap check attached",
     "pulseRemove": "Remove",
@@ -412,10 +491,18 @@
       "server": "We could not save that. Try again, or message us on WhatsApp.",
       "summary": "Check the highlighted fields.",
       "websiteRequired": "Add your website address so we can read the page.",
+      "fields": {
+        "fullName": "Enter your full name",
+        "company": "Enter your company or brand name",
+        "market": "Choose your main market",
+        "whatsapp": "Enter your WhatsApp number"
+      },
       "summaryFields": {
         "zero": "No fields need an answer.",
         "one": "One field still needs an answer.",
         "two": "Two fields still need an answer.",
+        "three": "Three fields still need an answer.",
+        "four": "Four fields still need an answer.",
         "few": "{count} fields still need an answer.",
         "many": "{count} fields still need an answer.",
         "other": "{count} fields still need an answer."
@@ -447,12 +534,10 @@
       "description": "Send one website address. A founder reads the page and sends back a written teardown: what it's missing, and what we would fix first. Free, no call required."
     },
     "eyebrow": "THE FREE TEARDOWN",
-    "brandSub": "BUSINESS SOLUTIONS",
     "h1Line1": "Send one URL.",
     "h1Line2": "Get the teardown back.",
     "intro": "Send your website address. A founder reads the page and writes down what it's missing and what we would fix first.",
     "cta": "Start the free teardown",
-    "gapCheck": "Gap check in 30 seconds",
     "what": {
       "eyebrow": "WHAT YOU GET",
       "title": "Three things come back.",
@@ -472,7 +557,12 @@
           "title": "No call required",
           "body": "The teardown arrives as text. Read it when you want, reply if you want."
         }
-      ]
+      ],
+      "sample": {
+        "label": "Two lines from a real teardown",
+        "line1": "Your headline names the service, not the outcome. A visitor cannot tell in five seconds why you and not the next offer.",
+        "line2": "The WhatsApp button sits below the fold on phones, where most of your visitors are. It should be the first thing they can tap."
+      }
     },
     "how": {
       "eyebrow": "HOW IT WORKS",
@@ -481,7 +571,7 @@
         {
           "num": "01",
           "title": "You send the URL",
-          "body": "Paste the address into the brief form and send it on WhatsApp."
+          "body": "Fill the short form on this page — the brief opens in WhatsApp, ready to send."
         },
         {
           "num": "02",
@@ -509,6 +599,9 @@
     "contact": "Contact",
     "legal": "WIZNUX Business Solutions",
     "legal2": "Sustain · Optimize · Grow Revenue",
+    "legalNav": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
     "locale": "EN · عربي"
   },
   "cta": {
@@ -518,6 +611,106 @@
     "code": "404 // Off the plan",
     "h1": "This page was never in the sequence.",
     "body": "The link is gone or was never built. Start with the free teardown, or take the 45-minute audit path from the homepage.",
+    "back": "Back to the homepage"
+  },
+  "legal": {
+    "meta": {
+      "privacyTitle": "Privacy Policy — WIZNUX",
+      "privacyDescription": "How WIZNUX handles the details you share: what we collect, why we use it, how long we keep it, and your rights under Egypt's Personal Data Protection Law.",
+      "termsTitle": "Terms of Service — WIZNUX",
+      "termsDescription": "The terms governing use of the WIZNUX website and our engagements: the free teardown, the 45-minute audit, ownership, liability and governing law."
+    },
+    "updated": "Last updated: {date}",
+    "contact": {
+      "email": "hello@wiznux.xyz",
+      "phone": "+20 111 985 4494"
+    },
+    "privacy": {
+      "h1": "Privacy Policy",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": "WIZNUX is a business consultancy based in Cairo, Egypt. You can reach us at {email} or {phone}."
+        },
+        {
+          "h": "What we collect",
+          "p": "Only what you give us. When you send your site address through the teardown form, message us on WhatsApp, or email us, we receive your name, your business email, your phone number if you give it, your company name and website, and whatever you write to us. We do not take payment details on this site."
+        },
+        {
+          "h": "Why we use it",
+          "p": "To reply to you, to run the free teardown or the 45-minute audit you asked for, and to send you what you asked us for."
+        },
+        {
+          "h": "What we do not do",
+          "p": "We do not sell your details. We do not pass them to anyone else for their own marketing."
+        },
+        {
+          "h": "Who else sees it",
+          "p": "Our website host and our email provider, only so that the site and the inbox work."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "Enquiry details are kept for 24 months from your last contact with us, then deleted."
+        },
+        {
+          "h": "Your rights",
+          "p": "Under Egypt's Personal Data Protection Law No. 151 of 2020 you can ask us to show you what we hold about you, correct it, or delete it. Email {email} and we will answer within 30 days."
+        },
+        {
+          "h": "Cookies",
+          "p": "This site sets only the cookies it needs to work. It does not use advertising cookies."
+        },
+        {
+          "h": "Changes",
+          "p": "If any of this changes, we update the date at the top of this page."
+        }
+      ]
+    },
+    "terms": {
+      "h1": "Terms of Service",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": "WIZNUX, Cairo, Egypt. {email}."
+        },
+        {
+          "h": "What this site is",
+          "p": "It describes our services. Nothing on it is a binding offer. Any engagement is agreed in writing before it starts."
+        },
+        {
+          "h": "The free teardown",
+          "p": "It is free and carries no obligation. We send back our read of your site. It is our opinion, not a guarantee of any result, and we may decline a request."
+        },
+        {
+          "h": "The 45-minute audit",
+          "p": "It is paid. Scope, price and what you receive are agreed in writing before it begins."
+        },
+        {
+          "h": "No guarantee of results",
+          "p": "We work to a standard, not to an outcome. Nothing we say promises a specific increase in revenue, leads or ranking."
+        },
+        {
+          "h": "Your material",
+          "p": "You keep ownership of anything you send us. We do not publish it without your permission."
+        },
+        {
+          "h": "Our material",
+          "p": "The site, its text, its design and the WIZNUX brand belong to us."
+        },
+        {
+          "h": "Liability",
+          "p": "The site is provided as it is. We are not liable for indirect or consequential loss arising from using it."
+        },
+        {
+          "h": "Governing law",
+          "p": "These terms are governed by the laws of the Arab Republic of Egypt."
+        },
+        {
+          "h": "Contact",
+          "p": "{email}"
+        }
+      ]
+    },
     "back": "Back to the homepage"
   }
 }

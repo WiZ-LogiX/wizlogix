@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /* Once per browser session, so a reload or an internal navigation never replays
    it. The layout's inline script reads the same key before first paint. */
@@ -58,19 +58,80 @@ type Beat =
   | "bg-out"
   | "gone";
 
-/* The session key is written when the sequence starts leaving, so a reload
-   mid-run skips it. This flag keeps the remount that React does in development
-   (and any remount of the layout) from reading its own key back and bailing. */
-let startedInThisPage = false;
+const PRELOADER_CLASS = "wz-preloader";
+const PRELOADER_SKIP_EVENT = "wz:preloader:skip";
 
-export function Preloader() {
+let bootScriptHydrated = false;
+
+/* Rendered in the layout head during SSR so the flag is written synchronously
+   during HTML parsing, before the overlay's first paint. After hydration it
+   returns null so a locale switch never renders a <script> on the client. */
+export function PreloaderBootScript() {
+  const [hydrated, setHydrated] = useState(bootScriptHydrated);
+
+  useEffect(() => {
+    bootScriptHydrated = true;
+    setHydrated(true);
+  }, []);
+
+  if (hydrated) return null;
+
+  return (
+    <script
+      dangerouslySetInnerHTML={{
+        __html:
+          '(function(){try{var k="wz:preloader:v2",d=document.documentElement;if(sessionStorage.getItem(k)==="1"){d.dataset.preloader="skip"}else{sessionStorage.setItem(k,"1");d.dataset.preloader="play"}}catch(e){}})();',
+      }}
+    />
+  );
+}
+
+let dismissActivePreloader: (() => void) | null = null;
+let playedThisDocument = false;
+
+function getInitialBeat(): Beat {
+  if (typeof document === "undefined") return "dash";
+  if (playedThisDocument) return "gone";
+  const root = document.documentElement;
+  if (root.dataset.preloader === "play") return "dash";
+  if (
+    root.dataset.preloader === "skip" &&
+    document.querySelector(`.${PRELOADER_CLASS}`)
+  ) {
+    return "dash";
+  }
+  try {
+    if (sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1") return "gone";
+  } catch {
+    /* storage unavailable: render the overlay and let the effect decide */
+  }
+  return "dash";
+}
+
+export function Preloader({ loadingLabel }: { loadingLabel: string }) {
   const [failed, setFailed] = useState(false);
-  const [beat, setBeat] = useState<Beat>("dash");
+  const [beat, setBeat] = useState<Beat>(getInitialBeat);
   const penRef = useRef<SVGPathElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  /* This ref survives StrictMode's effect re-run on the same instance but not
+     a new locale layout mount, which must read the session key and skip. */
+  const startedRef = useRef(false);
+  const generationRef = useRef(0);
 
   useLayoutEffect(() => {
+    const generation = ++generationRef.current;
     const root = document.documentElement;
     const bodyEl = document.body;
+
+    /* A locale switch can leave the previous layout's overlay in the body
+       while this one mounts. Dismiss it through its own state setter. */
+    if (dismissActivePreloader) {
+      const dismissPrevious = dismissActivePreloader;
+      dismissActivePreloader = null;
+      dismissPrevious();
+    }
+
+    const bootedForPlay = root.dataset.preloader === "play";
     const seen = (() => {
       try {
         return sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1";
@@ -79,12 +140,26 @@ export function Preloader() {
       }
     })();
 
-    if (seen && !startedInThisPage) {
+    if (seen && !startedRef.current && !bootedForPlay) {
+      playedThisDocument = true;
+      root.dataset.preloader = "skip";
       setBeat("gone");
+      window.dispatchEvent(new Event(PRELOADER_SKIP_EVENT));
       return;
     }
 
-    startedInThisPage = true;
+    if (bootedForPlay) delete root.dataset.preloader;
+    playedThisDocument = true;
+
+    if (!startedRef.current) {
+      startedRef.current = true;
+      try {
+        sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
+      } catch {
+        /* private mode: the overlay simply plays again */
+      }
+    }
+    delete root.dataset.preloader;
 
     /* Lock the page while the overlay runs. html keeps overflow-y: scroll and
        its permanent gutter (layout inline head style), so the layout width
@@ -128,6 +203,13 @@ export function Preloader() {
     };
 
     const timers: ReturnType<typeof setTimeout>[] = [];
+    const dismiss = () => {
+      timers.forEach(clearTimeout);
+      releaseScroll();
+      setBeat("gone");
+    };
+    dismissActivePreloader = dismiss;
+    window.addEventListener(PRELOADER_SKIP_EVENT, dismiss);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduced) {
@@ -173,21 +255,12 @@ export function Preloader() {
       timers.push(setTimeout(() => setBeat("handover"), at(T_HANDOVER)));
       timers.push(setTimeout(() => setBeat("mark-only"), at(T_MARK_ONLY)));
     }
-    timers.push(
-      setTimeout(() => {
-        /* written when the sequence starts leaving: a load abandoned before
-           this point has shown nobody the lockup, so it replays */
-        try {
-          sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
-        } catch {
-          /* private mode: the overlay simply plays again */
-        }
-        setBeat("lockup-out");
-      }, at(T_LOCKUP_OUT)),
-    );
+    timers.push(setTimeout(() => setBeat("lockup-out"), at(T_LOCKUP_OUT)));
     timers.push(setTimeout(() => setBeat("bg-out"), at(T_BG_OUT)));
     timers.push(
       setTimeout(() => {
+        if (dismissActivePreloader === dismiss) dismissActivePreloader = null;
+        window.removeEventListener(PRELOADER_SKIP_EVENT, dismiss);
         setBeat("gone");
         root.dataset.preloader = "skip";
         releaseScroll();
@@ -196,7 +269,12 @@ export function Preloader() {
 
     return () => {
       timers.forEach(clearTimeout);
+      if (dismissActivePreloader === dismiss) dismissActivePreloader = null;
+      window.removeEventListener(PRELOADER_SKIP_EVENT, dismiss);
       releaseScroll();
+      setTimeout(() => {
+        if (generationRef.current === generation) startedRef.current = false;
+      }, 0);
     };
   }, []);
 
@@ -206,8 +284,8 @@ export function Preloader() {
      instead of being invisible to assistive tech. That line is visually
      hidden: what the screen shows is the mark and the wordmark only. */
   return (
-    <div className="wz-preloader" data-beat={beat} role="status">
-      <span className="sr-only">Loading WIZNUX</span>
+    <div ref={overlayRef} className="wz-preloader" data-beat={beat} role="status">
+      <span className="sr-only">{loadingLabel}</span>
       <div className="wz-preloader__lockup">
         {failed ? (
           <p className="wz-preloader__fallback" aria-hidden="true">

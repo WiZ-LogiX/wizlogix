@@ -41,7 +41,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  const response = NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-wz-locale", segment);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
   if (request.cookies.get("NEXT_LOCALE")?.value !== segment) {
     response.cookies.set("NEXT_LOCALE", segment, {
       path: "/",

@@ -5,7 +5,7 @@ import "../globals.css";
 import "@/styles/flagship.css";
 import "@/styles/preloader.css";
 
-import { Preloader } from "@/components/wz/Preloader";
+import { Preloader, PreloaderBootScript } from "@/components/wz/Preloader";
 
 import { dirFor, isLocale, locales } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
@@ -87,25 +87,18 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       className={`${display.variable} ${body.variable} ${cairo.variable} ${mono.variable}`}
     >
       <head>
-        {/* First painted frame is black: inline in the head, before the CSS chunks load. */}
         <style
           dangerouslySetInnerHTML={{
-            __html:
-              "html{background:#09090b;color-scheme:dark;overflow-y:scroll;scrollbar-gutter:stable}",
+            __html: 'html{background:#09090b;color-scheme:dark}',
           }}
         />
+        {/* Runs synchronously before first paint: writes the once-per-session
+            flag the moment the overlay paints, and marks whether this document
+            plays the preloader or skips it on a replay or locale switch. */}
+        <PreloaderBootScript />
       </head>
       <body className="font-sans" suppressHydrationWarning>
-        {/* Runs before the preloader paints: on a replay it hides the overlay
-            without a black frame. Key matches PRELOADER_SESSION_KEY in
-            src/components/wz/Preloader.tsx. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{if(sessionStorage.getItem("wz:preloader:v2")==="1")document.documentElement.setAttribute("data-preloader","skip")}catch(e){}',
-          }}
-        />
-        <Preloader />
+        <Preloader loadingLabel={t.a11y.loading} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[200] focus:rounded-card focus:bg-obsidian focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-white"

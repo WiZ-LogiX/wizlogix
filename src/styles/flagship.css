@@ -187,6 +187,15 @@ body {
   }
 }
 
+@keyframes wzMarqueeRtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
 .wz-marquee-track {
   display: flex;
   width: max-content;
@@ -199,15 +208,45 @@ body {
 }
 
 [dir="rtl"] .wz-marquee-track {
-  animation-direction: reverse;
+  animation-name: wzMarqueeRtl;
+}
+
+.wz-services-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.wz-services-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: wzMarquee 40s linear infinite;
+  will-change: transform;
+}
+
+[dir="rtl"] .wz-services-marquee-track {
+  animation-name: wzMarqueeRtl;
+}
+
+.wz-services-marquee:hover .wz-services-marquee-track,
+.wz-services-marquee:focus-within .wz-services-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wz-signal-pulse,
   .wz-hero-watermark,
   .wz-hero-watermark-mobile,
-  .wz-marquee-track {
+  .wz-marquee-track,
+  .wz-services-marquee-track {
     animation: none !important;
+  }
+  .wz-services-marquee {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wz-services-marquee-copy[aria-hidden="true"] {
+    display: none;
   }
   html,
   body {

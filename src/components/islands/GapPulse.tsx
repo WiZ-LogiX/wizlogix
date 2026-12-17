@@ -177,18 +177,6 @@ export function GapPulse({ t, groups }: Props) {
             {`${count} ${t.of} ${total} · ${health}% · ${t.status[status]}`}
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[42ch] text-[11px] leading-relaxed text-ink-3">{t.note}</p>
-            <a
-              href="#intake"
-              onClick={send}
-              className="wz-btn wz-btn--primary shrink-0"
-              aria-describedby={labelId}
-            >
-              {t.cta}
-              <ArrowRight className="wz-arrow h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </div>
     </div>

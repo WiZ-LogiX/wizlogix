@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["*.p6.mlaiworld.com", "127.0.0.1", "*.vercel.run"],
   cacheComponents: true,
+  experimental: {
+    globalNotFound: true,
+  },
   devIndicators: false,
   partialPrefetching: true,
   env: {

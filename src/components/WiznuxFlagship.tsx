@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -20,8 +20,13 @@ import {
 import "@/styles/flagship.css";
 import enMessages from "../../messages/en.json";
 import arMessages from "../../messages/ar.json";
+import { fill } from "@/i18n/messages";
+import { LanguageSwitch } from "@/components/wz/LanguageSwitch";
+import { WolfEmblem } from "@/components/wz/WolfEmblem";
 
 export type Locale = "en" | "ar";
+
+const LEGAL_UPDATED_AT = "2026-12-17";
 
 const SUMMARY_FORMS: Record<Locale, Record<string, string>> = {
   en: { ...enMessages.intake.errors.summaryFields },
@@ -31,7 +36,8 @@ const SUMMARY_FORMS: Record<Locale, Record<string, string>> = {
 function summarizeFields(locale: Locale, count: number) {
   const forms = SUMMARY_FORMS[locale];
   const rule = new Intl.PluralRules(locale).select(count);
-  const template = (count === 2 ? forms.two : undefined) ?? forms[rule] ?? forms.other;
+  const exact = ({ 2: forms.two, 3: forms.three, 4: forms.four } as Record<number, string | undefined>)[count];
+  const template = exact ?? forms[rule] ?? forms.other;
   const value = new Intl.NumberFormat(locale, { useGrouping: false, numberingSystem: "latn" }).format(count);
   return template.replace("{count}", value);
 }
@@ -43,7 +49,7 @@ const isolateLtr = (value: string) => `${LRI}${value}${PDI}`;
 
 interface WiznuxFlagshipProps {
   initialLocale?: Locale;
-  page?: "home" | "audit";
+  page?: "home" | "audit" | "teardown" | "notfound" | "privacy" | "terms";
 }
 
 type GapId =
@@ -87,6 +93,7 @@ const DELIVERABLES = {
 
 const COPY = {
   en: {
+    teardown: enMessages.teardown,
     brandSub: "BUSINESS SOLUTIONS",
     nav: [
       { id: "problem", label: "The Problem" },
@@ -110,24 +117,7 @@ const COPY = {
       replyTime: "We answer within four working hours, Sunday to Thursday, 9am to 6pm Cairo. Anything that arrives outside those hours is answered the next working morning.",
       icp: "For businesses that outgrew WhatsApp and Excel, and have no patience for slow, complex systems.",
       icpGeo: "In Egypt, the GCC, and Jordan.",
-      services: [
-        "The 45-minute audit",
-        "Offer & BD Strategy",
-        "Brand Identity & B2B Profiles",
-        "Conversion Websites",
-        "Bilingual Video & Content",
-        "Paid Media & Social",
-        "WhatsApp & CRM Automation",
-        "Sales Pipeline & Follow-Up",
-        "Operations & SOPs",
-        "Quote-to-Delivery Systems",
-        "Custom Operational Software",
-        "GA4 & GTM Tracking",
-        "Server-Side Meta CAPI",
-        "CPQL & Margin Attribution",
-        "Sales Rep Scorecards",
-        "Power BI & Looker Dashboards",
-      ],
+      services: enMessages.hero.services,
       kpis: [
         { val: "45", unit: "MIN", desc: "Audit with both founders" },
         { val: "35", unit: "CHECKS", desc: "10 before the call, 25 with us on the call" },
@@ -248,8 +238,6 @@ const COPY = {
       msgData: "Start with number visibility. Scaling without knowing which campaigns bring profit is guesswork.",
       msgMixed: "Gaps span connected tracks. Step 00 isolates which one to fix first.",
       recPrefix: "Recommended start:",
-      cta: enMessages.pulse.cta,
-      note: "Attaches your selected symptoms to the brief below. Nothing is sent or stored until you press Send.",
       groups: [
         {
           track: 1,
@@ -331,7 +319,7 @@ const COPY = {
           tag: "STEP 0 · TEARDOWN",
           title: "The free teardown",
           body: "Send your site address. We read the page the way a first-time visitor does, and send back what it is missing and what we would fix first. Free, three minutes of our time, no call.",
-          cta: "Send one URL",
+          cta: enMessages.how.step0Cta,
         },
         {
           tag: "STEP 1 · AUDIT",
@@ -404,7 +392,12 @@ const COPY = {
       siteLbl: "Your website URL",
       siteLblTeardown: "Your website URL",
       siteErr: enMessages.intake.errors.websiteRequired,
-      requiredMsg: enMessages.intake.errors.required,
+      fieldMsgs: {
+        fullName: enMessages.intake.errors.fields.fullName,
+        company: enMessages.intake.errors.fields.company,
+        market: enMessages.intake.errors.fields.market,
+        whatsapp: enMessages.intake.errors.fields.whatsapp,
+      },
       sitePh: "yourdomain.com",
       modeLbl: "How would you like to start?",
       auditTitle: "The 45-minute audit",
@@ -427,13 +420,17 @@ const COPY = {
       replyTime: "We answer within four working hours, Sunday to Thursday, 9am to 6pm Cairo. Anything that arrives outside those hours is answered the next working morning.",
       policy: "Every proposal is scoped after the 45-minute audit. The 45-minute audit and the sprint are quoted in the proposal. Everything after that is scoped from what the 45-minute audit found. One WIZNUX invoice. Work in the GCC is invoiced in local currency at the rate on the day the proposal is dated.",
     },
+    notfound: enMessages.notfound,
+    legal: enMessages.legal,
     footer: {
       desc: "Service-first growth, operations, and data partner for owner-run businesses across MENA. One 45-minute audit, one scope, one invoice.",
       sectionsTitle: "Sections",
-      sectorsLink: "Sectors",
       contactTitle: "Contact",
-      markets: "Egypt · Saudi Arabia · UAE · Kuwait · Oman · Jordan",
+      markets: "Egypt, the GCC, and Jordan",
       copyright: "© 2026 WIZNUX Business Solutions. All rights reserved.",
+      legalNav: enMessages.foot.legalNav,
+      privacy: enMessages.foot.privacy,
+      terms: enMessages.foot.terms,
     },
     palette: {
       title: "Search WIZNUX",
@@ -443,6 +440,7 @@ const COPY = {
     },
   },
   ar: {
+    teardown: arMessages.teardown,
     brandSub: "حلول الأعمال",
     nav: [
       { id: "problem", label: "المشكلة" },
@@ -452,9 +450,9 @@ const COPY = {
       { id: "how", label: "كيف نعمل" },
       { id: "founders", label: "المؤسسان" },
     ],
-    bookAudit: "احجز جلسة الـ45 دقيقة",
+    bookAudit: "احجز تدقيق 45 دقيقة",
     booking: {
-      h1: "احجز جلسة الـ45 دقيقة",
+      h1: "احجز تدقيق 45 دقيقة",
     },
     hero: {
       eyebrow: "النمو والعمليات والبيانات للشركات التي يديرها أصحابها",
@@ -462,28 +460,11 @@ const COPY = {
       h1Line2: "ولا أحد يحمي هامش ربحك.",
       sub: "استفسارات WhatsApp تضيع. عروض أسعار تعاد كتابتها يدويًا على Excel. تقارير تصل بعد أن يكون المال قد خرج. تضع WIZNUX رقمًا لما تكلفك إياه هذه الثغرات شهريًا، ثم تعالج فقط ما يبرره الرقم.",
       ctaPrimary: "احصل على الفحص المجاني",
-      ctaSecondary: "احجز جلسة الـ45 دقيقة",
+      ctaSecondary: "احجز تدقيق 45 دقيقة",
       replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحًا إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
       icp: "للشركات التي تجاوزت مرحلة WhatsApp و Excel، ولا تحتمل بطء وتعقيد الأنظمة الضخمة.",
       icpGeo: "في مصر والخليج والأردن.",
-      services: [
-        "جلسة الـ45 دقيقة",
-        "استراتيجية العرض وتطوير الأعمال",
-        "هوية العلامة وملفات B2B",
-        "مواقع مبنية للتحويل",
-        "محتوى وفيديو بلغتين",
-        "الإعلانات المدفوعة والسوشيال",
-        "أتمتة WhatsApp و CRM",
-        "مسار المبيعات والمتابعة",
-        "تحسين العمليات وإجراءات SOPs",
-        "أنظمة التسعير للتسليم",
-        "برمجيات تشغيل مخصصة",
-        "تتبع GA4 و GTM",
-        "إسناد Meta CAPI من الخادم",
-        "قياس تكلفة العميل والهامش",
-        "بطاقات أداء المناديب",
-        "لوحات Power BI و Looker",
-      ],
+      services: arMessages.hero.services,
       kpis: [
         { val: "45", unit: "دقيقة", desc: "جلسة الـ45 دقيقة مع المؤسسين" },
         { val: "35", unit: "فحصًا", desc: "10 قبل الجلسة و25 معنا في الجلسة" },
@@ -535,7 +516,7 @@ const COPY = {
           { idx: "03", text: "25 فحصًا معنا في الجلسة" },
           { idx: "04", text: "بطاقة ثغرات الإيراد من صفحتين وخارطة طريق" },
         ],
-        cta: "احجز جلسة الـ45 دقيقة",
+        cta: "احجز تدقيق 45 دقيقة",
       },
       items: [
         {
@@ -604,8 +585,6 @@ const COPY = {
       msgData: "ابدأ بوضوح الأرقام أولًا. التوسع دون معرفة الحملات التي تحقق ربحًا فعليًا هو مخاطرة عمياء.",
       msgMixed: "الثغرات تمتد عبر عدة مسارات مترابطة. الخطوة 00 تحدد أين نبدأ أولًا.",
       recPrefix: "نقطة البداية الموصى بها:",
-      cta: arMessages.pulse.cta,
-      note: "تُرفق أعراضك المختارة بالملخص أدناه. لا يُرسل أو يُحفظ شيء قبل أن تضغط إرسال بنفسك.",
       groups: [
         {
           track: 1,
@@ -687,7 +666,7 @@ const COPY = {
           tag: "الخطوة 0",
           title: "الفحص المجاني",
           body: "أرسل رابط موقعك. نقرأ الصفحة كما يراها زائر لأول مرة، ونعيد إليك ما ينقصها وما نصلحه أولًا. مجانًا، وثلاث دقائق من وقتنا، وبلا مكالمة.",
-          cta: "احصل على الفحص المجاني",
+          cta: arMessages.how.step0Cta,
         },
         {
           tag: "الخطوة 1",
@@ -760,7 +739,12 @@ const COPY = {
       siteLbl: "الموقع الإلكتروني",
       siteLblTeardown: "رابط موقعك",
       siteErr: arMessages.intake.errors.websiteRequired,
-      requiredMsg: arMessages.intake.errors.required,
+      fieldMsgs: {
+        fullName: arMessages.intake.errors.fields.fullName,
+        company: arMessages.intake.errors.fields.company,
+        market: arMessages.intake.errors.fields.market,
+        whatsapp: arMessages.intake.errors.fields.whatsapp,
+      },
       sitePh: "yourdomain.com",
       modeLbl: "كيف تفضّل أن تبدأ؟",
       auditTitle: "جلسة الـ45 دقيقة",
@@ -783,13 +767,17 @@ const COPY = {
       replyTime: "نرد خلال أربع ساعات عمل، من الأحد إلى الخميس، من 9 صباحًا إلى 6 مساءً بتوقيت القاهرة. وما يصل خارج هذه الساعات نرد عليه في صباح يوم العمل التالي.",
       policy: "كل عرض يُكتب لشركتك بعد جلسة الـ45 دقيقة. تُحدَّد تكلفة جلسة الـ45 دقيقة والتنفيذ في العرض نفسه. وكل ما بعد ذلك يُحدد نطاقه من نتائج جلسة الـ45 دقيقة. فاتورة WIZNUX واحدة. والعمل في الخليج يُفوتر بالعملة المحلية بسعر يوم تاريخ العرض.",
     },
+    notfound: arMessages.notfound,
+    legal: arMessages.legal,
     footer: {
       desc: "شريك يضع الخدمة أولًا في النمو والتشغيل والبيانات للشركات التي يديرها أصحابها في المنطقة. جلسة واحدة، نطاق واحد، فاتورة واحدة.",
       sectionsTitle: "الأقسام",
-      sectorsLink: "القطاعات",
       contactTitle: "تواصل",
-      markets: "مصر · السعودية · الإمارات · الكويت · عُمان · الأردن",
+      markets: "مصر، والخليج، والأردن",
       copyright: "© 2026 WIZNUX لحلول الأعمال. جميع الحقوق محفوظة.",
+      legalNav: arMessages.foot.legalNav,
+      privacy: arMessages.foot.privacy,
+      terms: arMessages.foot.terms,
     },
     palette: {
       title: "ابحث في WIZNUX",
@@ -833,9 +821,16 @@ function renderPulseText(text: string) {
 
 export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: WiznuxFlagshipProps) {
   const router = useRouter();
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [scrollPct, setScrollPct] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+    requestAnimationFrame(() => menuButtonRef.current?.focus());
+  }, []);
+  const [activeSection, setActiveSection] = useState("");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
@@ -846,7 +841,6 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
   // Conversion Gate: defaults to The 45-minute audit
   const [entryMode, setEntryMode] = useState<"audit" | "direct" | "teardown">("audit");
   const [selectedDeliverables, setSelectedDeliverables] = useState<string[]>([]);
-  const [attachedPulse, setAttachedPulse] = useState<string[]>([]);
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
   const [market, setMarket] = useState("");
@@ -874,6 +868,51 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
   const isAr = locale === "ar";
   const t = COPY[locale];
+  const legalUpdated = new Intl.DateTimeFormat(isAr ? "ar-EG" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    numberingSystem: "latn",
+    timeZone: "UTC",
+  }).format(new Date(`${LEGAL_UPDATED_AT}T00:00:00Z`));
+  const renderLegalText = (text: string) => {
+    const contactClass =
+      "inline-block whitespace-nowrap underline underline-offset-4 decoration-zinc-600 transition-colors hover:text-white hover:decoration-white";
+    return text.split(/(\{email\}|\{phone\})/g).map((part, index) => {
+      if (part === "{email}") {
+        return (
+          <a
+            key={index}
+            href={`mailto:${t.legal.contact.email}`}
+            dir="ltr"
+            className={contactClass}
+          >
+            {t.legal.contact.email}
+          </a>
+        );
+      }
+      if (part === "{phone}") {
+        return (
+          <a
+            key={index}
+            href={`tel:${t.legal.contact.phone.replace(/\s+/g, "")}`}
+            dir="ltr"
+            className={contactClass}
+          >
+            {t.legal.contact.phone}
+          </a>
+        );
+      }
+      return <React.Fragment key={index}>{renderFormattedText(part)}</React.Fragment>;
+    });
+  };
+  const fieldLabel: Record<FieldKey, string> = {
+    fullName: t.intake.nameLbl,
+    company: t.intake.companyLbl,
+    market: t.intake.marketLbl,
+    whatsapp: t.intake.waLbl,
+    site: entryMode === "teardown" ? t.intake.siteLblTeardown : t.intake.siteLbl,
+  };
   const DirArrow = isAr ? ArrowLeft : ArrowRight;
 
   // The route owns the locale: back/forward and direct links re-sync the copy
@@ -924,21 +963,59 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
   // 60fps Scroll Progress Hairline
   useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        setScrollPct(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
+        const max = container.scrollHeight - container.clientHeight;
+        setScrollPct(max > 0 ? Math.min(100, Math.max(0, (container.scrollTop / max) * 100)) : 0);
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    container.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      container.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
   }, []);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ block: "start", behavior: "auto" });
+      });
+    } else {
+      container.scrollTo({ top: 0 });
+    }
+  }, [page]);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const ids = t.nav.map((item) => item.id);
+    const updateActive = () => {
+      const line = container.getBoundingClientRect().top + 100 + 16;
+      let current = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el || el.hidden) continue;
+        if (el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActiveSection(current);
+    };
+    updateActive();
+    container.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      container.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, [t.nav, page, locale]);
 
   // 60fps Pointer-Tracking Sheen Glow
   useEffect(() => {
@@ -973,12 +1050,49 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         setCmdOpen((v) => !v);
       } else if (e.key === "Escape") {
         setCmdOpen(false);
-        setMobileMenuOpen(false);
+        closeMobileMenu();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [closeMobileMenu]);
+
+  // Lock page scroll while the mobile menu covers the viewport, using the same
+  // scrollbar-gutter compensation as the preloader; restore on close.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const root = document.documentElement;
+    const bodyEl = document.body;
+    const mainEl = scrollRef.current;
+    const prev = {
+      htmlOverflowY: root.style.overflowY,
+      htmlGutter: root.style.scrollbarGutter,
+      bodyPosition: bodyEl.style.position,
+      bodyTop: bodyEl.style.top,
+      bodyInsetInline: bodyEl.style.insetInline,
+      mainOverflowY: mainEl ? mainEl.style.overflowY : "",
+    };
+    const lockedScrollY = window.scrollY;
+    const lockedMainTop = mainEl ? mainEl.scrollTop : 0;
+    root.style.overflowY = "scroll";
+    root.style.scrollbarGutter = "stable";
+    bodyEl.style.position = "fixed";
+    bodyEl.style.top = `-${lockedScrollY}px`;
+    bodyEl.style.insetInline = "0";
+    if (mainEl) mainEl.style.overflowY = "hidden";
+    return () => {
+      root.style.overflowY = prev.htmlOverflowY;
+      root.style.scrollbarGutter = prev.htmlGutter;
+      bodyEl.style.position = prev.bodyPosition;
+      bodyEl.style.top = prev.bodyTop;
+      bodyEl.style.insetInline = prev.bodyInsetInline;
+      if (mainEl) {
+        mainEl.style.overflowY = prev.mainOverflowY;
+        mainEl.scrollTop = lockedMainTop;
+      }
+      window.scrollTo({ top: lockedScrollY, behavior: "instant" });
+    };
+  }, [mobileMenuOpen]);
 
   const switchLocale = (next: Locale) => {
     if (next === locale) return;
@@ -991,14 +1105,31 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
       // ignore
     }
     const hash = typeof window === "undefined" ? "" : window.location.hash;
-    router.push(page === "audit" ? `/${next}/audit` : `/${next}${hash}`, { scroll: false });
+    const route =
+      page === "notfound"
+        ? window.location.pathname.replace(/^\/(en|ar)(?=\/|$)/, "")
+        : page === "audit"
+          ? "/audit"
+          : page === "teardown"
+            ? "/teardown"
+            : page === "privacy"
+              ? "/privacy"
+              : page === "terms"
+                ? "/terms"
+                : hash;
+    router.push(`/${next}${route}`, { scroll: false });
   };
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     setCmdOpen(false);
+    if (page !== "home") {
+      router.push(id === "top" ? `/${locale}` : `/${locale}#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const goToIntake = (mode: "audit" | "direct", trackNum?: number) => {
@@ -1025,6 +1156,12 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
   // Gap check: factual counts only, no health score or grade
   const gapCount = selectedGaps.length;
+  /* The brief carries the pulse selection directly: it follows the toggles
+     with no separate attach step. */
+  const attachedPulse: string[] = t.pulse.groups
+    .flatMap((group): Array<{ id: GapId; text: string }> => [...group.items])
+    .filter((item) => selectedGaps.includes(item.id))
+    .map((item) => item.text);
 
   const trackScores = t.pulse.groups.map((group) => {
     const count = group.items.filter((item) => selectedGaps.includes(item.id)).length;
@@ -1052,27 +1189,26 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
     return t.pulse.msgData;
   })();
 
-  const sendPulseToIntake = () => {
-    const allItems: { id: GapId; text: string }[] = [];
-    for (const group of t.pulse.groups) allItems.push(...group.items);
-    const texts = allItems.filter((item) => selectedGaps.includes(item.id)).map((i) => i.text);
-    setAttachedPulse(texts);
-    setEntryMode("audit");
-    scrollToSection("intake");
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Partial<Record<FieldKey, string>> = {};
-    if (!fullName.trim()) nextErrors.fullName = t.intake.requiredMsg;
-    if (!company.trim()) nextErrors.company = t.intake.requiredMsg;
-    if (!market.trim()) nextErrors.market = t.intake.requiredMsg;
-    if (!whatsapp.trim()) nextErrors.whatsapp = t.intake.requiredMsg;
+    if (!fullName.trim()) nextErrors.fullName = t.intake.fieldMsgs.fullName;
+    if (!company.trim()) nextErrors.company = t.intake.fieldMsgs.company;
+    if (!market.trim()) nextErrors.market = t.intake.fieldMsgs.market;
+    if (!whatsapp.trim()) nextErrors.whatsapp = t.intake.fieldMsgs.whatsapp;
     if (entryMode === "teardown" && !site.trim()) nextErrors.site = t.intake.siteErr;
     setFieldErrors(nextErrors);
     const firstInvalid = requiredOrder.find((field) => nextErrors[field]);
     if (firstInvalid) {
-      document.getElementById(fieldIds[firstInvalid])?.focus();
+      const el = document.getElementById(fieldIds[firstInvalid]);
+      if (el) {
+        const container = scrollRef.current;
+        if (container) {
+          const top = el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 16;
+          container.scrollTo({ top, behavior: "smooth" });
+        }
+        el.focus({ preventScroll: true });
+      }
       return;
     }
     const chosenDeliverables = DELIVERABLES[locale]
@@ -1121,11 +1257,6 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         run: () => scrollToSection(n.id),
       })),
       {
-        label: t.footer.sectorsLink,
-        hint: "#sectors",
-        run: () => scrollToSection("sectors"),
-      },
-      {
         label: t.hero.ctaPrimary,
         hint: `?intent=teardown`,
         run: () => {
@@ -1140,10 +1271,11 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
       },
       {
         label: t.hero.ctaSecondary,
-        hint: "/audit",
+        hint: "#intake",
         run: () => {
           setCmdOpen(false);
-          router.push(`/${locale}/audit`);
+          setEntryMode("audit");
+          router.push(`/${locale}#intake`);
         },
       },
       {
@@ -1177,10 +1309,10 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
-      className="min-h-screen bg-[#09090B] text-white selection:bg-white selection:text-[#09090B]"
+      className="h-screen overflow-hidden flex flex-col bg-[#09090B] text-white selection:bg-white selection:text-[#09090B]"
     >
       {/* FROZEN TOPBAR (FIXED) + 2PX SCROLL PROGRESS */}
-      <header className="fixed print:static top-0 inset-x-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
+      <header className="relative shrink-0 z-50 h-16 bg-[#09090B] border-b border-zinc-800/90 break-inside-avoid">
         <div
           className="absolute top-0 start-0 h-[2px] bg-white z-[60] transition-[width] duration-75"
           style={{ width: `${scrollPct}%` }}
@@ -1195,7 +1327,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/White Version symbol.png"
-              alt="WIZNUX"
+              alt=""
+              aria-hidden="true"
               className="h-7 md:h-8 w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
             />
             <span className="flex flex-col leading-none">
@@ -1213,16 +1346,23 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm text-zinc-200">
-            {t.nav.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className="whitespace-nowrap hover:text-white transition-colors cursor-pointer"
-              >
-                {item.label}
-              </button>
-            ))}
+            {t.nav.map((item) => {
+              const active = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`/${locale}#${item.id}`}
+                  aria-current={active ? "true" : undefined}
+                  className={`relative whitespace-nowrap transition-colors ${
+                    active
+                      ? "text-white after:absolute after:start-0 after:end-0 after:-bottom-2 after:h-px after:bg-white"
+                      : "text-zinc-200 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Controls */}
@@ -1230,7 +1370,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              aria-label="Command Palette"
+              aria-label={locale === "ar" ? "بحث" : "Search"}
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-900 text-xs text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
@@ -1239,26 +1379,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
               </span>
             </button>
 
-            <div className="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => switchLocale("en")}
-                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                  locale === "en" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => switchLocale("ar")}
-                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                  locale === "ar" ? "bg-white text-[#09090B] font-semibold" : "text-zinc-300 hover:text-white"
-                }`}
-              >
-                عربي
-              </button>
-            </div>
+            <LanguageSwitch locale={locale} onSwitch={switchLocale} />
 
             <Link
               href={intakeHref("audit")}
@@ -1269,6 +1390,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             </Link>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -1282,42 +1404,82 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#09090B] border-b border-zinc-800 px-6 py-4 space-y-3">
-            {t.nav.map((item) => (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="lg:hidden fixed inset-0 z-[70] bg-[#09090B] flex flex-col overflow-y-auto"
+          >
+            <div className="flex items-center justify-end px-5 sm:px-6 py-4 border-b border-zinc-800">
               <button
-                key={item.id}
                 type="button"
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full text-start py-1.5 text-sm text-zinc-200 hover:text-white"
+                onClick={closeMobileMenu}
+                aria-label="Close menu"
+                className="p-2 rounded-md border border-zinc-800 text-zinc-200 hover:text-white"
               >
-                {item.label}
+                <X className="w-4 h-4" />
               </button>
-            ))}
-            <Link
-              href={intakeHref("audit")}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                pickIntake("audit");
-              }}
-              className="block w-full text-center py-2.5 rounded-md border border-zinc-700 text-sm font-semibold text-white"
-            >
-              {t.bookAudit}
-            </Link>
-            <Link
-              href={intakeHref("teardown")}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                pickIntake("teardown");
-              }}
-              className="block w-full text-center mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
-            >
-              {t.hero.ctaPrimary}
-            </Link>
+            </div>
+            <div className="px-6 py-4 space-y-3">
+              {t.nav.map((item) => {
+                const active = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`/${locale}#${item.id}`}
+                    aria-current={active ? "true" : undefined}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      window.history.pushState(null, "", `/${locale}#${item.id}`);
+                      closeMobileMenu();
+                      requestAnimationFrame(() => {
+                        document
+                          .getElementById(item.id)
+                          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      });
+                    }}
+                    className={`block w-full text-start py-1.5 text-sm transition-colors ${
+                      active ? "text-white font-semibold" : "text-zinc-200 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <Link
+                href={intakeHref("audit")}
+                onClick={() => {
+                  closeMobileMenu();
+                  pickIntake("audit");
+                }}
+                className="block w-full text-center py-2.5 rounded-md border border-zinc-700 text-sm font-semibold text-white"
+              >
+                {t.bookAudit}
+              </Link>
+              <Link
+                href={intakeHref("teardown")}
+                onClick={() => {
+                  closeMobileMenu();
+                  pickIntake("teardown");
+                }}
+                className="block w-full text-center mt-2 py-2.5 rounded-md bg-white text-[#09090B] text-sm font-semibold"
+              >
+                {t.hero.ctaPrimary}
+              </Link>
+              <div className="pt-4">
+                <LanguageSwitch locale={locale} onSwitch={switchLocale} />
+              </div>
+            </div>
           </div>
         )}
       </header>
 
-      <main className="pt-16">
+      <main
+        ref={scrollRef}
+        id="main"
+        aria-hidden={mobileMenuOpen ? true : undefined}
+        className={`flex-1 min-h-0 overflow-y-auto scroll-smooth ${mobileMenuOpen ? "invisible" : ""}`}
+      >
         {page === "audit" && (
           <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
             <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
@@ -1344,9 +1506,174 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             </div>
           </section>
         )}
+        {page === "teardown" && (
+          <>
+            {/* TEARDOWN HERO: the offer and its one action */}
+            <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
+              <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-9 pb-12 lg:pt-12 lg:pb-16">
+                <div className="max-w-3xl">
+                  <p className="flex items-center gap-2.5 font-mono text-2xs uppercase tracking-[0.16em] text-zinc-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+                    {t.teardown.eyebrow}
+                  </p>
+                  <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08]">
+                    <span className="block">{t.teardown.h1Line1}</span>{" "}
+                    <span className="block text-zinc-400 mt-1">{t.teardown.h1Line2}</span>
+                  </h1>
+                  <p className="mt-6 max-w-xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+                    {t.teardown.intro}
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/${locale}?intent=teardown#intake`}
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
+                    >
+                      <span>{t.teardown.cta}</span>
+                      <DirArrow className="w-4 h-4" />
+                    </Link>
+                  </div>
+                  <p className="mt-6 max-w-xl text-sm text-zinc-200 leading-relaxed">
+                    {t.teardown.REPLY_WINDOW}
+                  </p>
+                  <p className="mt-3 max-w-xl text-xs text-zinc-400 leading-relaxed">{t.hero.replyTime}</p>                </div>
+              </div>
+            </section>
+
+            {/* WHAT COMES BACK */}
+            <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
+              <div className="max-w-7xl mx-auto px-5 sm:px-6 py-14 lg:py-20">
+                <p className="font-mono text-2xs uppercase tracking-[0.16em] text-zinc-400">
+                  {t.teardown.what.eyebrow}
+                </p>
+                <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+                  {t.teardown.what.title}
+                </h2>
+                <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {t.teardown.what.items.map((item) => (
+                    <article
+                      key={item.num}
+                      className="p-6 rounded-lg border border-zinc-800 bg-[#0F0F11] flex flex-col"
+                    >
+                      <span dir="ltr" className="wz-ltr-mono font-mono text-2xs text-zinc-400">
+                        {item.num}
+                      </span>
+                      <h3 className="mt-4 font-display text-lg font-bold">{item.title}</h3>
+                      <p className="mt-2 text-sm text-zinc-300 leading-relaxed">{item.body}</p>
+                    </article>
+                  ))}
+                </div>
+                <figure className="mt-10 max-w-3xl rounded-lg border border-zinc-800 bg-[#0F0F11] p-6">
+                  <figcaption className="font-mono text-2xs uppercase tracking-[0.16em] text-zinc-400">
+                    {t.teardown.what.sample.label}
+                  </figcaption>
+                  <blockquote className="mt-4 space-y-3 text-sm sm:text-base text-zinc-100 leading-relaxed">
+                    <p>{t.teardown.what.sample.line1}</p>
+                    <p>{t.teardown.what.sample.line2}</p>
+                  </blockquote>
+                </figure>
+              </div>
+            </section>
+
+            {/* HOW IT WORKS */}
+            <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
+              <div className="max-w-7xl mx-auto px-5 sm:px-6 py-14 lg:py-20">
+                <p className="font-mono text-2xs uppercase tracking-[0.16em] text-zinc-400">
+                  {t.teardown.how.eyebrow}
+                </p>
+                <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+                  {t.teardown.how.title}
+                </h2>
+                <ol className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {t.teardown.how.steps.map((step) => (
+                    <li key={step.num} className="p-6 rounded-lg border border-zinc-800 bg-[#0F0F11]">
+                      <span dir="ltr" className="wz-ltr-mono font-mono text-2xs text-zinc-400">
+                        {step.num}
+                      </span>
+                      <h3 className="mt-4 font-display text-lg font-bold">{step.title}</h3>
+                      <p className="mt-2 text-sm text-zinc-300 leading-relaxed">{step.body}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+
+            {/* FINAL CTA: the same offer, bottom of the page */}
+            <section data-tone="dark" className="bg-[#09090B] text-white">
+              <div className="max-w-7xl mx-auto px-5 sm:px-6 py-14 lg:py-20 text-center">
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight max-w-2xl mx-auto">
+                  {t.teardown.honest.title}
+                </h2>
+                <p className="mt-4 max-w-xl mx-auto text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  {t.teardown.honest.body}
+                </p>
+                <Link
+                  href={`/${locale}?intent=teardown#intake`}
+                  className="mt-8 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
+                >
+                  <span>{t.teardown.cta}</span>
+                  <DirArrow className="w-4 h-4" />
+                </Link>
+              </div>
+            </section>
+          </>
+        )}
+        {(page === "privacy" || page === "terms") && (
+          <section data-tone="dark" className="bg-[#09090B] text-white border-b border-zinc-800">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 pb-14 lg:pt-14 lg:pb-20">
+              <div className="max-w-[72ch]">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08]">
+                  {t.legal[page].h1}
+                </h1>
+                <p className="mt-3 font-mono text-2xs uppercase tracking-[0.16em] text-zinc-400">
+                  {fill(t.legal.updated, { date: legalUpdated })}
+                </p>
+                <div className="mt-10 space-y-8">
+                  {t.legal[page].sections.map((s) => (
+                    <div key={s.h}>
+                      <h2 className="font-display text-lg sm:text-xl font-semibold text-white">{s.h}</h2>
+                      <p className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        {renderLegalText(s.p)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <Link
+                  href={`/${locale}`}
+                  className="mt-10 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
+                >
+                  <span>{t.legal.back}</span>
+                  <DirArrow className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+        {page === "notfound" && (
+          <section className="bg-[#09090B] text-white border-b border-zinc-800 min-h-[60vh] flex items-center">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 py-16 lg:py-24 w-full">
+              <WolfEmblem className="h-10 w-auto text-white" />
+              <p className="mt-8 font-mono text-2xs uppercase tracking-[0.16em] text-zinc-400">
+                {t.notfound.code}
+              </p>
+              <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight max-w-[20ch]">
+                {t.notfound.h1}
+              </h1>
+              <p className="mt-5 max-w-xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+                {t.notfound.body}
+              </p>
+              <Link
+                href={`/${locale}`}
+                className="mt-8 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-all cursor-pointer"
+              >
+                <span>{t.notfound.back}</span>
+                <DirArrow className="w-4 h-4" />
+              </Link>
+            </div>
+          </section>
+        )}
         {/* SECTION 01 // OBSIDIAN HERO WITH UNCLIPPED HEADLINE-ALIGNED LOGO SHADOW */}
         <section
-          hidden={page === "audit"}
+          hidden={page !== "home"}
           id="top"
           className="relative wz-obsidian-grid border-b border-zinc-800/80 overflow-hidden"
         >
@@ -1367,9 +1694,13 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   <span>{t.hero.eyebrow}</span>
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+                <h1
+                  className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white ${
+                    isAr ? "leading-[1.6] tracking-normal" : "tracking-tight leading-[1.3]"
+                  }`}
+                >
                   <span className="block">{t.hero.h1Line1}</span>{" "}
-                  <span className="block text-zinc-200 mt-1.5">{t.hero.h1Line2}</span>
+                  <span className={`block text-zinc-200 ${isAr ? "mt-3" : "mt-2"}`}>{t.hero.h1Line2}</span>
                 </h1>
 
                 <p className="mt-6 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
@@ -1422,15 +1753,25 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
             {/* Services Marquee Strip */}
             <div
-              aria-hidden="true"
-              className="mt-12 border-y border-zinc-800/90 py-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-xs text-zinc-400 uppercase tracking-[0.18em]"
+              tabIndex={0}
+              className="wz-services-marquee mt-12 border-y border-zinc-800/90 py-3 text-xs text-zinc-400 uppercase tracking-[0.18em]"
             >
-              {t.hero.services.map((s, idx) => (
-                <span key={idx} className="inline-flex items-center gap-2 whitespace-nowrap">
-                  <span className="whitespace-nowrap">{renderFormattedText(s)}</span>
-                  <span className="text-zinc-700">/</span>
-                </span>
-              ))}
+              <div className="wz-services-marquee-track">
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    aria-hidden={copy === 1 ? "true" : undefined}
+                    className="wz-services-marquee-copy flex shrink-0 items-center gap-x-2 pe-2"
+                  >
+                    {t.hero.services.map((s, idx) => (
+                      <span key={idx} className="inline-flex items-center gap-2 whitespace-nowrap">
+                        <span className="whitespace-nowrap">{renderFormattedText(s)}</span>
+                        <span className="text-zinc-700">/</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Locked 4-Column Architectural KPI Strip */}
@@ -1466,9 +1807,9 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
         {/* SECTION 02 // THE PROBLEM WE SOLVE (OBSIDIAN) */}
         <section
-          hidden={page === "audit"}
+          hidden={page !== "home"}
           id="problem"
-          className="scroll-mt-16 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-[100px] bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -1527,9 +1868,9 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
         {/* SECTION 03 // CORE SERVICES — HIGH-CONTRAST ELEVATED OBSIDIAN 3-TRACK PIPELINE */}
         <section
-          hidden={page === "audit"}
+          hidden={page !== "home"}
           id="tracks"
-          className="scroll-mt-16 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-[100px] wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -1574,7 +1915,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   </div>
 
                   <Link
-                    href={`/${locale}/audit`}
+                    href={intakeHref("audit")}
+                    onClick={() => pickIntake("audit")}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-md bg-white text-[#09090B] text-sm font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
                   >
                     <span>{t.tracks.step00.cta}</span>
@@ -1676,9 +2018,9 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
         {/* SECTION 04 // PAPER WHITE CONTRAST BAND: 30-SECOND GAP PULSE + 5-SECTOR BENTO */}
         <section
-          hidden={page === "audit"}
+          hidden={page !== "home"}
           id="pulse"
-          className="scroll-mt-16 bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
+          className="scroll-mt-[100px] bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             {/* Part A: Full-Width 3-Card Gap Pulse + Docked Obsidian Telemetry */}
@@ -1817,7 +2159,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 space-y-1.5">
+                <div className="lg:col-span-9 space-y-1.5">
                   <p className="text-sm text-zinc-200 leading-relaxed">{diagnosis}</p>
                   {gapCount > 0 && (
                     <p className="text-xs text-zinc-400">
@@ -1827,24 +2169,11 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   )}
                 </div>
 
-                <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={sendPulseToIntake}
-                    className="inline-flex items-center justify-center gap-2 bg-white text-[#09090B] hover:bg-zinc-200 font-semibold px-5 py-3 rounded-md text-sm transition-colors cursor-pointer"
-                  >
-                    <span>{t.pulse.cta}</span>
-                    <DirArrow className="w-4 h-4" />
-                  </button>
-                  <p className="text-xs text-zinc-400 lg:text-end leading-relaxed max-w-[22rem]">
-                    {t.pulse.note}
-                  </p>
-                </div>
               </div>
             </div>
 
             {/* Part B: 5-Sector Bento Grid (3 + 2 on Desktop) */}
-            <div id="sectors" className="scroll-mt-16 mt-20">
+            <div id="sectors" className="scroll-mt-[100px] mt-20">
               <div className="max-w-3xl">
                 <p className="text-xs uppercase tracking-[0.16em] text-zinc-500 mb-3">
                   {t.sectors.eyebrow}
@@ -1914,9 +2243,9 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
         {/* SECTION 05 // THE ENGAGEMENT SEQUENCE (FIVE STEPS ON OBSIDIAN, STEP 0 FREE → /audit) */}
         <section
-          hidden={page === "audit"}
+          hidden={page !== "home"}
           id="how"
-          className="scroll-mt-16 bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-[100px] bg-[#09090B] border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -1961,9 +2290,9 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
         {/* SECTION 06 // DUAL-FOUNDER AUTHORITY (BOTH CARDS OBSIDIAN: WIZ = WOLF, NUX = BUTTERFLY) */}
         <section
-          hidden={page === "audit"}
+          hidden={page !== "home"}
           id="founders"
-          className="scroll-mt-16 wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
+          className="scroll-mt-[100px] wz-obsidian-grid border-b border-zinc-800/80 py-16 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-6">
             <div className="max-w-3xl">
@@ -2026,7 +2355,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
         </section>
 
         {/* SECTION 07 // EXECUTIVE CONVERSION GATE (CRISP PAPER WHITE) */}
-        {page !== "audit" && (
+        {page === "home" && (
         <section
           id="intake"
           className="bg-white text-[#09090B] border-b border-zinc-200 py-16 lg:py-24"
@@ -2094,7 +2423,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/brand/Black Version Symbol.png"
-                    alt="WIZNUX"
+                    alt=""
+                    aria-hidden="true"
                     className="h-5 w-auto object-contain"
                   />
                   <span dir="ltr" className="font-bold text-xs tracking-[0.14em] text-[#09090B]">
@@ -2111,7 +2441,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                     </span>
                     <button
                       type="button"
-                      onClick={() => setAttachedPulse([])}
+                      onClick={() => setSelectedGaps([])}
                       className="text-zinc-600 hover:text-[#09090B] cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -2124,7 +2454,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor={fieldIds.fullName} className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.fullName} className={`block text-xs font-semibold mb-1.5 ${fieldErrors.fullName ? "text-red-600" : "text-zinc-700"}`}>
                       {t.intake.nameLbl}
                     </label>
                     <input
@@ -2152,7 +2482,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                     )}
                   </div>
                   <div>
-                    <label htmlFor={fieldIds.company} className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.company} className={`block text-xs font-semibold mb-1.5 ${fieldErrors.company ? "text-red-600" : "text-zinc-700"}`}>
                       {t.intake.companyLbl}
                     </label>
                     <input
@@ -2183,7 +2513,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor={fieldIds.market} className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.market} className={`block text-xs font-semibold mb-1.5 ${fieldErrors.market ? "text-red-600" : "text-zinc-700"}`}>
                       {t.intake.marketLbl}
                     </label>
                     <select
@@ -2216,7 +2546,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                     )}
                   </div>
                   <div>
-                    <label htmlFor={fieldIds.whatsapp} className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                    <label htmlFor={fieldIds.whatsapp} className={`block text-xs font-semibold mb-1.5 ${fieldErrors.whatsapp ? "text-red-600" : "text-zinc-700"}`}>
                       {t.intake.waLbl}
                     </label>
                     <input
@@ -2247,7 +2577,7 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                 </div>
 
                 <div>
-                  <label htmlFor={fieldIds.site} className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                  <label htmlFor={fieldIds.site} className={`block text-xs font-semibold mb-1.5 ${fieldErrors.site ? "text-red-600" : "text-zinc-700"}`}>
                     {entryMode === "teardown" ? t.intake.siteLblTeardown : t.intake.siteLbl}
                     {entryMode === "teardown" && (
                       <span className="text-red-600 ms-0.5" aria-hidden="true">
@@ -2422,11 +2752,20 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   </div>
                 )}
 
-                {Object.keys(fieldErrors).length > 0 && !submittedLinks && (
-                  <p role="alert" className="text-xs font-semibold text-red-600 text-start">
-                    {summarizeFields(locale, Object.keys(fieldErrors).length)}
-                  </p>
-                )}
+                {(() => {
+                  const errorKeys = requiredOrder.filter((field) => fieldErrors[field]);
+                  if (errorKeys.length === 0 || submittedLinks) return null;
+                  const list = errorKeys.map((field) => fieldLabel[field]).join(locale === "ar" ? "، " : ", ");
+                  const summary =
+                    errorKeys.length === 1
+                      ? fieldErrors[errorKeys[0]]
+                      : `${summarizeFields(locale, errorKeys.length).replace(/\.$/, ":")} ${list}.`;
+                  return (
+                    <p role="alert" id="intake-error-summary" className="text-xs font-semibold text-red-600 text-start">
+                      {summary}
+                    </p>
+                  );
+                })()}
 
                 {submittedLinks ? (
                   <div className="p-5 rounded-lg bg-[#09090B] text-white space-y-3">
@@ -2459,13 +2798,23 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                     </div>
                   </div>
                 ) : (
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#09090B] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors cursor-pointer"
-                  >
-                    <span>{t.intake.submit}</span>
-                    <DirArrow className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-stretch gap-2">
+                    <button
+                      type="submit"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#09090B] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                      <span>{t.intake.submit}</span>
+                      <DirArrow className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="submit"
+                      aria-label={isAr ? "إرسال" : "Send"}
+                      title={isAr ? "إرسال" : "Send"}
+                      className="inline-flex items-center justify-center w-12 shrink-0 rounded-md bg-[#09090B] text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                      <DirArrow className="w-4 h-4" />
+                    </button>
+                  </div>
                 )}
 
                 <p className="text-xs text-zinc-500 text-center leading-relaxed">{t.intake.disclosure}</p>
@@ -2475,10 +2824,11 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
           </div>
         </section>
         )}
-      </main>
-
       {/* OBSIDIAN FOOTER */}
-      <footer className="bg-[#09090B] text-white py-14">
+      <footer
+        aria-hidden={mobileMenuOpen ? true : undefined}
+        className={`bg-[#09090B] text-white py-14 ${mobileMenuOpen ? "invisible" : ""}`}
+      >
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-zinc-800">
             <div className="md:col-span-5 space-y-4">
@@ -2486,7 +2836,8 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/White Version symbol.png"
-                  alt="WIZNUX"
+                  alt=""
+                  aria-hidden="true"
                   className="h-8 w-auto object-contain"
                 />
                 <span className="flex flex-col leading-none">
@@ -2515,13 +2866,6 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
                   {item.label}
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => scrollToSection("sectors")}
-                className="block text-sm text-zinc-300 hover:text-white transition-colors cursor-pointer"
-              >
-                {t.footer.sectorsLink}
-              </button>
             </div>
 
             <div className="md:col-span-4 space-y-2.5">
@@ -2548,28 +2892,32 @@ export default function WiznuxFlagship({ initialLocale = "en", page = "home" }: 
             </div>
           </div>
 
-          <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400">
-            <span>{t.footer.copyright}</span>
-            <div className="inline-flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => switchLocale("en")}
-                className={locale === "en" ? "text-white font-semibold" : "hover:text-white cursor-pointer"}
+          <div className="pt-6 space-y-4 text-xs text-zinc-400">
+            <nav
+              aria-label={t.footer.legalNav}
+              className="flex flex-wrap items-center gap-x-5 gap-y-1"
+            >
+              <Link
+                href={`/${locale}/privacy`}
+                className="text-zinc-400 transition-colors hover:text-white"
               >
-                EN
-              </button>
-              <span>|</span>
-              <button
-                type="button"
-                onClick={() => switchLocale("ar")}
-                className={locale === "ar" ? "text-white font-semibold" : "hover:text-white cursor-pointer"}
+                {t.footer.privacy}
+              </Link>
+              <Link
+                href={`/${locale}/terms`}
+                className="text-zinc-400 transition-colors hover:text-white"
               >
-                عربي
-              </button>
+                {t.footer.terms}
+              </Link>
+            </nav>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span>{t.footer.copyright}</span>
+              <LanguageSwitch locale={locale} onSwitch={switchLocale} />
             </div>
           </div>
         </div>
       </footer>
+      </main>
 
       {/* CMD+K COMMAND PALETTE MODAL */}
       {cmdOpen && (
